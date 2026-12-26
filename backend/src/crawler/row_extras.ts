@@ -18,6 +18,8 @@ export interface RowExtras {
   urlResolve: UrlResolveState | null;
   /** NEWS-ADDICT-4 ■2: 사안의 크기 — url_resolve(JSON 칸)의 scale 로 함께 적는다 */
   scale?: ArticleScale | null;
+  /** NEWS-ADDICT-5 ■2: 일이 벌어진 나라 — url_resolve(JSON 칸)의 countries 로 함께 적는다 */
+  countries?: string[] | null;
 }
 
 /** 열이 선 것만 SET 절로. 쓸 것이 없으면 null. */
@@ -35,8 +37,12 @@ export function buildExtrasUpdate(
   if (flags.tier && x.tier !== 'publish') add('tier', x.tier);
   if (flags.publishedTs && x.publishedTs) add('published_ts', x.publishedTs);
   if (flags.sourceGrade && x.sourceGrade) add('source_grade', x.sourceGrade);
-  if (flags.urlResolve && (x.urlResolve || x.scale)) {
-    add('url_resolve', JSON.stringify({ ...(x.urlResolve || {}), ...(x.scale ? { scale: x.scale } : {}) }), '::jsonb');
+  if (flags.urlResolve && (x.urlResolve || x.scale || x.countries)) {
+    add('url_resolve', JSON.stringify({
+      ...(x.urlResolve || {}),
+      ...(x.scale ? { scale: x.scale } : {}),
+      ...(x.countries ? { countries: x.countries } : {}),
+    }), '::jsonb');
   }
   if (!sets.length) return null;
   return { sql: `UPDATE articles SET ${sets.join(', ')} WHERE id = $1`, params };

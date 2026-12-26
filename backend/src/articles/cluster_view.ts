@@ -155,6 +155,8 @@ export interface TopRule {
    * 켜져 있으면 최근 7일에서 고르고, 차례 = 전국 매체 수 → 새 것. 모자라면 있는 만큼만(0 이면 빈 목록).
    */
   national_only?: 'scale' | 'outlets';
+  /** NEWS-ADDICT-5 ■5: 전국 매체가 이 수만큼은 다룬 일만 · 보일 기사도 전국 매체의 것(해외 매체 기사 0) */
+  national_outlet_min?: number;
   /** 되풀이되어도 사안을 가르지 못하는 흔한 긴 낱말(repeatedTerms 가 뺀다) */
   common_terms?: string[];
   /** 빗댄 말 앞에 오는 꼴(정규식) — 「○○계의 △△」의 △△는 분야 낱말로 치지 않는다(national_only 일 때) */
@@ -462,6 +464,7 @@ export function rankTopWeighted(
       const nationalOutlets = outletCountOf(all.filter((r) => isNationalRow(r, names)));
       if (rule.national_only === 'scale' && groupScale(all.map((r) => r.scale)) !== 'national') return [];
       if (rule.national_only === 'outlets' && nationalOutlets < 2) return [];
+      if (rule.national_only && rule.national_outlet_min && (!nat || nationalOutlets < rule.national_outlet_min)) return [];
       const notice = !!rule.event_notice?.enabled && isEventNotice(shown.title || '', rule.event_notice);
       const pick: WeightedPick = { id: shown.id, size, window, score: scoreTopGroup(all, shown, rule.outlet_first === 'score' ? outlets : rule.outlet_first === 'national_score' ? Math.max(1, nationalOutlets) : size, rule), newest: g.newest, event, institutions, sameEventIds: [], outlets, nationalOutlets, notice };
       // 제목 어디에도 분야 낱말이 없는 묶음은 크기가 전국이어도 이 사이트의 주요 뉴스가 아니다

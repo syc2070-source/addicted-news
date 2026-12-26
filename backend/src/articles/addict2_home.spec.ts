@@ -311,27 +311,21 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
     }
   });
 
-  it('나라 모양이 있는 나라 가운데 페이지가 있는 나라만 눌린다 · 대문과 나라별 페이지가 지도를 늦게 부른다', () => {
+  it('대문과 나라별 페이지가 지도를 늦게 부른다', () => {
     const shapes = JSON.parse(
       read('assets', 'globe', 'ne110m-countries.json'),
     ) as { countries: Array<{ iso3: string }> };
     const withPage = shapes.countries.filter((c) => index.countries[c.iso3]);
     expect(withPage.length).toBeGreaterThan(150);
     expect(withPage.some((c) => c.iso3 === 'KOR')).toBe(true);
-    const mount = read('assets', 'globe', 'globe_mount.js');
-    expect(mount).toContain('import(MODULE_URL)'); // 그리는 코드는 쓸 때 받는다
+    const mount = read('assets', 'globe', 'news_globe.js');
+    expect(mount).toContain("import(DIR + 'addict-globe.mjs"); // 그리는 코드는 쓸 때 받는다
     expect(mount).toContain('IntersectionObserver');
-    expect(mount).toContain("'/country.html?c='");
     for (const page of [read('index.html'), read('countries.html')]) {
-      expect(page).toContain('globe_mount.js');
+      expect(page).toContain('news_globe.js');
       expect(page).not.toContain('addict-globe.mjs'); // 처음 받는 것에 그리는 코드가 없다
       expect(page).not.toContain('ne110m-countries.json');
     }
-    const home = read('assets', 'home', 'home.js');
-    expect(home.indexOf('globeSection() + topSection(')).toBeGreaterThan(-1); // ADDICT-3 ■8: 맨 위(주요 뉴스보다 위)
-    expect(read('assets', 'countries', 'countries.js')).toContain(
-      'fieldButtons: true',
-    );
   });
 });
 
@@ -376,6 +370,9 @@ describe('NEWS-ADDICT-2 ■3 — 화면 글', () => {
     ['서류철', /서류철/],
     ['글쇠', /글쇠/],
     ['실린', /실린/],
+    ['받아 둔 글', /받아 둔 글/],
+    ['묶음', /묶음/],
+    ['사안의 크기', /사안의 크기/],
     ['내보내기', /내보내기|내보낸/],
     ['내부 파일 이름', /addict_store_export_v1/],
     ['컴퓨터 이름', /statory-desktop/],

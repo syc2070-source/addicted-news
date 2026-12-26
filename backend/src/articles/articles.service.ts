@@ -21,6 +21,8 @@ import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWei
 import { isTopSummaryOk } from '../crawler/summary_widget';
 import { scaleOf } from '../crawler/article_scale';
 import { EpisodeInfo, episodeOf } from '../crawler/episode_key';
+import { COUNTRY_KO } from '../crawler/country_names';
+import { CountryRow, countryCounts, countryPage, countryRows, fieldMatcher, sinceDay } from './country_view';
 
 /** 카테고리 slug → 이름(분야 설정 categories.slugs · NEWS-Q2 ■1). */
 export function categoryKeyFor(slug: string): string {
@@ -668,6 +670,53 @@ export class ArticlesService implements OnModuleInit {
       const k = eps.get(Number(r.id))?.episodeKey || `v|${r.id}`;
       return seen.has(k) ? false : !!seen.add(k);
     });
+  }
+
+  // ---------- NEWS-ADDICT-5 ■3: 나라별 뉴스 ----------
+  private countryCache: { at: number; rows: CountryRow[] } | null = null;
+  private countryLoading: Promise<CountryRow[]> | null = null;
+
+  /** 나라가 달린 공개 기사(10분 기억 · 동시에 여럿이 불러도 한 번만 읽는다). 요약은 분야를 가르는 데만 쓰고 기억하지 않는다. */
+  private async countryList(): Promise<CountryRow[]> {
+    if (!this.flags.urlResolve) return [];
+    if (this.countryCache && Date.now() - this.countryCache.at < CLUSTER_TTL_MS) return this.countryCache.rows;
+    if (!this.countryLoading) {
+      const f = this.flags;
+      const conf = fieldProfile().news_fields;
+      this.countryLoading = this.q(
+        `SELECT id, title, summary, source, source_url, left(published_at::text, 10) AS day,
+                ${f.clusterId ? 'cluster_id' : 'NULL AS cluster_id'}, url_resolve->'countries' AS countries
+           FROM articles WHERE ${visibleSql(f)}
+            AND (url_resolve->'countries' IS NOT NULL${f.clusterId ? ' OR cluster_id IS NOT NULL' : ''})`,
+      )
+        .then((raw) => {
+          const rows = countryRows(raw, fieldMatcher(conf?.rules || [], conf?.ignore));
+          this.countryCache = { at: Date.now(), rows };
+          return rows;
+        })
+        .finally(() => {
+          this.countryLoading = null;
+        });
+    }
+    return this.countryLoading;
+  }
+
+  private countryPick(days: number, field?: string) {
+    const known = (fieldProfile().news_fields?.rules || []).some((r) => r.key === field);
+    return { since: sinceDay(kstDayRange(Date.now()).day, days), field: known ? field : undefined };
+  }
+
+  /** 나라마다 기사 수(많은 순) */
+  async getCountries(days: number, field?: string) {
+    const p = this.countryPick(days, field);
+    return { days, field: p.field ?? '', since: p.since || null, countries: countryCounts(await this.countryList(), p) };
+  }
+
+  /** 한 나라의 기사(새 것부터 20건씩) · 모르는 부호면 null */
+  async getCountry(iso3: string, days: number, field: string | undefined, page: number) {
+    if (!Object.prototype.hasOwnProperty.call(COUNTRY_KO, iso3)) return null;
+    const p = this.countryPick(days, field);
+    return { iso3, name: COUNTRY_KO[iso3], days, field: p.field ?? '', page, limit: 20, ...countryPage(await this.countryList(), iso3, p, page, 20) };
   }
 
   /** 묶음 한 개(■3): id = 묶음 열쇠(cluster_id) 또는 묶음 안 아무 기사 id. 대표 + 매체 목록. */

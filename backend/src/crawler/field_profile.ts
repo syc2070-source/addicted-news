@@ -148,6 +148,8 @@ export interface FieldProfile {
     judge_system: string;
     /** NEWS-ADDICT-4 ■2: 요약 호출에 더해 받는 「사안의 크기」(national · regional · notice) — 없으면 묻지 않음 */
     scale_system?: string;
+    /** NEWS-ADDICT-5 ■1: 요약 호출에 더해 받는 「일이 벌어진 나라」(ISO3 목록) — 없으면 묻지 않음 */
+    country_system?: string;
     judge_schema_name: string;
     judge_fit_description: string;
     fallback_summary_line: string;
@@ -233,10 +235,14 @@ export interface FieldProfile {
   encyclopedia: { file: string; link_stop: string[] };
   /** Statory 보고서 API scenario_id */
   statory_scenario_id: string;
+  /** NEWS-ADDICT-5 ■3: 「나라별 뉴스」의 분야 단추 — 낱말(정규식) · ignore = 세기 전에 지우는 글 */
+  news_fields?: { ignore?: string; rules: Array<{ key: string; words: string }> };
   /** NEWS-Q18 ■3: TOP 무게 규칙 상수(articles/cluster_view TopRule) · 없으면 옛 규칙(묶음 크기) */
   top_rank?: {
     /** NEWS-ADDICT-4 ■2: 전국 사안만(cluster_view.TopRule.national_only) */
     national_only?: 'scale' | 'outlets';
+    /** NEWS-ADDICT-5 ■5: 전국 매체가 이 수만큼은 다룬 일만(보일 기사도 전국 매체의 것) */
+    national_outlet_min?: number;
     common_terms?: string[];
     figurative_before?: string;
     national_sources: string[];

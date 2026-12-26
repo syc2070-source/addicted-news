@@ -106,7 +106,7 @@ describe('NEWS-Q28 결정 2 — 신문의 범위 = 기사 폭 하나', () => {
   it('머리띠 head.css(운영 대문과 한 벌)는 건드리지 않음 · 노란 미리보기 띠는 그대로', () => {
     const head = read('assets/home/head.css');
     expect(head).not.toContain('news-w');
-    expect(head).toContain('.head { background: var(--blue-deep);');
+    expect(head).toMatch(/\.head \{[^}]*background: var\(--blue-deep\);/);
     expect(rule('.band')).toContain('background: var(--blue-accent)');
     expect(wide()).not.toContain('.band');
   });

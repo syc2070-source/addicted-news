@@ -53,9 +53,9 @@ describe('NEWS-Q23 · Q24 대문', () => {
     }
   });
 
-  it('구간 순서 = 나라별 통계(지구본 · ADDICT-3) → 주요 뉴스 → 들어온 소식 한 줄 → 분야별 기사 → 해외 → 방송 → 오늘의 중독백과 → 바닥(ADDICT-4)', () => {
+  it('구간 순서 = 주요 뉴스 → 들어온 소식 한 줄 → 분야별 기사 → 나라별 중독뉴스 → 방송 → 오늘의 중독백과 → 바닥(ADDICT-5)', () => {
     const order =
-      /globeSection\(\) \+ topSection\(top\) \+ todaySection\(todayList, counts\) \+ fieldsSection\(picked\) \+\s+worldSection\(grouped, \(top \|\| \[\]\)\.slice\(0, 3\), picked\.seen\) \+ broadcastSection\(casts\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
+      /topSection\(top\) \+ todaySection\(todayList, counts\) \+ fieldsSection\(picked\) \+\s+countrySection\(grouped, \(top \|\| \[\]\)\.slice\(0, 3\), picked\.seen, countries\) \+ broadcastSection\(casts\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
     expect(js).toMatch(order);
   });
 
@@ -248,7 +248,7 @@ describe('NEWS-Q23 · Q24 대문', () => {
       '중독뉴스는 한국과 세계의 중독 소식을 날마다 모아 한 자리에서 보여 주는 곳입니다. 기사와 방송을 자동으로 모으고, 중독이 주제인 것만 골라 싣습니다. 글을 고쳐 쓰지 않으며, 모든 소식은 원문으로 이어집니다.',
     );
     expect(flat).toContain(
-      '싣는 것: 국내 매체 기사 · 방송(다큐·탐사) · 세계 소식 · 중독이슈(같은 소식 묶음) · 연대기',
+      '싣는 것: 국내 매체 기사 · 방송(다큐·탐사) · 세계 소식 · 중독이슈(같은 소식끼리) · 연대기',
     );
     expect(flat).toContain(
       '고르는 법: 자동으로 모은 뒤 규칙과 관문으로 거릅니다. 음주운전 단속·캠페인처럼 중독이 주제가 아닌 소식은 싣지 않습니다.',

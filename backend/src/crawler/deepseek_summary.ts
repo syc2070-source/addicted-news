@@ -7,6 +7,7 @@ import { extractJsonObject } from './json_extract';
 import { judgeSystem, JUDGE_RETRY_SYSTEM, judgeJsonSchema, buildJudgeUser } from './judge_prompt';
 import { fieldProfile } from './field_profile';
 import { ArticleScale, scaleOf } from './article_scale';
+import { countriesOf } from './article_country';
 
 const DEEPSEEK_KEY = process.env.DEEPSEEK_API_KEY || '';
 // 모델명 단일 소스: 환경변수 DEEPSEEK_MODEL. 기본값은 현행 모델(구 deepseek-chat 폐기됨).
@@ -82,7 +83,8 @@ function judgeJsonInstruction(): string {
   // NEWS-ADDICT-4 ■2: 사안의 크기는 요약 호출에 더해 받는다(호출 수 그대로). 관문의 판정 호출에 더하면 관문의 답이 흔들렸다
   // (표본 60건에서 통과 54 · 51 → 43) → 판정 호출의 글은 그대로 둔다.
   const p = fieldProfile().prompts;
-  return p.judge_criteria + JUDGE_FORMAT_TAIL + (p.scale_system ? `\n\n${p.scale_system}` : '');
+  return p.judge_criteria + JUDGE_FORMAT_TAIL + (p.scale_system ? `\n\n${p.scale_system}` : '') +
+    (p.country_system ? `\n\n${p.country_system}` : '');
 }
 
 export function summarySystemKo(): string {
@@ -128,6 +130,7 @@ export type DeepSeekPack = {
   categoryFit?: boolean;     // v5.4: false면 거부
   confidence?: Confidence;   // v5.4: high 아니면 거부(입구 게이트)
   scale?: ArticleScale | null; // NEWS-ADDICT-4 ■2: 사안의 크기(관문에는 쓰지 않음)
+  countries?: string[] | null; // NEWS-ADDICT-5 ■1: 일이 벌어진 나라(ISO3 · 빈 목록 = 분명하지 않음 · null = 답 없음)
 };
 
 /**
@@ -145,7 +148,8 @@ export async function summarizeCombined(
   const translate = !!opts?.translate;
   const catLine = `배정 카테고리: ${opts?.category || '미지정'}\n`;
   const scaleKeys = fieldProfile().prompts.scale_system ? ', scale, scale_reason' : '';
-  const jsonTail = `\n\n반드시 지정한 JSON 형식(titleKo, summary, report_type, category_fit${scaleKeys})만 출력.`;
+  const countryKeys = fieldProfile().prompts.country_system ? ', countries' : '';
+  const jsonTail = `\n\n반드시 지정한 JSON 형식(titleKo, summary, report_type, category_fit${scaleKeys}${countryKeys})만 출력.`;
 
   let userMsg: string;
   if (translate) {
@@ -264,7 +268,7 @@ export async function summarizeCombined(
         try {
           const parsed = extracted as {
             titleKo?: unknown; summary?: unknown; is_incident?: unknown;
-            report_type?: unknown; category_fit?: unknown; confidence?: unknown; scale?: unknown; scale_reason?: unknown;
+            report_type?: unknown; category_fit?: unknown; confidence?: unknown; scale?: unknown; scale_reason?: unknown; countries?: unknown;
           };
           const summary = String(parsed.summary || '').trim().replace(/\n{2,}/g, '\n').trim();
           const titleKo = String(parsed.titleKo || '').trim() || title;
@@ -287,7 +291,7 @@ export async function summarizeCombined(
           const okTitle = translate ? String(parsed.titleKo || '').trim().length > 0 : true;
           if (okTitle && summary.length >= 10) {
             deepseekStats.ok++;
-            return { titleKo, summary, isIncident, categoryFit, confidence, scale: scaleOf(parsed.scale, parsed.scale_reason) };
+            return { titleKo, summary, isIncident, categoryFit, confidence, scale: scaleOf(parsed.scale, parsed.scale_reason), countries: countriesOf(parsed.countries) };
           }
         } catch (pe) {
           // 파싱 실패는 호출 실패와 구분해서 로깅(원인 확정용). 아래 텍스트 폴백으로 진행.
@@ -569,5 +573,6 @@ export async function summarizeKoreanDeepSeek(
     isIncident: dedicated.isIncident,
     confidence: dedicated.confidence,
     scale: pack.scale ?? null,
+    countries: pack.countries ?? null,
   };
 }

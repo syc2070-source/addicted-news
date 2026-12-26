@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>나라별 중독 통계 - 중독뉴스</title>
+  <title>나라별 중독뉴스 - 중독뉴스</title>
   <link rel="stylesheet" href="/assets/fonts/noto-serif-kr/font.css">
-  <link rel="stylesheet" href="/assets/home/head.css?v=addict4">
+  <link rel="stylesheet" href="/assets/home/head.css?v=addict5">
   <link rel="stylesheet" href="/assets/home/home.css?v=q24b">
-  <link rel="stylesheet" href="/assets/countries/countries.css?v=addict3">
-  <link rel="stylesheet" href="/assets/home/addict2.css?v=addict2">
-  <link rel="stylesheet" href="/assets/home/frame.css?v=addict4">
+  <link rel="stylesheet" href="/assets/country_news/country_news.css?v=addict5">
+  <link rel="stylesheet" href="/assets/home/frame.css?v=addict5">
 </head>
 <body>
   <div class="page planB">
@@ -31,13 +30,36 @@
         <a class="out" href="https://www.addictionsociety.net" target="_blank" rel="noopener noreferrer">중독사회 ↗</a>
       </nav>
     </div></header>
-    <main id="countries-app" data-page="list">
+    <main>
       <section class="section">
         <div class="sectionHead"><div class="inner">
-          <h1 class="title">나라별 중독 통계</h1>
+          <h1 class="title">나라별 중독뉴스</h1>
         </div></div>
         <div class="sectionBody"><div class="inner body">
-          <p class="empty">자료를 불러오는 중입니다.</p>
+          <div class="cnTools">
+            <div class="cnGroup" id="cnPeriods" role="group" aria-label="기간 고르기"><span class="cnGroupName">기간</span></div>
+            <div class="cnGroup" id="cnFields" role="group" aria-label="분야 고르기"><span class="cnGroupName">분야</span></div>
+          </div>
+          <div class="cnGrid">
+            <div>
+              <div class="cnGlobe" id="cnGlobe"><p class="globeWait">세계 지도를 불러오는 중입니다.</p></div>
+              <div id="cnLegend"></div>
+              <p class="cnNote" id="cnOld" hidden>국내 매체 기사는 2026년 6월 30일부터의 것만 나라로 나눴습니다.</p>
+              <p class="cnNote">일이 벌어진 나라로 나눴습니다. 나라를 누르면 그 나라 기사가 나옵니다.</p>
+              <h2 class="cnListHead">기사 많은 나라 <span id="cnCount"></span></h2>
+              <ul class="cnCountries" id="cnCountries"></ul>
+              <button type="button" class="cnBtn cnAll" id="cnAll" aria-controls="cnCountries" hidden></button>
+            </div>
+            <div class="cnPanel" id="cnPanel" aria-live="polite">
+              <h2 class="cnHead" id="cnHead">기사를 불러오는 중입니다.</h2>
+              <p class="cnScope" id="cnScope"></p>
+              <ol class="cnRows" id="cnRows"></ol>
+              <p class="cnEmpty" id="cnEmpty" hidden></p>
+              <button type="button" class="cnBtn" id="cnWiden" hidden>모든 분야 · 전체 기간으로 보기</button>
+              <button type="button" class="cnBtn cnMore" id="cnMore" hidden>더 보기</button>
+              <p class="cnSociety" id="cnSociety" hidden><a id="cnSocietyLink" href="https://www.addictionsociety.net/countries" target="_blank" rel="noopener noreferrer">이 나라의 통계는 중독사회에서 봅니다 ↗</a></p>
+            </div>
+          </div>
           <noscript><p class="empty">이 페이지는 자바스크립트가 켜져 있어야 보입니다.</p></noscript>
         </div></div>
       </section>
@@ -55,9 +77,9 @@
     </div>
   </footer>
   <script src="/assets/js/config.js"></script>
-  <script src="/assets/countries/countries_rules.js?v=addict3"></script>
-  <script src="/assets/globe/globe_mount.js?v=addict3"></script>
-  <script src="/assets/countries/countries.js?v=addict3"></script>
+  <script src="/assets/globe/news_globe.js?v=addict5"></script>
+  <script src="/assets/country_news/country_news_rules.js?v=addict5"></script>
+  <script src="/assets/country_news/country_news.js?v=addict5"></script>
   <script src="/assets/js/footer.js"></script>
 </body>
 </html>

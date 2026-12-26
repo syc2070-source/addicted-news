@@ -15,7 +15,7 @@ import { LightRow, TopRule, rankTopWeighted, repeatedTerms } from './cluster_vie
 const front = path.join(__dirname, '..', '..', '..', 'frontend');
 const read = (...p: string[]) => fs.readFileSync(path.join(front, ...p), 'utf8');
 const H = require(path.join(front, 'assets', 'home', 'home_rules.js'));
-const PAGES = ['about', 'category', 'countries', 'country', 'encyclopedia', 'feature', 'rapha', 'reports'].map((p) => `${p}.html`);
+const PAGES = ['about', 'category', 'countries', 'encyclopedia', 'feature', 'rapha', 'reports'].map((p) => `${p}.html`);
 
 describe('NEWS-ADDICT-4 ■2 — 사안의 크기와 주요 뉴스', () => {
   const now = Date.parse('2026-12-26T13:00:00+09:00');

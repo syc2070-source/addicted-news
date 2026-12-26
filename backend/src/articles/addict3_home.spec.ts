@@ -350,7 +350,6 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
     'index.html',
     'about.html',
     'countries.html',
-    'country.html',
     'category.html',
     'feature.html',
     'rapha.html',
@@ -358,19 +357,19 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
     'encyclopedia.html',
   ];
 
-  it('모든 페이지가 같은 틀 파일을 맨 뒤에 부른다 · 줄기 너비는 하나(1240px)', () => {
+  it('모든 페이지가 같은 틀 파일을 맨 뒤에 부른다 · 줄기 너비는 하나(1200px · ADDICT-5)', () => {
     for (const p of pages) {
       const html = read(p);
       const links = [
         ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
       ].map((m) => m[1]);
-      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict4');
+      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict5');
       // 머리 띠: 대문은 home.js 가 짓고, 나머지는 페이지에 적혀 있다
       if (p !== 'index.html') expect(html).toContain('class="head"');
     }
     const css = read('assets', 'home', 'frame.css');
-    expect(css.match(/--frame-max:\s*([^;]+);/)![1]).toBe('1240px');
-    expect(read('assets', 'home', 'head.css')).toContain('max-width: 1240px');
+    expect(css.match(/--frame-max:\s*([^;]+);/)![1]).toBe('1200px');
+    expect(read('assets', 'home', 'head.css')).toContain('max-width: min(1200px, calc(100% - 96px))');
     // 줄기보다 넓은 너비를 따로 적은 곳이 없다
     expect(css).not.toMatch(/100vw|max-width:\s*1[3-9]\d\dpx/);
   });
@@ -381,20 +380,19 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       m.top.title,
       m.fields.title,
       m.broadcast.title,
-      m.world.title,
-      m.globe.title,
+      m.countries.title,
+      m.countries.latest,
     ]).toEqual([
       '주요 뉴스',
       '분야별 기사',
       '방송',
-      '해외 뉴스',
-      '나라별 중독 통계',
+      '나라별 중독뉴스',
+      '해외 최신',
     ]);
     const all =
       read('messages', 'ko.json') +
       read('messages', 'preview', 'ko.json') +
       read('assets', 'home', 'home.js') +
-      read('assets', 'countries', 'countries.js') +
       pages.map((p) => read(p)).join('');
     for (const old of [
       'TOP NEWS',
@@ -408,20 +406,12 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       '오늘의 새 소식',
       '분야별 최신 기사',
       '지난 방송',
+      '나라별 중독 통계',
     ]) {
       // 제목 자리(글 파일의 값 · 태그 안 · 코드의 글)에 옛 제목이 없다
       for (const shape of [`"${old}"`, `>${old}<`, `'${old}'`])
         expect(all).not.toContain(shape);
     }
-  });
-
-  it('대문 차례: 지구본 칸이 주요 뉴스보다 위 · 좁은 화면에서는 지구본을 작게', () => {
-    const home = read('assets', 'home', 'home.js');
-    expect(home).toContain(
-      'globeSection() + topSection(top) + todaySection(todayList, counts)',
-    );
-    expect(home).toContain('maxWidth: window.innerWidth < 900 ? 260 : 400');
-    expect(home).toContain('fieldButtons: true');
   });
 
   it('그리는 코드 · 나라 모양 · 작은 나라의 점은 정본 그대로다(중독사회 origin/main a6330e3)', () => {

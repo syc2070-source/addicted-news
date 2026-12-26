@@ -138,6 +138,8 @@ type Candidate = {
   urlResolve?: UrlResolveState | null;
   /** NEWS-ADDICT-4 ■2: 사안의 크기(요약 호출의 답) */
   scale?: ArticleScale | null;
+  /** NEWS-ADDICT-5 ■2: 일이 벌어진 나라(요약 호출의 답) */
+  countries?: string[] | null;
   sourceId?: string;
   /** NEWS-Q3 ■1: 묶음 둘째 기사(관문 건너뛰고 대표 판정 상속) — 저장 때 제목 닮음 중복으로 버리지 않는다 */
   clusterMember?: boolean;
@@ -646,7 +648,7 @@ function enforceThreeLines(raw: string, title: string): string {
 }
 
 // ---------- OpenAI pack ----------
-type AiPack = { titleKo: string; teaser: string; summary: string; keywords: string[]; suggestedCategory?: CategoryName; isIncident?: boolean; categoryFit?: boolean; confidence?: Confidence; scale?: ArticleScale | null };
+type AiPack = { titleKo: string; teaser: string; summary: string; keywords: string[]; suggestedCategory?: CategoryName; isIncident?: boolean; categoryFit?: boolean; confidence?: Confidence; scale?: ArticleScale | null; countries?: string[] | null };
 
 function safeJsonParse<T>(text: string): T | null {
   try { return JSON.parse(text) as T; } catch { return null; }
@@ -673,6 +675,7 @@ async function generateKoreanPack(originalTitle: string, content: string, lang: 
       categoryFit: pack.categoryFit,
       confidence: pack.confidence,
       scale: pack.scale ?? null,
+      countries: pack.countries ?? null,
     };
   }
 
@@ -1770,7 +1773,7 @@ async function judgeSource(
         sourceUrl, googleUrl, imageUrl, origin: 'crawler', isTop: false, isFeature: false,
         publishedAt, lang, isForeign, blocked: false, blockedReason: null,
         sourceType: conf.sourceType, outletId,
-        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, sourceId: conf.id, kwGroups,
+        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, countries: pack.countries ?? null, sourceId: conf.id, kwGroups,
       });
     }
 
@@ -2003,6 +2006,7 @@ async function finalizeStatoryCandidate(
     isForeign,
     tier,
     scale: pack.scale ?? null,
+    countries: pack.countries ?? null,
   };
 }
 
@@ -2153,6 +2157,7 @@ async function saveCandidates(list: Candidate[]) {
       sourceGrade: c.sourceGrade ?? defaultGrade(c.sourceType),
       urlResolve: c.urlResolve ?? null,
       scale: c.scale ?? null,
+      countries: c.countries ?? null,
     };
     const afterInsert = async (id: number | null) => {
       RUN.known.addSaved({

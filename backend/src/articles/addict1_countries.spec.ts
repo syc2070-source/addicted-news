@@ -308,13 +308,13 @@ describe('NEWS-ADDICT-1 ■5 — 실린 자료(frontend/data/addict_store_export
   });
 });
 
-describe('NEWS-ADDICT-1 ■5 — 쪽 둘 · 대문의 길 하나 · 지구본 없음', () => {
-  it('나라 목록 · 나라 한 곳: 같은 머리띠 · 규칙 파일 → 화면 파일 차례 · noindex 없음', () => {
+describe('NEWS-ADDICT-1 ■5 — 접어 둔 통계 화면(NEWS-ADDICT-5 ■3 ㄱ) · 대문의 길 하나', () => {
+  it('접어 둔 두 화면은 docs/folded 에 그대로 있다(사이트에는 싣지 않는다)', () => {
     for (const [p, mode] of [
       ['countries.html', 'list'],
       ['country.html', 'one'],
     ] as const) {
-      const html = read(p);
+      const html = read(`../docs/folded/NEWS-ADDICT-5_country_stats/${p}`);
       expect(html).toContain(`id="countries-app" data-page="${mode}"`);
       expect(html).toContain('/assets/home/head.css');
       expect(html).toContain('/assets/countries/countries.css');
@@ -335,7 +335,7 @@ describe('NEWS-ADDICT-1 ■5 — 쪽 둘 · 대문의 길 하나 · 지구본 �
     };
     expect(ko.nav.countries).toBe('나라별');
     const js = read('assets/home/home.js');
-    // NEWS-ADDICT-2 ■5: 세계 지도 띠의 「나라 목록 보기」가 더해져 둘(머리 고리 하나 + 지도 띠 하나)
+    // NEWS-ADDICT-2 ■5: 머리 고리 하나 + 나라별 중독뉴스 칸의 「열기」 하나
     expect(js.match(/href="\/countries\.html"/g)).toHaveLength(2);
     expect(js).toContain('n.countries ? \'<a href="/countries.html">\'');
     const pv = JSON.parse(read('messages/preview/ko.json')) as {
@@ -343,9 +343,9 @@ describe('NEWS-ADDICT-1 ■5 — 쪽 둘 · 대문의 길 하나 · 지구본 �
     };
     expect(pv.nav.countries).toBeUndefined();
     // home.js 를 바꿨으므로 부르는 쪽의 ?v= 도 올렸다(하루 기억)
-    expect(read('index.html')).toContain('/assets/home/home.js?v=addict4');
+    expect(read('index.html')).toContain('/assets/home/home.js?v=addict5');
     expect(read('preview/home/index.html')).toContain(
-      '/assets/home/home.js?v=addict4',
+      '/assets/home/home.js?v=addict5',
     );
   });
 

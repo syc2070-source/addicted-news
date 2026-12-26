@@ -44,6 +44,8 @@ export interface UrlResolveState {
   prev?: { source_url: string; source: string | null; outlet_id: string | null };
   /** NEWS-ADDICT-4 ■2: 사안의 크기(같은 JSON 칸에 함께 둠) — 주소를 다시 풀 때도 지우지 않는다 */
   scale?: ArticleScale;
+  /** NEWS-ADDICT-5 ■2: 일이 벌어진 나라(ISO3 · 빈 목록 = 분명하지 않음) — 주소를 다시 풀 때도 지우지 않는다 */
+  countries?: string[];
 }
 
 export interface ResolveRow {
@@ -70,7 +72,10 @@ export interface ResolvePlan {
 export function planResolution(row: ResolveRow, decoded: string | null, now: Date = new Date()): ResolvePlan {
   const attempts = Number(row.url_resolve?.attempts || 0) + 1;
   const at = now.toISOString();
-  const keep = row.url_resolve?.scale ? { scale: row.url_resolve.scale } : {};
+  const keep = {
+    ...(row.url_resolve?.scale ? { scale: row.url_resolve.scale } : {}),
+    ...(row.url_resolve?.countries ? { countries: row.url_resolve.countries } : {}),
+  };
   if (decoded && !isGoogleNewsLink(decoded) && /^https?:\/\//i.test(decoded)) {
     const host = hostOf(decoded);
     return {

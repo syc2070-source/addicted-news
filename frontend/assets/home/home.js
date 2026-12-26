@@ -1,6 +1,6 @@
 // NEWS-Q23 ■2 · Q24 ■3 · 대문 한 벌: 운영 / (body data-home="live" = B · 글 /messages/ko.json · 바닥글은 index.html) ·
 // 미리보기 /preview/home(A = 기본 · B = ?v=b · 글 /messages/preview/ko.json). 자료 = 공개 API(읽기만).
-// 구간 순서(ADDICT-4): 나라별 통계(지구본) → 주요 뉴스(전국 사안만 · 없으면 칸 숨김) → 들어온 소식 한 줄(누르면 목록) → 분야별 기사 → 해외 뉴스 → 방송(같은 방송은 한 편) → 오늘의 중독백과 → 바닥.
+// 구간 순서(ADDICT-5): 주요 뉴스(전국 사안만 · 없으면 칸 숨김) → 들어온 소식 한 줄(누르면 목록) → 분야별 기사 → 나라별 중독뉴스(작은 지구본 · 나라 다섯 · 해외 최신) → 방송(같은 방송은 한 편) → 오늘의 중독백과 → 바닥.
 // 구간은 모두 같은 칸(frame.css): 제목 띠 + 내용이 한 테두리 안에.
 // 운영 수·로그(수집 소스 수 · 차단 · 수동 확인)는 읽지도 싣지도 않는다.
 (function () {
@@ -199,21 +199,6 @@
     }
   }
 
-  // NEWS-ADDICT-3 ■8: 맨 위 칸 = 세계 지도. 넓은 화면은 지구본과 짧은 안내가 나란히, 좁은 화면은 지구본이 위(작게).
-  // 그리는 코드와 나라 모양은 늦게 불러온다(globe_mount.js). 분야 단추는 안내 쪽에 놓인다.
-  function globeSection() {
-    var g = M.globe;
-    if (!g) return '';
-    return section('', g.kicker, g.title, '',
-      '<div class="globeRow">' +
-        '<div class="globeBox globeHome" id="homeGlobe"><p class="globeWait">' + esc(g.wait) + '</p></div>' +
-        '<div class="globeGuide"><p class="globeLead">' + esc(g.desc) + '</p>' +
-          (g.how ? '<p class="globeHow">' + esc(g.how) + '</p>' : '') +
-          '<div id="homeGlobeFields"></div>' +
-          '<p class="more"><a class="link" href="/countries.html">' + esc(g.more) + '</a></p></div>' +
-      '</div>');
-  }
-
   function rowsHtml(list) {
     return '<div class="rows">' + list.map(function (a) {
       return '<article class="row"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
@@ -277,10 +262,18 @@
     });
   }
 
-  function worldSection(grouped, top, seen) {
+  // NEWS-ADDICT-5 ■3: 나라별 중독뉴스 — 작은 지구본 옆에 기사 많은 나라 다섯 곳, 그 아래 「해외 최신」. 그리는 코드는 늦게 받는다(news_globe.js).
+  // 나라마다의 수는 최근 90일. 수를 못 읽으면(백엔드가 옛 판) 지구본 없이 해외 최신만 보인다.
+  function countrySection(grouped, top, seen, countries) {
+    var c = M.countries;
+    var five = ((countries && countries.countries) || []).slice(0, 5);
+    var globe = five.length ? '<div class="cnHome"><div><div class="cnGlobe" id="homeGlobe"><p class="globeWait">' + esc(c.wait) + '</p></div></div>' +
+      '<div><h3 class="cnListHead">' + esc(c.five) + ' <span>' + esc(c.period) + '</span></h3><ul class="cnCountries">' + five.map(function (x) {
+        return '<li><a class="cnCountry" href="/countries.html?c=' + esc(x.iso3) + '"><span class="cnName">' + esc(x.name) + '</span><span class="cnNum">' + esc(fill(c.count, { n: x.count.toLocaleString() })) + '</span></a></li>';
+      }).join('') + '</ul><p class="cnNote">' + esc(c.how) + '</p><p class="more"><a class="link" href="/countries.html">' + esc(c.open) + '</a></p></div></div>' : '';
     var list = window.HomeRules.pickWorld(grouped && grouped.items, top, seen, 6);
-    var body = list.length ? rowsHtml(list) : '<p class="empty">' + esc(grouped ? M.empty : M.failed) + '</p>';
-    return section('', M.world.kicker, M.world.title, M.world.desc, body);
+    var latest = list.length ? rowsHtml(list) : '<p class="empty">' + esc(grouped ? M.empty : M.failed) + '</p>';
+    return section('', '', c.title, '', globe + '<h3 class="cnLatest">' + esc(c.latest) + '</h3>' + latest);
   }
 
   // 오늘의 중독백과(Q24 판 2): 옛 대문과 같은 길 · 같은 후보(최근 조류 우선, 없으면 전체). 「오늘의」이므로 새로 열어도 하루 한 항목(KST 날 번호로 고름).
@@ -357,22 +350,27 @@
       api('/articles/latest-paged?limit=60&page=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
       api('/articles/today-list'),
+      api('/articles/countries?days=90'),
     ]);
   }).then(function (r) {
-    var top = r[0], counts = r[1], casts = r[2], byField = r[3], grouped = r[4], version = r[5], todayList = r[6];
+    var top = r[0], counts = r[1], casts = r[2], byField = r[3], grouped = r[4], version = r[5], todayList = r[6], countries = r[7];
     var picked = window.HomeRules.pickFields(
       FIELDS.map(function (f, i) { return { key: f[0], items: byField[i] }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
     app.innerHTML = headHtml() + '<main>' +
-      globeSection() + topSection(top) + todaySection(todayList, counts) + fieldsSection(picked) +
-      worldSection(grouped, (top || []).slice(0, 3), picked.seen) + broadcastSection(casts) + (M.enc ? '<div id="encSlot"></div>' : '') +
+      topSection(top) + todaySection(todayList, counts) + fieldsSection(picked) +
+      countrySection(grouped, (top || []).slice(0, 3), picked.seen, countries) + broadcastSection(casts) + (M.enc ? '<div id="encSlot"></div>' : '') +
       '</main>' + bottomHtml(version);
     app.setAttribute('data-ready', '1');
     wireToday();
     wirePast();
     var globeBox = document.getElementById('homeGlobe');
     if (globeBox && window.NewsGlobe) {
-      // 좁은 화면(390)에서는 지구본을 작게 — 머리 띠 아래 첫 화면에 지구본 전체가 들어오게
-      window.NewsGlobe.mount(globeBox, { labels: M.globe, fieldButtons: true, fieldsBox: document.getElementById('homeGlobeFields'), maxWidth: window.innerWidth < 900 ? 260 : 400 });
+      // 지구본의 높이 = 너비(300px 안) — 범례는 나라별 중독뉴스 화면에 있다
+      var legend = document.createElement('div');
+      window.NewsGlobe.mount(globeBox, {
+        labels: M.countries, legendBox: legend, maxWidth: 300,
+        onPick: function (iso3) { window.location.assign('/countries.html?c=' + iso3); },
+      }).setCounts(countries.countries);
     }
     if (encLoad) {
       encLoad.then(function (items) {

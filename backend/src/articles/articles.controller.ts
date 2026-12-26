@@ -2,6 +2,7 @@
 import { Controller, Get, NotFoundException, Param, Query } from '@nestjs/common';
 import { ArticlesService, parseKind, parseTier } from './articles.service';
 import { parseGroup } from './cluster_view';
+import { parseDays } from './country_view';
 
 // 목록·검색은 기본 기사만 · ?kind=broadcast 면 방송만(NEWS-Q1 ■4ⓓ)
 // 기본 publish 층만 · ?tier=archive 면 보관만(NEWS-Q2 ■6). 응답 칸 isFresh·publishedTs(■7).
@@ -122,6 +123,20 @@ export class ArticlesController {
       parseTier(tier),
       parseGroup(group),
     );
+  }
+
+  // 나라마다 기사 수(NEWS-ADDICT-5 ■3) — ?days=30|90|0(전체) · ?field=분야 열쇠
+  @Get('countries')
+  getCountries(@Query('days') days?: string, @Query('field') field?: string) {
+    return this.articlesService.getCountries(parseDays(days), field);
+  }
+
+  // 한 나라의 기사 — 새 것부터 20건씩
+  @Get('country/:iso3')
+  async getCountry(@Param('iso3') iso3: string, @Query('days') days?: string, @Query('field') field?: string, @Query('page') page?: string) {
+    const r = await this.articlesService.getCountry(iso3.toUpperCase(), parseDays(days), field, Math.max(1, Math.floor(Number(page)) || 1));
+    if (!r) throw new NotFoundException();
+    return r;
   }
 
   // 기사 상세

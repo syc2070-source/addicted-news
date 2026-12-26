@@ -1,0 +1,58 @@
+/* NEWS-ADDICT-5 ■3 — 나라별 중독뉴스(화면과 대문 칸이 함께 쓴다). 색은 home.css 토큰만. */
+.cnTools { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.cnGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cnGroupName { font-size: var(--fs-sm); color: var(--muted); margin-right: 4px; }
+.cnBtn { appearance: none; font: inherit; font-size: 0.9375rem; min-height: 44px; padding: 0 14px; cursor: pointer; color: var(--text); background: #fff; border: 1px solid #8a97a4; border-radius: 6px; }
+.cnBtn:hover { background: var(--card); }
+.cnBtn[aria-pressed='true'] { background: #2b4763; border-color: #2b4763; color: #fff; font-weight: 600; }
+.cnBtn:focus-visible, .cnTitle:focus-visible, .cnCountry:focus-visible, .newsGlobe canvas:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.cnBtn[disabled] { opacity: .6; cursor: default; }
+
+.cnGrid { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.cnGlobe { min-height: 300px; }
+.newsGlobe .addict-globe-info, .newsGlobe .addict-globe-legend { display: none; }
+.ngLegend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 0.8125rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.ngKey { display: inline-flex; align-items: center; gap: 6px; }
+.ngSwatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #b9b2a1; flex: none; }
+.cnNote { margin-top: 8px; font-size: var(--fs-sm); color: var(--muted); }
+
+.cnListHead { margin-top: 24px; font-size: 1.0625rem; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid var(--line-2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; align-items: baseline; }
+.cnListHead span { font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.cnCountries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.cnCountry { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.cnCountry:hover .cnName { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.cnCountry[aria-current='true'] .cnName { font-weight: 700; color: var(--link); }
+.cnNum { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cnAll { margin-top: 12px; }
+
+.cnPanel { scroll-margin-top: 16px; min-width: 0; }
+.cnHead { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.3; }
+.cnScope { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cnRows { list-style: none; margin: 12px 0 0; padding: 0; border-top: 2px solid var(--line-2); }
+.cnRow { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.cnTitle { font-weight: 600; line-height: 1.5; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.cnTitle:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.cnMeta { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cnEmpty { padding: 24px 0; color: var(--muted); }
+.cnMore { margin-top: 16px; }
+.cnSociety { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+.cnSociety a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+/* hidden 이 display 를 이기게 */
+.cnPanel [hidden], .cnAll[hidden] { display: none; }
+
+/* 대문 칸: 작은 지구본(높이 360px 안) 옆에 나라 다섯 · 아래에 해외 최신 */
+.cnHome { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px 40px; align-items: center; }
+.cnHome .cnGlobe { width: 100%; max-width: 300px; }
+.cnHome .cnCountries { grid-template-columns: minmax(0, 1fr); }
+.cnHome .more { margin-top: 12px; }
+.cnLatest { margin-top: 32px; font-size: 1.0625rem; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid var(--line-2); }
+
+@media (max-width: 899px) {
+  .cnGrid { grid-template-columns: minmax(0, 1fr); }
+  .cnGlobe { min-height: 0; }
+}
+@media (max-width: 599px) {
+  .cnHome { grid-template-columns: minmax(0, 1fr); }
+  .cnHome .cnGlobe { max-width: 240px; margin: 0 auto; }
+  .cnCountries { gap: 0 16px; }
+}
