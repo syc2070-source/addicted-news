@@ -1,0 +1,966 @@
+{
+ "note": "손 답을 모델 답보다 먼저 저장 · alt = 함께 맞다고 본 답",
+ "rows": [
+  {
+   "n": 1,
+   "id": 5455,
+   "foreign": false,
+   "title": "부산금연지원센터, 버스 운전기사 찾아가는 금연 지원…현장 중심 상담 강화 - 복지TV부울경방송",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 2,
+   "id": 6881,
+   "foreign": false,
+   "title": "“무니코틴인데 왜 안 돼” 우기기도…규제 밖 전담 액상, 수입 2배↑ - 중앙일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 3,
+   "id": 8269,
+   "foreign": false,
+   "title": "화성시 동탄구보건소, ‘사업장 이동금연클리닉’ 참여 기업 연중 모집 - 경인미래신문",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 4,
+   "id": 7252,
+   "foreign": false,
+   "title": "800억대 불법 도박사이트 운영…조폭 등 21명 구속 - 연합뉴스TV",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 5,
+   "id": 7189,
+   "foreign": false,
+   "title": "정연화 성남시의회 부의장, “청소년 불법도박 의정 역량 집중” - 인천일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 6,
+   "id": 6921,
+   "foreign": false,
+   "title": "K-마약류 의존성 평가기준, 국제교육으로 확대 - 간호사신문",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 7,
+   "id": 8645,
+   "foreign": false,
+   "title": "군 장병 마약 예방에 민관 협력…건강한 병영문화 만든다 - 경북일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 8,
+   "id": 6781,
+   "foreign": false,
+   "title": "경륜경정총괄본부, 지역과 손잡고 청소년 도박 예방 앞장 - 경기일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 9,
+   "id": 7575,
+   "foreign": false,
+   "title": "울산마약퇴치운동본부-마더스병원 맞손 - 울산신문",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 10,
+   "id": 5756,
+   "foreign": false,
+   "title": "토스, 청소년 불법도박 차단 '우리아이 지킴이' 출시 - 뉴스핌",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 11,
+   "id": 5389,
+   "foreign": false,
+   "title": "\"한번 호기심이 평생 후회로\" 경남경찰, 축제서 마약 예방캠페인 - 연합뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 12,
+   "id": 6783,
+   "foreign": false,
+   "title": "금감원, 군 재정 담당자 금융연수 실시…불법도박·가상자산 교육 강화 - 아시아경제",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 13,
+   "id": 8880,
+   "foreign": false,
+   "title": "경기도, 청소년 마약류 중독 예방 위해 관계기관 협력 강화 - 웹이코노미",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 14,
+   "id": 8487,
+   "foreign": false,
+   "title": "마약류 중독 회복의 핵심은 '연대'…인천함께한걸음센터, 송년 모임 개최 : 라이프 - 의약일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 15,
+   "id": 5457,
+   "foreign": false,
+   "title": "순천교육지원청, 등굣길 금연 캠페인…학생들 ‘흡연 NO’ 다짐 - 호남교육신문",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 16,
+   "id": 8775,
+   "foreign": false,
+   "title": "마약대응 예산, 97억→119억… 중독자 치료·재활 넘어 사회복귀까지 지원[안전한 食·醫·藥, 국민건강 일군다] - 문화일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 17,
+   "id": 6665,
+   "foreign": false,
+   "title": "스크립스코리아항체연구원, 청소년 마약 예방 릴레이 캠페인 동참 - 전자신문",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 18,
+   "id": 8535,
+   "foreign": false,
+   "title": "달서구청소년문화의집, 청소년 마약 예방 앞장 - 한스경제",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 19,
+   "id": 6806,
+   "foreign": false,
+   "title": "복지부, 첫 ‘중독예방·치료·회복 주간’ 운영… 공중보건 차원 통합 대응 모색 - 복지타임즈",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 20,
+   "id": 7727,
+   "foreign": false,
+   "title": "'GTA 6 출시' 프로 스포츠계 게임 중독 논란 확산...\"술먹고 뻗는 것보다 낫다\" - 머니투데이 - 머니투데이",
+   "mine": [],
+   "alt": [],
+   "first": [],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 21,
+   "id": 8844,
+   "foreign": false,
+   "title": "담양군, 수능 마친 고3 수험생에 흡연·음주 예방 교육 - 데일리한국",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 22,
+   "id": 8319,
+   "foreign": false,
+   "title": "'17세 마약 사장', 후배들은 필로폰 배달…10대까지 삼킨 마약망 - 파이낸셜뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 23,
+   "id": 8842,
+   "foreign": false,
+   "title": "담양군, 수능 마친 고3 학생 200여 명 대상 흡연·음주 예방교육... 창평고등학교 3학년 대상 체험형 건강교육 실시 - 한국뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 24,
+   "id": 7086,
+   "foreign": false,
+   "title": "서울시의회 이종민 의원, 서울시 은평병원 마약관리센터 치료 성과 긍정적…전문의 확충과 회복관리 강화해야 - 뉴스줌",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 25,
+   "id": 6990,
+   "foreign": false,
+   "title": "익산시, 중독 예방 온라인 캠페인…행복한 순간 공유하면 80명에 기프티콘 - 한국사회복지저널",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 26,
+   "id": 6424,
+   "foreign": false,
+   "title": "청소년 도박자금 송금 단계부터 막는다…서울경찰·은행 공동 대응 - KBS 뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 27,
+   "id": 9073,
+   "foreign": false,
+   "title": "강원랜드 산림힐링재단, 경찰관 마음건강부터 청소년 중독 예방까지 챙긴다 - 리드경제",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 28,
+   "id": 7976,
+   "foreign": false,
+   "title": "술잔 없이도 이어지는 마음… ‘2026년 음주폐해예방의 달 기념식’ 성료 - 복지타임즈",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 29,
+   "id": 8637,
+   "foreign": false,
+   "title": "영덕군 지사협 아동청소년분과, 초등학생 65명 대상 중독 예방 골든벨 개최 - 대경일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 30,
+   "id": 8652,
+   "foreign": false,
+   "title": "전북금연지원센터 '찾아가는 건강교실' 36곳서 41회 성료 - 뉴시스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 31,
+   "id": 8272,
+   "foreign": false,
+   "title": "니코틴 없다는 전자담배 믿어도 될까⋯식약처 허가 금연보조제 편의점 입점 - 코메디닷컴",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 32,
+   "id": 5653,
+   "foreign": false,
+   "title": "거창군보건소, 어린이와 함께 맨발걷기·금연 캠페인 진행 - 웹이코노미",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 33,
+   "id": 7514,
+   "foreign": false,
+   "title": "함양군, 수능 이후 청소년 보호 및 연말연시 음주·흡연 예방 캠페인 실시 - 경남도민뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 34,
+   "id": 5390,
+   "foreign": false,
+   "title": "[단독]마약중독자 90% 퇴원하면 치료 끝…재발방지 '구멍' - 이데일리",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 35,
+   "id": 6293,
+   "foreign": false,
+   "title": "동선면 경찰은 마약 예방 및 학교 폭력 방지에 대한 인식을 높이기 위한 캠페인을 조직하고 총괄했습니다. - Vietnam.vn",
+   "mine": [
+    "VNM"
+   ],
+   "alt": [],
+   "first": [
+    "VNM"
+   ],
+   "second": [
+    "VNM"
+   ]
+  },
+  {
+   "n": 36,
+   "id": 6877,
+   "foreign": false,
+   "title": "담뱃값 4500원→8500원 인상 제안…신종담배 규제 강화 촉구 - www.hidomin.com",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 37,
+   "id": 8480,
+   "foreign": false,
+   "title": "임신 전후 전자담배 잔류물 노출…생쥐 새끼 폐포 커지고 폐 기능 달라져 - 메디컬투데이",
+   "mine": [
+    "AUS"
+   ],
+   "alt": [],
+   "first": [
+    "AUS"
+   ],
+   "second": [
+    "AUS"
+   ]
+  },
+  {
+   "n": 38,
+   "id": 6463,
+   "foreign": false,
+   "title": "전북창조경제혁신센터, 청소년 불법도박 근절 릴레이 캠페인 참여 - 전북도민일보",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 39,
+   "id": 5586,
+   "foreign": false,
+   "title": "용인특례시 중독관리통합지원센터, 청소년 스마트폰 중독 예방교육 실시 - 웹이코노미",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 40,
+   "id": 6526,
+   "foreign": false,
+   "title": "청소년 도박 이어 마약도 자진신고…경찰, 치유·회복 지원 - 파이낸셜뉴스",
+   "mine": [
+    "KOR"
+   ],
+   "alt": [],
+   "first": [
+    "KOR"
+   ],
+   "second": [
+    "KOR"
+   ]
+  },
+  {
+   "n": 41,
+   "id": 8161,
+   "foreign": true,
+   "title": "금지는 보호가 아니다: 규제가 곧 보호다",
+   "mine": [
+    "CHL"
+   ],
+   "alt": [],
+   "first": [
+    "CHL"
+   ],
+   "second": [
+    "CHL"
+   ]
+  },
+  {
+   "n": 42,
+   "id": 9121,
+   "foreign": true,
+   "title": "세계보건기구, 알코올 정책 사업 축소",
+   "mine": [],
+   "alt": [],
+   "first": [],
+   "second": []
+  },
+  {
+   "n": 43,
+   "id": 6312,
+   "foreign": true,
+   "title": "차세대 경구용 니코틴 파우치 '온! 플러스' - CStore Decisions",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 44,
+   "id": 8229,
+   "foreign": true,
+   "title": "마호닝 카운티 검사, 학교들에 청소년 전자담배 대응 프로그램 참여 촉구",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 45,
+   "id": 5157,
+   "foreign": true,
+   "title": "세계 참치 수도에서 어부들이 마약 전쟁에 휘말리다",
+   "mine": [
+    "ECU"
+   ],
+   "alt": [
+    [
+     "ECU",
+     "USA"
+    ]
+   ],
+   "first": [
+    "ECU"
+   ],
+   "second": [
+    "ECU",
+    "USA"
+   ]
+  },
+  {
+   "n": 46,
+   "id": 8180,
+   "foreign": true,
+   "title": "오하이오 마호닝 카운티 검찰청, 학교 대상 흡입형 전자담배 예방 프로그램 시작",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 47,
+   "id": 5666,
+   "foreign": true,
+   "title": "독일, 재원 확보 위해 담배·주류 세금 인상 승인",
+   "mine": [
+    "DEU"
+   ],
+   "alt": [],
+   "first": [
+    "DEU"
+   ],
+   "second": [
+    "DEU"
+   ]
+  },
+  {
+   "n": 48,
+   "id": 6979,
+   "foreign": true,
+   "title": "목요일 건강 보고서: 장기간 전자담배 흡연, 장기 폐 건강 해칠 수 있다는 연구 결과 - WBRZ",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 49,
+   "id": 5595,
+   "foreign": true,
+   "title": "코네티컷주는 도박 중독을 어떻게 관리하고 있나",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 50,
+   "id": 8552,
+   "foreign": true,
+   "title": "자선단체, 청소년 전자담배 사용에 대한 국가적 대응 촉구",
+   "mine": [
+    "GBR"
+   ],
+   "alt": [],
+   "first": [
+    "GBR"
+   ],
+   "second": [
+    "GBR"
+   ]
+  },
+  {
+   "n": 51,
+   "id": 6507,
+   "foreign": true,
+   "title": "10대 도박 막는 데 '아이들과의 대화'만으로는 부족 — KSL 뉴스",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 52,
+   "id": 8728,
+   "foreign": true,
+   "title": "콜롬비아, 대통령 겨냥 드론 공격 용의자 추적",
+   "mine": [
+    "COL"
+   ],
+   "alt": [
+    [
+     "COL",
+     "USA"
+    ]
+   ],
+   "first": [
+    "COL"
+   ],
+   "second": [
+    "COL"
+   ]
+  },
+  {
+   "n": 53,
+   "id": 7859,
+   "foreign": true,
+   "title": "연구 결과, 니코틴 없는 전자담배도 급성 혈관 변화 일으켜",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 54,
+   "id": 7206,
+   "foreign": true,
+   "title": "CHI 헬스 전문의, 폐암 인식의 달 맞아 학교에 전자담배 경고 메시지 전달",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 55,
+   "id": 6889,
+   "foreign": true,
+   "title": "미시간주 10개 카운티에 신종 합성 오피오이드 경고 발령",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 56,
+   "id": 5958,
+   "foreign": true,
+   "title": "필라델피아시, 10대 흡연 예방 '킥 더 베이프' 캠페인 시작",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 57,
+   "id": 6980,
+   "foreign": true,
+   "title": "오하이오주 여성단체, 불법 전자담배 차단立法 지지 서한",
+   "mine": [
+    "USA"
+   ],
+   "alt": [],
+   "first": [
+    "USA"
+   ],
+   "second": [
+    "USA"
+   ]
+  },
+  {
+   "n": 58,
+   "id": 9178,
+   "foreign": true,
+   "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+   "mine": [
+    "CHL"
+   ],
+   "alt": [],
+   "first": [
+    "CHL"
+   ],
+   "second": [
+    "CHL"
+   ]
+  },
+  {
+   "n": 59,
+   "id": 6535,
+   "foreign": true,
+   "title": "피지 구세군 중독 회복 프로그램, 야코나(카바) 섭취를 교차중독으로 다뤄",
+   "mine": [
+    "FJI"
+   ],
+   "alt": [],
+   "first": [
+    "FJI"
+   ],
+   "second": [
+    "FJI"
+   ]
+  },
+  {
+   "n": 60,
+   "id": 6939,
+   "foreign": true,
+   "title": "구강 니코틴 제품 합법화, 새 담배 제품의 문 열 수 있어 - 뉴질랜드 보건연합",
+   "mine": [
+    "NZL"
+   ],
+   "alt": [],
+   "first": [
+    "NZL"
+   ],
+   "second": [
+    "NZL"
+   ]
+  }
+ ]
+}
