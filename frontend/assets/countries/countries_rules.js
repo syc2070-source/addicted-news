@@ -15,6 +15,10 @@
   var NO_VALUE = '공식 수 없음';
   var NO_YEAR = '해 없음';
   var NO_CONTINENT = '대륙 표기 없음';
+  // 「대상」 글이 이 말로 시작하면 나라 전체가 아니라 일부(업종 하나 · 주 하나)만 잰 값이다 → 값 옆에 이 말을 보인다
+  var PARTIAL = '일부만 잰 값';
+  // 법적 지위 다섯 갈래와 색(중독사회 사이트와 같은 값 · 색만으로 가르지 않게 범례와 안내 글에 갈래 이름이 함께 나온다)
+  var STATUS = [['허용', '#1baf7a'], ['면허제', '#2a78d6'], ['국영 독점', '#c44a8a'], ['금지', '#eb6834'], ['규정 없음', '#8a8f96']];
 
   /** 파일이 약속한 꼴인가(아니면 까닭 글). */
   function checkExport(j) {
@@ -68,6 +72,7 @@
       sourceUrl: /^https?:\/\//i.test(String(i.source_url || '')) ? String(i.source_url) : '',
       measures: String(i.measures || '').trim(),
       population: String(i.population || '').trim(),
+      partial: String(i.population || '').trim().indexOf(PARTIAL) === 0,
       ourReading: i.our_reading === true,
     };
   }
@@ -186,6 +191,79 @@
     return { exported_at: j.exported_at || null, fields: (j.fields || []).slice(), countries: countries };
   }
 
+  /** 주소의 f= 값이 이 파일의 분야이면 그 분야, 아니면 ''. */
+  function fieldOf(j, f) {
+    var k = String(f || '').trim().toLowerCase();
+    return k && (j.fields || []).indexOf(k) !== -1 ? k : '';
+  }
+
+  /** 나라 페이지 주소 — 분야를 골랐으면 f= 를 붙인다. */
+  function countryHref(iso3, field) {
+    return '/country.html?c=' + encodeURIComponent(iso3) + (field ? '&f=' + encodeURIComponent(field) : '');
+  }
+
+  /** 고른 분야를 맨 위로, 나머지는 파일 차례 그대로. 고른 분야가 없으면 first = null(모든 분야를 펼쳐 보인다). */
+  function splitFields(rows, field) {
+    var first = null, rest = [];
+    (rows || []).forEach(function (r) {
+      if (field && r.field === field && !first) first = r;
+      else rest.push(r);
+    });
+    return { first: first, rest: rest };
+  }
+
+  /** 「일부만 잰 값 — 카지노만(…) — 복권 · 경마는 빠진다 · …」 → 「카지노만(…)」(무엇만 쟀는지 한 마디). */
+  function partialScope(population) {
+    var s = String(population || '').trim();
+    if (s.indexOf(PARTIAL) !== 0) return '';
+    s = s.slice(PARTIAL.length).replace(/^[\s—–\-:·]+/, '');
+    var cut = s.search(/\s[—–]\s/);
+    return (cut > 0 ? s.slice(0, cut) : s).trim();
+  }
+
+  /**
+   * 세계 지도에서 값으로 칠할 통계들(분야 하나) — 수 값이 있는 나라가 min 곳 이상인 것만, 나라 수 많은 차례로 most 개까지.
+   * values = { ISO3: [값, 해] | [값, 해, 일부만 잰 범위] } · partial = 일부만 잰 값이 하나라도 있는가.
+   */
+  function globeMeasures(j, field, min, most) {
+    var by = {}, order = [];
+    (j.countries || []).forEach(function (c) {
+      (c.cells || []).forEach(function (cell) {
+        if (cell.field !== field) return;
+        (cell.indicators || []).forEach(function (i) {
+          if (!i.code) return;
+          // 글 값 가운데 법적 지위 다섯 갈래는 갈래 색으로 칠한다(다른 글 값은 지도에 올리지 않는다)
+          var text = i.value_text == null ? '' : String(i.value_text).trim();
+          if (typeof i.value !== 'number' && STATUS.some(function (s) { return s[0] === text; })) {
+            var k = by[i.code];
+            if (!k) {
+              k = by[i.code] = { code: i.code, name: String(i.name || i.code), unit: '', layer: cell.layer, values: {}, partial: false,
+                categories: STATUS.map(function (s) { return { value: s[0], label: s[0], color: s[1] }; }) };
+              order.push(k);
+            }
+            if (!k.values[c.iso3]) k.values[c.iso3] = [text, i.year == null || i.year === '' ? null : Number(i.year)];
+            return;
+          }
+          if (typeof i.value !== 'number' || !isFinite(i.value)) return;
+          var m = by[i.code];
+          if (m && m.categories) return;
+          if (!m) { m = by[i.code] = { code: i.code, name: String(i.name || i.code), unit: String(i.unit || '').trim(), layer: cell.layer, values: {}, partial: false }; order.push(m); }
+          if (m.values[c.iso3]) return;
+          var scope = partialScope(i.population);
+          var year = i.year == null || i.year === '' ? null : Number(i.year);
+          m.values[c.iso3] = scope ? [i.value, year, scope] : [i.value, year];
+          if (scope) m.partial = true;
+        });
+      });
+    });
+    return order
+      .map(function (m, n) { return { m: m, n: n, size: Object.keys(m.values).length }; })
+      .filter(function (x) { return x.size >= (min || 5); })
+      .sort(function (a, b) { return b.size - a.size || a.n - b.n; })
+      .slice(0, most || 12)
+      .map(function (x) { return x.m; });
+  }
+
   /** 내보낸 때(UTC ISO) → 「2026-12-26 16:27 KST」. 읽히지 않으면 ''. (화면에는 쓰지 않는다 · 시험과 보고용) */
   function exportedAtKst(iso) {
     var t = Date.parse(iso);
@@ -194,7 +272,8 @@
   }
 
   return {
-    CONTRACT: CONTRACT, FIELD_KO: FIELD_KO, LAYER_KO: LAYER_KO, NO_VALUE: NO_VALUE, NO_YEAR: NO_YEAR, NO_CONTINENT: NO_CONTINENT,
+    STATUS: STATUS, CONTRACT: CONTRACT, FIELD_KO: FIELD_KO, LAYER_KO: LAYER_KO, NO_VALUE: NO_VALUE, NO_YEAR: NO_YEAR, NO_CONTINENT: NO_CONTINENT, PARTIAL: PARTIAL,
+    fieldOf: fieldOf, countryHref: countryHref, splitFields: splitFields, partialScope: partialScope, globeMeasures: globeMeasures,
     checkExport: checkExport, fieldName: fieldName, layerName: layerName, countryName: countryName, formatNumber: formatNumber,
     indicatorView: indicatorView, cellOf: cellOf, matrix: matrix, coverage: coverage, byContinent: byContinent, matches: matches,
     findCountry: findCountry, exportedAtKst: exportedAtKst, asOfDate: asOfDate, sourceGroups: sourceGroups, sourceLine: sourceLine, globeIndex: globeIndex,

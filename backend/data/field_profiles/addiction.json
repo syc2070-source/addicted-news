@@ -1462,7 +1462,13 @@
     "local_patterns": ["^\\S{1,8}(시|군|구)(청|의회|보건소)?\\s*[,·]"],
     "local_penalty": -2,
     "per_report": 0.5,
-    "report_cap": 2
+    "report_cap": 2,
+    "_addict3_comment": "NEWS-ADDICT-3 ■3(12-26): outlet_first = national_score → 「같은 소식」 가산(per_report)을 묶음의 기사 수가 아니라 그 사안을 다룬 서로 다른 전국 매체 수로 센다(같은 매체의 기사 여럿 · 제목이 글자까지 같은 받아 실은 기사는 한 매체). 모든 매체 수를 첫 열쇠로 놓으면(all) 12-13 ~ 12-26 의 42자리에서 전국 사안이 27 → 10 으로 줄어 쓰지 않는다. 이 값이 켜져 있으면 창을 7일로 넓혀 셋을 채우지 않는다. event_notice = 보이는 제목에 아래 낱말이 있으면 「한 기관의 행사 알림」으로 보고 아래로 — 표본 50건에서 36건(72%)만 맞아 켜지 않음(enabled false · 낱말은 세기 전에 못박은 그대로). 잰 값은 docs/reports/202612/NEWS-ADDICT-3_1226.txt.",
+    "outlet_first": "national_score",
+    "event_notice": {
+      "enabled": false,
+      "words": ["협의체", "업무협약", "협약", "MOU", "캠페인", "간담회", "발대식", "위촉", "수료", "성료", "개최", "실시", "진행", "운영", "특강", "모집", "워크숍", "설명회", "찾아가는", "홍보", "기념식", "표창", "수상", "선정", "성황"]
+    }
   },
   "statory_scenario_id": "addiction"
 }

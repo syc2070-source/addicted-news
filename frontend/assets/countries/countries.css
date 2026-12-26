@@ -63,3 +63,21 @@
   .ctyList, .indList { grid-template-columns: 1fr; }
   .ctyMatrix th, .ctyMatrix td { padding: 8px; }
 }
+
+/* ── NEWS-ADDICT-3 ■4: 고른 분야는 맨 위에 펼치고, 다른 분야는 접어 둔다 ── */
+.ctyOthers { margin-top: 48px; font-family: var(--serif); font-size: 1.125rem; font-weight: 500; color: var(--muted); }
+.ctyOthersNote { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+.ctyFold { margin-top: 12px; border: 1px solid var(--line-2); border-radius: 6px; padding: 0 16px; }
+.ctyFold[open] { padding-bottom: 16px; }
+.ctyFoldSum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.ctyFoldSum:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.ctyFoldName { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
+.ctyFoldCount { font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ── NEWS-ADDICT-3 ■6: 일부만 잰 값 — 값 바로 옆 ── */
+.indTag.partial { border-color: #8a5a00; color: #6b4500; background: #fff6e0; font-weight: 600; }
+
+/* ── NEWS-ADDICT-3 ■8: 지구본에 칠할 통계 고르기(나라 목록 페이지) ── */
+.globeMeasure { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: var(--space-2); font-size: var(--fs-sm); color: var(--muted); }
+.globeMeasure select { min-height: 44px; max-width: 100%; padding: 6px 10px; font: inherit; font-size: 0.9375rem; color: var(--text); background: #fff; border: 1px solid #8a97a4; border-radius: 6px; }
+.globeMeasure select:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }

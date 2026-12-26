@@ -151,7 +151,8 @@ describe('NEWS-ADDICT-2 ■4 — 칸의 수와 펼친 목록의 건수', () => {
               : c.where.sourceType !== 'broadcast' &&
                 c.where.isForeign === (kind === 'world')),
         );
-      expect(pick('count')).toHaveLength(1);
+      // NEWS-ADDICT-3 ■5: 수 문은 둘 — 그날 수와 최근 7일 수(같은 조건 · 날 범위만 넓다)
+      expect(pick('count')).toHaveLength(2);
       expect(pick('find')).toHaveLength(1);
       expect(pick('find')[0].where).toEqual(pick('count')[0].where);
       expect(pick('find')[0].take).toBeUndefined(); // 행 한계 없음 → 수와 목록이 어긋날 수 없다
@@ -272,9 +273,9 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
     typeof R.globeIndex
   >;
 
-  it('그리는 코드와 나라 모양은 정본을 그대로 베낀 것이다(중독사회 origin/main f94c099 · 고치면 이 시험이 깨진다)', () => {
+  it('그리는 코드와 나라 모양은 정본을 그대로 베낀 것이다(중독사회 origin/main a6330e3 · ADDICT-3 에서 다시 가져옴 · 고치면 이 시험이 깨진다)', () => {
     expect(sha('assets', 'globe', 'addict-globe.mjs')).toBe(
-      'bc3e9454287e6daa3bb8ec919b950c9b6677ce03b84b027759630515d01ad162',
+      '8174c99f05840e6756a2225d800e7f96d502dcfff6c0092e63852b4035a9c03d',
     );
     expect(sha('assets', 'globe', 'ne110m-countries.json')).toBe(
       '5fac0ea1d0536e753648d1b148e7f53b894717606d2e202597e3b64c5fd8d37c',
@@ -323,7 +324,7 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
       expect(page).not.toContain('ne110m-countries.json');
     }
     const home = read('assets', 'home', 'home.js');
-    expect(home.indexOf('globeSection() + todaySection(')).toBeGreaterThan(-1); // 「오늘 들어온 소식」 바로 위
+    expect(home.indexOf('globeSection() + topSection(')).toBeGreaterThan(-1); // ADDICT-3 ■8: 맨 위(주요 뉴스보다 위)
     expect(read('assets', 'countries', 'countries.js')).toContain(
       'fieldButtons: true',
     );

@@ -36,10 +36,23 @@
       var b = list && list[key];
       if (b && Array.isArray(b.items)) {
         var items = rows(b.items);
-        return { key: key, count: items.length, canOpen: true, items: items, latestDay: b.latestDay || null, latest: rows(b.latest) };
+        return { key: key, count: items.length, week: weekOf(list, key), canOpen: true, items: items, latestDay: b.latestDay || null, latest: rows(b.latest) };
       }
-      return { key: key, count: Number(counts && counts[key]) || 0, canOpen: false, items: [], latestDay: null, latest: [] };
+      return { key: key, count: Number(counts && counts[key]) || 0, week: null, canOpen: false, items: [], latestDay: null, latest: [] };
     });
+  }
+
+  /** 최근 7일 수(응답의 week 칸) — 없거나 수가 아니면 null(그러면 화면에 적지 않는다). */
+  function weekOf(list, key) {
+    var w = list && list.week;
+    var n = w ? Number(w[key]) : NaN;
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+
+  /** 칸의 수 줄: 「오늘 0편 · 최근 7일 23편」. 7일 수가 없으면 앞 마디만. when = 「오늘」 또는 「12월 25일」. */
+  function countLine(tile, when, unit) {
+    var head = when + ' ' + tile.count + unit;
+    return tile.week == null ? head : head + ' · 최근 7일 ' + tile.week + unit;
   }
 
   /** 펼친 자리에 보일 것: 그날 목록(있으면) 또는 「없음 + 가장 최근 다섯 건」. */
@@ -53,5 +66,5 @@
     return (list && list.day) || (counts && counts.day) || null;
   }
 
-  return { KEYS: KEYS, monthDay: monthDay, tiles: tiles, panel: panel, dayOf: dayOf };
+  return { KEYS: KEYS, monthDay: monthDay, tiles: tiles, panel: panel, dayOf: dayOf, weekOf: weekOf, countLine: countLine };
 });

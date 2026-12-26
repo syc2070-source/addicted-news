@@ -1,5 +1,5 @@
 /**
- * addict-globe — 돌리는 지구본 (SOC-ADDICT-1 ■4 · 첫 판)
+ * addict-globe — 돌리는 지구본 (SOC-ADDICT-1 ■4 첫 판 · SOC-ADDICT-2 ■4 둘째 판 · SOC-ADDICT-3 ■3 셋째 판)
  *
  * 정본은 이 파일: addiction-society 저장소 frontend-next/src/globe/addict-globe.mjs
  * 다른 사이트는 이 파일을 통째로 베껴 쓴다. 고칠 일이 있으면 정본을 고치고 다시 베낀다.
@@ -7,29 +7,44 @@
  * 틀(React · Next 등)과 다른 꾸러미에 기대지 않는다 — 브라우저의 canvas 2D 와 DOM 만 쓴다.
  * 나라 모양은 globe_shapes_v1 파일(tools/globe/build-shapes.mjs 가 Natural Earth 110m 에서 지음)을 받는다:
  *   { source, scale, version, countries: [ { iso3, name_en, name_ko, continent, rings: [[경도, 위도, …], …] } ] }
+ * 110m 모양에 없는 작은 나라는 점으로 받는다(frontend-next/tools/build-globe-points.mts 가 지음):
+ *   points: [ { iso3, name_en, name_ko, lon, lat } ]
  *
  * 쓰는 법:
  *   import { createGlobe } from './addict-globe.mjs';
  *   const globe = createGlobe(element, {
- *     shapes,                                  // 위 파일을 읽은 것
+ *     shapes,                                  // 위 모양 파일을 읽은 것
+ *     points,                                  // 작은 나라 점(없어도 된다)
  *     locale: 'ko',                            // 나라 이름 칸(ko → name_ko · 그 밖 → name_en)
- *     hrefFor: (iso3) => `/countries/${iso3}`, // 나라를 누르면 가는 주소
- *     linkable: (iso3) => true,                // 나라 쪽이 있는 나라만 눌린다
+ *     hrefFor: (iso3) => `/countries/${iso3}`, // 나라 페이지 주소(안내 칸의 링크 · 누르면 가는 곳)
+ *     linkable: (iso3) => true,                // 나라 페이지가 있는 나라만 눌린다
  *     onPick: (iso3) => {},                    // 주면 주소로 가는 대신 이것을 부른다
- *     labels: { aria, noData, source },        // 화면 글(번역은 부르는 쪽이)
- *     center: [127, 30],                       // 처음 보는 곳 [경도, 위도]
+ *     labels: { aria, noData, partial, partialNote, open }, // 화면 글(번역은 부르는 쪽이) · partialNote = 범위 글이 없을 때 안내 칸에 적는 풀이
+ *     scopeText: (scope) => scope,             // 「일부만 잰 값」 옆에 적을 범위 글(빈 글이면 적지 않는다)
+ *     center: [127.8, 36],                     // 처음 보는 곳 [경도, 위도] — 기본은 한국이 가운데
+ *     maxWidth: 560,                           // 지구본의 가장 큰 너비(px)
  *   });
- *   globe.setData({ title, unit, note, values: { KOR: 12.3, USA: [8.1, 2022] } });  // 값으로 칠하기 · null 이면 칠 없음
+ *   globe.setData({ title, unit, note, valueLabel, values: { KOR: 12.3, USA: [8.1, 2022], GBR: [3, 2025, '범위 글'] } });
+ *     valueLabel(없어도 된다): 이름 옆에 값을 적는 틀 — '지표 {v}개' 처럼 {v} 자리에 값이 들어간다. 없으면 「값 단위」.
  *   globe.destroy();
  *
- * 이 판이 하는 것: 정사영(둥근 지구) · 끌어서 돌리기 · 화살표 글쇠로 돌리기 · 나라 위에 올리면 이름과 값 ·
- *   나라 누르면 그 나라 쪽으로 · 값을 다섯 단으로 칠하기 · 값 없는 나라는 빗금 · 범례.
+ * 값 칸: 수 · [수, 해] · [수, 해, 범위 글]. 범위 글이 있으면 그 값은 「일부만 잰 값」(주 하나 · 업종 하나 등)이다.
+ *   일부만 잰 값은 다른 값과 같은 색으로 칠하지 않는다 — 점무늬로 따로 그리고, 색 묶음의 경계를 셀 때도 뺀다.
+ * 색 묶음: 값을 차례대로 세워 같은 수의 나라씩 다섯 묶음으로 나눈다(큰 값 하나에 나머지가 한 색으로 눌리지 않는다).
+ *   범례에 묶음마다 가장 작은 값과 가장 큰 값을 적는다.
+ * 갈래 값: setData 에 categories: [ { value, label, color } ] 를 주면 값 칸의 수 자리에 갈래 글(value)이 온다 —
+ *   갈래마다 그 색으로 칠하고 범례에 모두 적는다. 색만으로 가르지 않게 올려 보기와 안내 칸에 갈래 이름(label)이 글로 나온다.
+ *
+ * 누르기: 마우스 = 나라를 누르면 그 나라 페이지로 간다. 다만 그 값이 「일부만 잰 값」이면 먼저 지구본 아래 안내 칸에
+ *   알리고(링크 포함), 같은 나라를 한 번 더 누르면 간다. 터치 = 올려 보기가 없으므로 늘 안내 칸을 먼저 보이고,
+ *   같은 나라를 한 번 더 누르거나 안내 칸의 링크를 누르면 간다.
+ * 돌리기: 마우스로 끌기 · 화살표 키 · 터치는 좌우로 밀기(위아래로 밀면 페이지가 넘어간다 — touch-action: pan-y).
+ *
  * 이 판이 못 하는 것(그대로 적는다):
  *   - 뒤쪽 가리기는 가장자리에 붙이기로 한다(뒤로 넘어간 점을 지구 가장자리로 끌어다 붙임). 가장자리를 가로지르는
  *     긴 변은 진짜 경계와 조금 어긋난다. 참 자르기(대원 교점)는 하지 않았다.
- *   - 110m 모양에는 작은 섬나라가 없다(싱가포르 · 몰타 · 몰디브 등). 그런 나라는 그려지지 않고 눌리지 않는다.
- *     모양이 있는 작은 나라는 가까운 꼭짓점(8px 안)으로 눌리게 했다.
- *   - 확대 · 축소, 관성 돌리기, 터치로 위아래 돌리기(쪽 넘김과 겹쳐 가로 끌기만 받는다)는 없다.
+ *   - 작은 나라의 점은 크기가 같다(넓이를 뜻하지 않는다). 점이 서로 가까운 곳(카리브해)은 가장 가까운 점이 눌린다.
+ *   - 확대 · 축소, 관성 돌리기, 터치로 위아래 돌리기는 없다.
  *   - 국경은 Natural Earth 기본 판 그대로다(관점별 판을 고르지 않았다).
  */
 
@@ -46,6 +61,9 @@ export const COLORS = {
   border: '#ffffff',
   hover: '#c2703d',
   grid: '#dde3e7',
+  // 일부만 잰 값 — 옅은 바탕에 짙은 점
+  partialBase: '#e3ebf2',
+  partialDot: '#2a5078',
 };
 
 /**
@@ -156,18 +174,30 @@ export function rampColor(i, n) {
   return RAMP[Math.round((i * (RAMP.length - 1)) / (n - 1))];
 }
 
-/** 값 칸 읽기 — 수 또는 [수, 해] */
-export function readValue(v) {
-  if (Array.isArray(v)) return Number.isFinite(v[0]) ? { value: v[0], year: v[1] ?? null } : null;
-  return Number.isFinite(v) ? { value: v, year: null } : null;
-}
-
 const el = (tag, style, text) => {
   const node = document.createElement(tag);
   if (style) node.setAttribute('style', style);
   if (text !== undefined) node.textContent = text;
   return node;
 };
+
+/** 값 칸 읽기 — 수 · [수, 해] · [수, 해, 범위 글]. 수 자리에 글이 오면 갈래 값이다. */
+export function readValue(v) {
+  const ok = (x) => Number.isFinite(x) || (typeof x === 'string' && x !== '');
+  if (Array.isArray(v)) {
+    return ok(v[0]) ? { value: v[0], year: v[1] ?? null, scope: typeof v[2] === 'string' ? v[2] : null } : null;
+  }
+  return ok(v) ? { value: v, year: null, scope: null } : null;
+}
+
+/**
+ * 누른 나라를 어떻게 할까 — 'go'(나라 페이지로) · 'show'(안내 칸 먼저).
+ * 터치는 올려 보기가 없으니 처음에는 늘 안내 · 마우스는 「일부만 잰 값」일 때만 안내. 같은 나라를 다시 누르면 간다.
+ */
+export function pressAction({ touch, partial, sameAsSelected }) {
+  if (sameAsSelected) return 'go';
+  return touch || partial ? 'show' : 'go';
+}
 
 /**
  * 지구본을 container 안에 짓는다. 브라우저에서만 부른다.
@@ -176,32 +206,53 @@ const el = (tag, style, text) => {
  */
 export function createGlobe(container, options) {
   const opt = options ?? {};
-  const labels = { aria: 'Globe', noData: 'No value', source: '', ...(opt.labels ?? {}) };
+  const labels = {
+    aria: 'Globe',
+    noData: 'No value',
+    partial: 'Partial coverage',
+    open: 'Open country page',
+    ...(opt.labels ?? {}),
+  };
   const indexed = indexShapes(opt.shapes);
+  const points = Array.isArray(opt.points) ? opt.points : [];
   const nameOf = (c) => (opt.locale === 'ko' ? c.name_ko || c.name_en : c.name_en || c.iso3);
   const linkable = opt.linkable ?? (() => true);
   const format = opt.format ?? ((n) => n.toLocaleString(opt.locale));
-  let lon0 = opt.center?.[0] ?? 127;
-  let lat0 = opt.center?.[1] ?? 30;
+  const scopeText = opt.scopeText ?? ((s) => s);
+  let lon0 = opt.center?.[0] ?? 127.8;
+  let lat0 = opt.center?.[1] ?? 36;
   let data = null;
   let scale = null;
+  /** 갈래 값 → { label, color } (갈래 벌일 때만) */
+  let cats = null;
+  /** 지금 벌에 「일부만 잰 값」이 하나라도 있는가(범례에 적는다) */
+  let anyPartial = false;
   let hover = null;
+  let selected = null;
   let frame = 0;
   let size = 0;
 
-  const wrap = el('div', 'position:relative;width:100%;max-width:560px;margin:0 auto;');
-  const canvas = el('canvas', 'display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab;border-radius:50%;');
+  const wrap = el('div', `position:relative;width:100%;max-width:${opt.maxWidth ?? 560}px;margin:0 auto;`);
+  wrap.className = 'addict-globe-wrap';
+  const canvas = el(
+    'canvas',
+    'display:block;width:100%;aspect-ratio:1/1;touch-action:pan-y;cursor:grab;border-radius:50%;',
+  );
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', labels.aria);
   const tip = el(
     'div',
     'position:absolute;pointer-events:none;display:none;padding:4px 8px;border-radius:6px;font-size:13px;line-height:1.4;' +
-      'background:#28323a;color:#fff;white-space:nowrap;transform:translate(-50%,-140%);z-index:1;',
+      'background:#28323a;color:#fff;width:max-content;max-width:240px;transform:translate(-50%,-125%);z-index:1;',
   );
-  const legend = el('div', 'margin-top:12px;font-size:13px;line-height:1.5;color:inherit;');
+  const info = el('div', 'margin-top:8px;font-size:14px;line-height:1.5;color:inherit;');
+  info.className = 'addict-globe-info';
+  info.setAttribute('aria-live', 'polite');
+  const legend = el('div', 'margin-top:8px;font-size:13px;line-height:1.5;color:inherit;');
+  legend.className = 'addict-globe-legend';
   wrap.append(canvas, tip);
-  container.append(wrap, legend);
+  container.append(wrap, info, legend);
   const ctx = canvas.getContext('2d');
 
   // 값 없는 나라의 빗금
@@ -216,6 +267,21 @@ export function createGlobe(container, options) {
     c.moveTo(-1, 7);
     c.lineTo(7, -1);
     c.stroke();
+    return ctx.createPattern(p, 'repeat');
+  })();
+
+  // 일부만 잰 값의 점무늬
+  const dots = (() => {
+    const p = document.createElement('canvas');
+    p.width = 5;
+    p.height = 5;
+    const c = p.getContext('2d');
+    c.fillStyle = COLORS.partialBase;
+    c.fillRect(0, 0, 5, 5);
+    c.fillStyle = COLORS.partialDot;
+    c.beginPath();
+    c.arc(2.5, 2.5, 1.1, 0, Math.PI * 2);
+    c.fill();
     return ctx.createPattern(p, 'repeat');
   })();
 
@@ -263,6 +329,22 @@ export function createGlobe(container, options) {
     return any;
   }
 
+  const valueOf = (c) => {
+    const v = data ? readValue(data.values[c.iso3]) : null;
+    return known(v) ? v : null;
+  };
+  /** 그 값의 칠 — 갈래 색 · 일부만 잰 값은 점무늬 · 수는 묶음의 빛깔 · 없으면 땅 빛깔 */
+  const fillOf = (v) => {
+    if (!v) return COLORS.land;
+    if (cats) return cats.get(v.value)?.color ?? COLORS.land;
+    if (v.scope) return dots ?? COLORS.partialBase;
+    return scale && Number.isFinite(v.value) ? rampColor(scale.classOf(v.value), scale.bins.length) : COLORS.land;
+  };
+  /** 그 벌에서 값으로 치는가 — 갈래 벌에서는 아는 갈래만 */
+  const known = (v) => !!v && (cats ? cats.has(v.value) : Number.isFinite(v.value));
+  /** 작은 나라 점의 반지름(px) — 지구본이 작으면 조금 작게 */
+  const dotR = () => (size < 400 ? 3 : 3.5);
+
   function draw() {
     frame = 0;
     const R = size / 2 - 2;
@@ -278,8 +360,8 @@ export function createGlobe(container, options) {
     ctx.lineJoin = 'round';
     for (const { country } of indexed) {
       if (!trace(country, R, cx, cy)) continue;
-      const v = data ? readValue(data.values[country.iso3]) : null;
-      ctx.fillStyle = v && scale ? rampColor(scale.classOf(v.value), scale.bins.length) : COLORS.land;
+      const v = valueOf(country);
+      ctx.fillStyle = fillOf(v);
       ctx.fill('evenodd');
       if (data && !v && hatch) {
         ctx.fillStyle = hatch;
@@ -289,9 +371,37 @@ export function createGlobe(container, options) {
       ctx.lineWidth = 0.6;
       ctx.stroke();
     }
-    if (hover && trace(hover, R, cx, cy)) {
-      ctx.strokeStyle = COLORS.hover;
-      ctx.lineWidth = 2;
+    for (const mark of [selected, hover]) {
+      if (mark && mark.rings && trace(mark, R, cx, cy)) {
+        ctx.strokeStyle = COLORS.hover;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+    // 작은 나라 — 점. 값이 있으면 그 단의 빛깔 · 값을 칠하는 중인데 값이 없으면 흰 점 · 칠하지 않을 때는 테두리 빛깔
+    const r = dotR();
+    for (const p of points) {
+      const [x, y, z] = project(p.lon, p.lat, lon0, lat0);
+      if (z <= 0.02) continue;
+      const v = valueOf(p);
+      const marked = p === hover || p === selected;
+      ctx.beginPath();
+      ctx.arc(cx + R * x, cy - R * y, marked ? r + 1.5 : r, 0, Math.PI * 2);
+      ctx.fillStyle = data ? (v ? (v.scope && !cats ? COLORS.partialBase : fillOf(v)) : '#ffffff') : COLORS.rim;
+      ctx.fill();
+      if (data && v && v.scope && !cats) {
+        // 일부만 잰 값의 점 — 옅은 바탕 가운데 짙은 점 하나
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx + R * x, cy - R * y, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.partialDot;
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx + R * x, cy - R * y, marked ? r + 1.5 : r, 0, Math.PI * 2);
+      }
+      ctx.strokeStyle = marked ? COLORS.hover : data && v && !(v.scope && !cats) ? '#ffffff' : '#8d8676';
+      ctx.lineWidth = marked ? 2 : 1;
       ctx.stroke();
     }
     ctx.restore();
@@ -306,18 +416,37 @@ export function createGlobe(container, options) {
     if (!frame) frame = requestAnimationFrame(draw);
   };
 
-  /** 화면 점(canvas 안 css px)의 나라 */
-  function countryAt(px, py) {
+  /**
+   * 화면 점(canvas 안 css px)의 나라.
+   * ① 점(작은 나라) 바로 위(점 둘레 3px 안)면 그 점 ② 나라 모양 안이면 그 나라 ③ 바다면 reach px 안의 가장 가까운 점
+   * ④ 그래도 없으면 reach px 안의 가장 가까운 모양 꼭짓점. — 점이 이웃 나라의 누르기를 가로채지 않게 ②가 ③보다 먼저다.
+   */
+  function countryAt(px, py, reach = 8) {
     const R = size / 2 - 2;
+    let best = null;
+    let bestD = Infinity;
+    for (const p of points) {
+      const [vx, vy, vz] = project(p.lon, p.lat, lon0, lat0);
+      if (vz <= 0.02) continue;
+      const dx = size / 2 + R * vx - px;
+      const dy = size / 2 - R * vy - py;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) {
+        bestD = d;
+        best = p;
+      }
+    }
+    if (best && bestD <= (dotR() + 3) ** 2) return best;
     const x = (px - size / 2) / R;
     const y = -(py - size / 2) / R;
     const ll = unproject(x, y, lon0, lat0);
     if (!ll) return null;
     const hit = pickCountry(indexed, ll[0], ll[1]);
     if (hit) return hit;
-    // 작은 나라 — 8px 안의 가장 가까운 꼭짓점
-    let best = null;
-    let bestD = 8 * 8;
+    if (best && bestD <= (dotR() + reach) ** 2) return best;
+    best = null;
+    // 모양이 있는 작은 나라 — reach px 안의 가장 가까운 꼭짓점
+    bestD = reach * reach;
     for (const { country } of indexed) {
       for (const r of country.rings) {
         for (let i = 0; i < r.length; i += 2) {
@@ -336,22 +465,70 @@ export function createGlobe(container, options) {
     return best;
   }
 
+  /** 「이름 · 값 단위 (해)」 또는 「이름 · 값 없음」 */
+  function lineOf(country) {
+    const v = valueOf(country);
+    let text = nameOf(country);
+    if (data) {
+      // valueLabel 이 있으면 그 틀(「지표 {v}개」)로, 없으면 「값 단위」로
+      const shown =
+        v &&
+        (cats
+          ? cats.get(v.value).label
+          : data.valueLabel
+            ? data.valueLabel.replace('{v}', format(v.value))
+            : `${format(v.value)}${data.unit ? ` ${data.unit}` : ''}`);
+      text += v ? ` · ${shown}${v.year ? ` (${v.year})` : ''}` : ` · ${labels.noData}`;
+    }
+    return text;
+  }
+
   function showTip(country, px, py) {
     if (!country) {
       tip.style.display = 'none';
       return;
     }
-    const v = data ? readValue(data.values[country.iso3]) : null;
-    let text = nameOf(country);
-    if (data) {
-      text += v
-        ? ` · ${format(v.value)}${data.unit ? ` ${data.unit}` : ''}${v.year ? ` (${v.year})` : ''}`
-        : ` · ${labels.noData}`;
-    }
-    tip.textContent = text;
+    const v = valueOf(country);
+    tip.textContent = lineOf(country) + (v?.scope ? ` · ${labels.partial}` : '');
     tip.style.display = 'block';
-    tip.style.left = `${px}px`;
+    tip.style.left = `${Math.max(70, Math.min(size - 70, px))}px`;
     tip.style.top = `${py}px`;
+  }
+
+  /** 지구본 아래 안내 칸 — 고른 나라의 이름 · 값 · 「일부만 잰 값」 · 나라 페이지 링크 */
+  function drawInfo() {
+    info.replaceChildren();
+    if (!selected) return;
+    const v = valueOf(selected);
+    info.append(el('strong', 'font-weight:600;', lineOf(selected)));
+    if (v?.scope) {
+      const extra = scopeText(v.scope);
+      info.append(
+        el(
+          'div',
+          `margin-top:2px;padding:4px 8px;border-left:3px solid ${COLORS.hover};background:rgba(194,112,61,.1);`,
+          extra ? `${labels.partial} · ${extra}` : (labels.partialNote ?? labels.partial),
+        ),
+      );
+    }
+    if (linkable(selected.iso3) && opt.hrefFor) {
+      const a = el('a', 'display:inline-block;margin-top:4px;text-decoration:underline;', labels.open);
+      a.href = opt.hrefFor(selected.iso3);
+      const iso3 = selected.iso3;
+      a.addEventListener('click', (e) => {
+        if (!opt.onPick) return;
+        e.preventDefault();
+        opt.onPick(iso3);
+      });
+      const line = el('div');
+      line.append(a);
+      info.append(line);
+    }
+  }
+
+  function go(iso3) {
+    if (opt.onPick) opt.onPick(iso3);
+    else if (opt.hrefFor) window.location.assign(opt.hrefFor(iso3));
   }
 
   let drag = null;
@@ -361,7 +538,7 @@ export function createGlobe(container, options) {
   };
   const onDown = (e) => {
     const [x, y] = at(e);
-    drag = { x, y, lon0, lat0, moved: false };
+    drag = { x, y, lon0, lat0, moved: false, touch: e.pointerType === 'touch' || e.pointerType === 'pen' };
     canvas.setPointerCapture?.(e.pointerId);
     canvas.style.cursor = 'grabbing';
   };
@@ -370,16 +547,18 @@ export function createGlobe(container, options) {
     if (drag) {
       const dx = x - drag.x;
       const dy = y - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
       if (!drag.moved) return;
       const k = 180 / (size - 4);
       lon0 = drag.lon0 - dx * k;
-      lat0 = Math.max(-85, Math.min(85, drag.lat0 + dy * k));
+      // 터치는 좌우로만 돌린다(위아래는 페이지 넘기기에 내준다)
+      if (!drag.touch) lat0 = Math.max(-85, Math.min(85, drag.lat0 + dy * k));
       hover = null;
       tip.style.display = 'none';
       redraw();
       return;
     }
+    if (e.pointerType === 'touch') return;
     const c = countryAt(x, y);
     if (c !== hover) {
       hover = c;
@@ -394,10 +573,25 @@ export function createGlobe(container, options) {
     canvas.style.cursor = 'grab';
     if (!was || was.moved) return;
     const [x, y] = at(e);
-    const c = countryAt(x, y);
-    if (!c || !linkable(c.iso3)) return;
-    if (opt.onPick) opt.onPick(c.iso3);
-    else if (opt.hrefFor) window.location.assign(opt.hrefFor(c.iso3));
+    const c = countryAt(x, y, was.touch ? 14 : 8);
+    if (!c) {
+      if (selected) {
+        selected = null;
+        drawInfo();
+        redraw();
+      }
+      return;
+    }
+    const v = valueOf(c);
+    const action = pressAction({ touch: was.touch, partial: !!v?.scope, sameAsSelected: selected === c });
+    if (action === 'go' && linkable(c.iso3)) {
+      go(c.iso3);
+      return;
+    }
+    selected = c;
+    tip.style.display = 'none';
+    drawInfo();
+    redraw();
   };
   const onLeave = () => {
     if (drag) return;
@@ -429,50 +623,64 @@ export function createGlobe(container, options) {
 
   function drawLegend() {
     legend.replaceChildren();
-    if (data) {
-      const head = el('div', 'font-weight:500;', data.unit ? `${data.title} (${data.unit})` : data.title);
-      legend.append(head);
-      const row = el('div', 'display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;');
-      const item = (bg, text) => {
-        const it = el('span', 'display:inline-flex;align-items:center;gap:6px;');
-        it.append(
-          el('span', `display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid ${COLORS.rim};background:${bg};`),
-          el('span', '', text),
-        );
-        return it;
-      };
-      if (scale) {
-        scale.bins.forEach(([lo, hi], i) => {
-          row.append(item(rampColor(i, scale.bins.length), lo === hi ? format(lo) : `${format(lo)} – ${format(hi)}`));
-        });
-      }
+    if (!data) return;
+    const head = el('div', 'font-weight:500;', data.unit ? `${data.title} (${data.unit})` : data.title);
+    legend.append(head);
+    const row = el('div', 'display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;');
+    const item = (bg, text) => {
+      const it = el('span', 'display:inline-flex;align-items:center;gap:6px;');
+      it.append(
+        el(
+          'span',
+          `display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid ${COLORS.rim};background:${bg};`,
+        ),
+        el('span', '', text),
+      );
+      return it;
+    };
+    if (cats) {
+      for (const c of cats.values()) row.append(item(c.color, c.label));
+    } else if (scale) {
+      scale.bins.forEach(([lo, hi], i) => {
+        row.append(item(rampColor(i, scale.bins.length), lo === hi ? format(lo) : `${format(lo)} – ${format(hi)}`));
+      });
+    }
+    if (anyPartial && !cats) {
       row.append(
         item(
-          `repeating-linear-gradient(135deg, ${COLORS.land} 0 3px, ${COLORS.hatch} 3px 4px)`,
-          labels.noData,
+          `radial-gradient(circle, ${COLORS.partialDot} 1.1px, ${COLORS.partialBase} 1.4px) 0 0 / 5px 5px`,
+          labels.partial,
         ),
       );
-      legend.append(row);
-      if (data.note) legend.append(el('div', 'margin-top:6px;opacity:.85;', data.note));
     }
-    if (labels.source) legend.append(el('div', 'margin-top:6px;opacity:.85;', labels.source));
+    row.append(
+      item(`repeating-linear-gradient(135deg, ${COLORS.land} 0 3px, ${COLORS.hatch} 3px 4px)`, labels.noData),
+    );
+    legend.append(row);
+    if (data.note) legend.append(el('div', 'margin-top:6px;opacity:.85;', data.note));
   }
 
   resize();
   drawLegend();
 
   return {
-    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] } } · null 이면 칠 없음 */
+    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] | [수, 해, 범위 글] }, categories? } · null 이면 칠 없음 */
     setData(next) {
       data = next && next.values ? next : null;
-      const vals = data
-        ? Object.values(data.values)
-            .map(readValue)
-            .filter(Boolean)
-            .map((v) => v.value)
-        : [];
+      cats =
+        data && Array.isArray(data.categories) && data.categories.length
+          ? new Map(data.categories.map((c) => [c.value, { label: c.label ?? c.value, color: c.color }]))
+          : null;
+      const read = data ? Object.values(data.values).map(readValue).filter(known) : [];
+      anyPartial = read.some((v) => v.scope);
+      // 묶음의 경계는 나라 전체를 잰 값으로만 센다(일부만 잰 값은 점무늬로 따로)
+      const vals = cats ? [] : read.filter((v) => !v.scope).map((v) => v.value);
       scale = vals.length ? makeScale(vals) : null;
+      // 올려 보기 글은 앞 벌의 값이다 — 벌이 바뀌면 지운다
+      hover = null;
+      tip.style.display = 'none';
       drawLegend();
+      drawInfo();
       redraw();
     },
     /** 보는 곳 옮기기 */
@@ -481,11 +689,22 @@ export function createGlobe(container, options) {
       lat0 = Math.max(-85, Math.min(85, lat));
       redraw();
     },
+    /** 지금 보는 곳 */
+    view() {
+      return { lon: lon0, lat: lat0, size };
+    },
+    /** 경위도의 화면 자리(canvas 안 css px) — 뒤쪽이면 null */
+    screenOf(lon, lat) {
+      const [x, y, z] = project(lon, lat, lon0, lat0);
+      const R = size / 2 - 2;
+      return z > 0 ? [size / 2 + R * x, size / 2 - R * y] : null;
+    },
     destroy() {
       if (frame) cancelAnimationFrame(frame);
       ro?.disconnect();
       if (!ro) window.removeEventListener('resize', resize);
       wrap.remove();
+      info.remove();
       legend.remove();
     },
   };

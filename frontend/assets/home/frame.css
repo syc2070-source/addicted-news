@@ -1,0 +1,102 @@
+/*
+ * NEWS-ADDICT-3 ■1 — 모든 페이지가 쓰는 한 틀.
+ *   화면 바탕은 한 가지 옅은 색. 구간은 가운데 한 줄기(가장 큰 너비 1240px 하나) 안의 칸이고,
+ *   칸마다 제목 띠와 내용이 한 테두리 안에 묶인다. 칸 사이 간격은 모두 같다.
+ *   화면 끝까지 가는 색은 머리 띠 하나뿐이고, 머리 띠 안의 글도 같은 줄기(1240px)에 놓인다.
+ * 이 파일은 맨 뒤에 불러 home.css · addict2.css · 옛 style.css 의 구간 모양을 덮는다.
+ */
+:root {
+  --frame-bg: #eef1f5;
+  --frame-max: 1240px;
+  --frame-gap: 24px;
+  --frame-side: 24px;
+  --frame-pad: 24px;
+  --frame-line: #c5cfd9;
+  --frame-head: #2b4763;
+  --frame-head-text: #f3f0e8;
+  --frame-radius: 10px;
+}
+
+html, body, body.innerB { background: var(--frame-bg); }
+.page.planB { background: var(--frame-bg); min-height: 0; }
+
+/* ── 칸: 대문 · 나라별 · 소개 ── */
+.planB .section,
+.innerB .special-page,
+.frameBox,
+footer.bottom,
+footer.footer {
+  box-sizing: border-box;
+  width: auto;
+  max-width: min(var(--frame-max), calc(100% - 2 * var(--frame-side)));
+  margin: var(--frame-gap) auto 0;
+  border-radius: var(--frame-radius);
+  overflow: hidden;
+}
+.planB .section,
+.innerB .special-page,
+.frameBox {
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--frame-line);
+  box-shadow: none;
+}
+.planB .section:first-of-type { border-top: 1px solid var(--frame-line); }
+.planB .sectionHead { padding: var(--space-2) var(--frame-pad); }
+.planB .sectionBody { padding: var(--frame-pad); }
+.planB .section .inner { max-width: none; }
+.planB .section .body { margin-top: 0; }
+.planB .sectionHead .kicker { display: flex; flex-wrap: wrap; gap: 0 10px; }
+
+/* ── 바닥: 같은 줄기 안의 칸 ── */
+footer.bottom, footer.footer { margin-bottom: var(--frame-gap); border-top: 0; }
+footer.bottom { padding: var(--space-2) var(--frame-pad); }
+.bottomInner { max-width: none; }
+
+/* ── 안쪽 쪽(분야별 · 기획 · 라파뉴스 · 리포트): 옛 몸을 같은 칸으로 ── */
+.innerB .main-content { max-width: none; padding: 0; }
+.innerB .special-page { padding-bottom: var(--frame-pad); }
+.innerB .special-page-title {
+  margin: 0 0 var(--frame-pad);
+  padding: 16px var(--frame-pad);
+  background: var(--frame-head);
+  color: var(--frame-head-text);
+  border-bottom: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+}
+.innerB .special-page > *:not(.special-page-title) { margin-left: var(--frame-pad); margin-right: var(--frame-pad); }
+
+/* ── 중독백과 ── */
+.frameBox .enc-wrap { max-width: none; margin: 0; padding: 0 var(--frame-pad) var(--frame-pad); }
+.frameBox .enc-header {
+  margin: 0 calc(-1 * var(--frame-pad)) var(--frame-pad);
+  padding: 16px var(--frame-pad);
+  background: var(--frame-head);
+  color: var(--frame-head-text);
+}
+.frameBox .enc-header h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.3; }
+.frameBox .enc-header .enc-back { color: var(--frame-head-text); text-decoration: underline; text-underline-offset: 3px; }
+.frameWait { padding-top: var(--frame-pad); }
+
+/* ── 대문 맨 위: 세계 지도 칸 — 넓은 화면은 지구본과 짧은 안내가 나란히 ── */
+.globeRow { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.globeHome { min-height: 300px; }
+.globeGuide p + p { margin-top: var(--space-1); }
+.globeGuide .globeLead { font-size: 1.0625rem; line-height: 1.6; }
+.globeGuide .globeHow { font-size: var(--fs-sm); color: var(--muted); }
+.globeBox canvas:focus-visible { outline-color: var(--link); }
+
+/* ── 「오늘의 새 소식」 칸의 둘째 줄(오늘 0편 · 최근 7일 23편) ── */
+.tileWeek { margin-top: 2px; font-size: var(--fs-sm); color: var(--text); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 899px) {
+  .globeRow { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .globeHome { width: 100%; max-width: 300px; margin: 0 auto; min-height: 0; }
+}
+
+@media (max-width: 599px) {
+  :root { --frame-gap: 16px; --frame-side: 12px; --frame-pad: 16px; }
+  .planB .sectionHead { padding: 12px var(--frame-pad); }
+  .planB .sectionBody { padding: var(--frame-pad); }
+}

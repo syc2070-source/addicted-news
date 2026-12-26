@@ -473,6 +473,7 @@ export class ArticlesService implements OnModuleInit {
       return {
         day: null,
         broadcastsTotal: counts.broadcastsTotal,
+        week: { articles: 0, broadcasts: 0, world: 0 },
         articles: empty,
         broadcasts: empty,
         world: empty,
@@ -525,14 +526,23 @@ export class ArticlesService implements OnModuleInit {
         latest,
       };
     };
-    const [articles, broadcasts, world] = await Promise.all([
+    // NEWS-ADDICT-3 ■5: 최근 7일 수 — 그날을 넣은 KST 일곱 날(그날 − 6일 0시 ~ 그날 끝) · 오늘 수와 같은 조건
+    const weekScope = this.todayScope(
+      new Date(from.getTime() - 6 * 24 * 3600 * 1000),
+      to,
+    );
+    const [articles, broadcasts, world, wa, wb, ww] = await Promise.all([
       bucket(scope.articles, this.where({ isForeign: false })),
       bucket(scope.broadcasts, this.where({}, 'broadcast')),
       bucket(scope.world, this.where({ isForeign: true })),
+      this.articleRepo.count({ where: weekScope.articles }),
+      this.articleRepo.count({ where: weekScope.broadcasts }),
+      this.articleRepo.count({ where: weekScope.world }),
     ]);
     return {
       day: counts.day,
       broadcastsTotal: counts.broadcastsTotal,
+      week: { articles: wa, broadcasts: wb, world: ww },
       articles,
       broadcasts,
       world,

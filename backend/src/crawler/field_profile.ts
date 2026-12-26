@@ -250,6 +250,9 @@ export interface FieldProfile {
     off_topic_penalty?: number;
     /** NEWS-Q19 리뷰: 기존 목록에 없는 제목 핵심어(TOP 감점 판단에만 · 수집 · 묶음 셈에는 안 씀) */
     topic_words_extra?: string[];
+    /** NEWS-ADDICT-3 ■3: 매체 수 먼저 · 행사 알림 내리기 · 자격 바닥(articles/cluster_view TopRule) */
+    outlet_first?: boolean | 'all' | 'national' | 'score' | 'national_score';
+    event_notice?: { enabled: boolean; words: string[] };
   };
 }
 

@@ -37,7 +37,8 @@ describe('NEWS-Q19 ■2 — 예외 낱말: 「재범」 뺌 · 「치료」는 �
 
 // ---------- ■3 TOP 상수 ----------
 describe('NEWS-Q19 ■3 — TOP: 전국 +1 · 제목 분야 핵심어 없으면 −1(기존 목록 재사용)', () => {
-  const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords() };
+  // NEWS-ADDICT-3 ■3: 이 묶음은 옛 무게 규칙을 잰다(매체 수 규칙은 끄고) — 새 규칙은 articles/addict3_home.spec.ts
+  const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords(), outlet_first: false as const };
   const now = Date.parse('2026-10-26T13:00:00+09:00');
   const row = (id: number, title: string, source: string, hoursAgo: number, grade: string | null = 'press'): LightRow => ({
     id, title, source, sourceUrl: '', publishedAt: '', publishedTs: null, sourceGrade: grade, category: null, ts: now - hoursAgo * 3600000,

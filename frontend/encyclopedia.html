@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>중독백과 · 중독뉴스</title>
+  <link rel="stylesheet" href="/assets/fonts/noto-serif-kr/font.css">
+  <link rel="stylesheet" href="_legacy/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/home/head.css?v=q24b">
   <style>
     .enc-wrap{max-width:1000px;margin:0 auto;padding:24px;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
     .enc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
@@ -33,10 +36,46 @@
     .enc-lang a.active{background:#111;color:#fff;border-color:#111}
     .enc-lang a:hover{border-color:#111}
   </style>
+  <link rel="stylesheet" href="/assets/home/frame.css?v=addict3">
 </head>
-<body>
-  <div class="enc-wrap" id="enc-root">로딩 중…</div>
+<body class="innerB">
+  <header class="head"><div class="headInner">
+    <a class="brand" href="/"><span class="brandKo">중독뉴스</span><span class="brandEn">addiction news</span></a>
+    <nav class="nav">
+      <a href="/">종합</a>
+      <a href="/category.html?cat=중독정책">중독정책</a>
+      <a href="/category.html?cat=알코올·약물중독">알코올·약물중독</a>
+      <a href="/category.html?cat=도박중독">도박중독</a>
+      <a href="/category.html?cat=게임·디지털중독">게임·디지털중독</a>
+      <a href="/category.html?cat=중독사회와 회복">중독사회와 회복</a>
+      <a href="/rapha.html">라파뉴스</a>
+      <a href="/feature.html">기획기사</a>
+      <a href="/encyclopedia.html" aria-current="page">중독백과</a>
+      <a href="/reports.html">리포트</a>
+      <a href="/about.html">소개</a>
+      <a class="out" href="https://www.addictionsociety.net" target="_blank" rel="noopener noreferrer">중독사회 ↗</a>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="frameBox">
+      <div class="enc-wrap" id="enc-root"><p class="frameWait">불러오는 중입니다.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-publisher"><span class="footer-publisher-name">발행: Statory · 라파중독연구소</span> | 충북 옥천군 안남면 지수2길 13-7</p>
+    <div class="footer-ecosystem">
+      <span class="footer-ecosystem-label">함께 보기</span>
+      <a href="https://addictionsociety.net" target="_blank" rel="noopener noreferrer">중독사회 관측소</a>
+      <span class="footer-sep">·</span>
+      <a href="https://statory.org" target="_blank" rel="noopener noreferrer">statory</a>
+    </div>
+    <p>&copy; 2026 중독뉴스. All rights reserved.</p>
+    <p class="footer-build" id="footer-build"></p>
+  </footer>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/encyclopedia.js"></script>
+  <script src="assets/js/footer.js"></script>
 </body>
 </html>

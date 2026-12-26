@@ -141,6 +141,62 @@ export interface TopRule {
   off_topic_penalty?: number;
   /** 분야 핵심어(소문자 · field_profile topicTitleWords) — 설정 파일이 아니라 부르는 쪽이 채움 */
   topic_words?: string[];
+  /** NEWS-ADDICT-3 ■3 첫째: 같은 사안을 다룬 서로 다른 매체 수가 많은 것이 위(받아 실은 같은 제목은 한 매체) · false 면 옛 차례(점수 먼저) */
+  outlet_first?: boolean | 'all' | 'national' | 'score' | 'national_score';
+  /** NEWS-ADDICT-3 ■3 둘째: 한 기관의 행사 알림(보이는 제목의 낱말) — enabled 면 아래로 · min_outlets 이상 매체가 다루면 알림으로 치지 않음 */
+  event_notice?: EventNoticeRule;
+}
+
+export interface EventNoticeRule {
+  enabled: boolean;
+  words: string[];
+}
+
+/** 매체 이름: 모음 사이트(구글 · 포털)로 들어온 기사는 제목 끝 「 - 매체」, 아니면 source. */
+export function outletNameOf(r: Pick<LightRow, 'source' | 'title'>): string {
+  const tail = titleOutlet(r.title);
+  return squashName(tail || r.source);
+}
+
+/** 제목 몸(「 - 매체」 꼬리 · 머리 [태그] 뺌 · 글자와 숫자만 · 소문자) — 받아 실은 같은 기사를 알아보는 데 쓴다. */
+export function titleBody(title: string): string {
+  const tail = titleOutlet(title);
+  let t = tail ? title.slice(0, title.length - tail.length - 3) : String(title || '');
+  while (TITLE_TAG.test(t)) t = t.replace(TITLE_TAG, '');
+  return t.toLowerCase().replace(/[^가-힣a-z0-9]/g, '');
+}
+
+/**
+ * NEWS-ADDICT-3 ■3 첫째: 묶음을 다룬 서로 다른 매체의 수.
+ * 같은 매체의 기사 여럿은 하나 · 제목 몸이 글자까지 같은 기사들(통신사 기사를 받아 실은 것)도 한 매체로 센다.
+ */
+export function outletCountOf(rows: Pick<LightRow, 'source' | 'title'>[]): number {
+  const parent = new Map<string, string>();
+  const find = (k: string): string => {
+    let r = k;
+    while (parent.get(r) !== r) r = parent.get(r)!;
+    return r;
+  };
+  const join = (a: string, b: string) => {
+    for (const k of [a, b]) if (!parent.has(k)) parent.set(k, k);
+    parent.set(find(a), find(b));
+  };
+  for (const r of rows) {
+    const o = `o:${outletNameOf(r)}`;
+    const body = titleBody(r.title);
+    join(o, body ? `t:${body}` : o);
+  }
+  const roots = new Set<string>();
+  for (const k of parent.keys()) if (k.startsWith('o:')) roots.add(find(k));
+  return roots.size;
+}
+
+/** NEWS-ADDICT-3 ■3 둘째: 보이는 제목(「 - 매체」 꼬리 뺌)에 행사 알림 낱말이 있는가. 규칙이 없으면 false(enabled 는 부르는 쪽이 본다). */
+export function isEventNotice(title: string, rule?: EventNoticeRule): boolean {
+  if (!rule || !rule.words || !rule.words.length) return false;
+  const tail = titleOutlet(title);
+  const t = tail ? title.slice(0, title.length - tail.length - 3) : String(title || '');
+  return rule.words.some((w) => w && t.includes(w));
 }
 
 export interface TopScore {
@@ -161,6 +217,11 @@ export interface WeightedPick extends TopPick {
   institutions: string[];
   /** NEWS-Q22 ■1: 같은 사건이라 이 자리에 빠진 다른 묶음의 보일 기사 id */
   sameEventIds: number[];
+  /** NEWS-ADDICT-3 ■3: 서로 다른 매체 수(outletCountOf) · 행사 알림인가(규칙이 켜져 있을 때만 true) */
+  outlets?: number;
+  /** 그 가운데 전국 매체(national_sources) 수 */
+  nationalOutlets?: number;
+  notice?: boolean;
 }
 
 const OPINION = /^\s*\[(사설|칼럼|기고|시론|오피니언)\]/;
@@ -326,7 +387,9 @@ export function rankTopWeighted(
 ): WeightedPick[] {
   const names = new Set(rule.national_sources.map(squashName));
   let last: WeightedPick[] = [];
-  for (const [window, hours] of [['72h', 72], ['7d', 24 * 7]] as const) {
+  // NEWS-ADDICT-3 ■3: 새 규칙(outlet_first)이 켜져 있으면 창을 7일로 넓혀 셋을 채우지 않는다(있는 만큼만)
+  const windows: ReadonlyArray<readonly ['72h' | '7d', number]> = rule.outlet_first ? [['72h', 72]] : [['72h', 72], ['7d', 24 * 7]];
+  for (const [window, hours] of windows) {
     const since = now - hours * 3600 * 1000;
     const inWin = [...light.values()].filter((r) => Number.isFinite(r.ts) && r.ts >= since && r.ts <= now + 3600 * 1000);
     const byKey = new Map<string, { info: ClusterInfo | null; rows: LightRow[]; newest: number }>();
@@ -354,11 +417,24 @@ export function rankTopWeighted(
       if (!shown) return [];
       const size = g.info?.size || 1;
       const institutions = institutionsOf(all, rule);
-      const pick: WeightedPick = { id: shown.id, size, window, score: scoreTopGroup(all, shown, size, rule), newest: g.newest, event, institutions, sameEventIds: [] };
+      const outlets = outletCountOf(all);
+      const nationalOutlets = outletCountOf(all.filter((r) => isNationalRow(r, names)));
+      const notice = !!rule.event_notice?.enabled && isEventNotice(shown.title || '', rule.event_notice);
+      const pick: WeightedPick = { id: shown.id, size, window, score: scoreTopGroup(all, shown, rule.outlet_first === 'score' ? outlets : rule.outlet_first === 'national_score' ? Math.max(1, nationalOutlets) : size, rule), newest: g.newest, event, institutions, sameEventIds: [], outlets, nationalOutlets, notice };
       return [{ pick, sig: { institutions, nouns: titleNouns(shown.title || '', rule), newest: g.newest } }];
     });
     // NEWS-Q22 ■2: 동점 = 기관 수 → 최신 → 묶음 큰 것(Q18 리뷰의 옛 순서는 맨 끝)
-    picks.sort((a, b) => compareTopPicks(a.pick, b.pick));
+    // NEWS-ADDICT-3 ■3: 행사 알림은 아래로(둘째 · 켜져 있을 때) → 매체 수 많은 것이 위(첫째) → 옛 차례(점수 → 기관 수 → 최신 → 묶음 크기)
+    // outlet_first: true · 'all' = 모든 매체 수가 첫 열쇠 · 'national' = 전국 매체 수가 첫 열쇠 · 'score' = 점수의 「같은 소식」 가산을 기사 수가 아니라 매체 수로
+    // · 'national_score' = 그 가산을 전국 매체 수로(12-13 ~ 12-26 재생에서 전국 사안 자리가 가장 많았던 꼴 · 지금 켜진 값) · false · 없음 = 옛 차례 그대로
+    const mode = rule.outlet_first === true ? 'all' : rule.outlet_first || '';
+    const outletKey = (p: WeightedPick) => (mode === 'all' ? p.outlets || 1 : mode === 'national' ? p.nationalOutlets || 0 : 0);
+    picks.sort(
+      (a, b) =>
+        Number(!!a.pick.notice) - Number(!!b.pick.notice) ||
+        outletKey(b.pick) - outletKey(a.pick) ||
+        compareTopPicks(a.pick, b.pick),
+    );
     // NEWS-Q22 ■1: 같은 사건 다른 묶음은 앞 자리 하나만(뒤 것은 빼고 앞 것의 sameEventIds 에 적음)
     const chosen: typeof picks = [];
     for (const p of picks) {

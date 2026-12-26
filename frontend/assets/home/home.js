@@ -1,6 +1,7 @@
 // NEWS-Q23 ■2 · Q24 ■3 · 대문 한 벌: 운영 / (body data-home="live" = B · 글 /messages/ko.json · 바닥글은 index.html) ·
 // 미리보기 /preview/home(A = 기본 · B = ?v=b · 글 /messages/preview/ko.json). 자료 = 공개 API(읽기만).
-// 구간 순서: TOP → 세계 지도 띠(ADDICT-2) → 오늘 들어온 소식(칸을 누르면 목록 · ADDICT-2) → 중독이슈 → 방송(실림만) → 세계 → 오늘의 중독백과(운영만) → 연대기 → 바닥.
+// 구간 순서(ADDICT-3): 나라별 통계(지구본) → 주요 뉴스 → 오늘의 새 소식(칸을 누르면 목록) → 분야별 최신 기사 → 방송(실림만) → 해외 뉴스 → 오늘의 중독백과(운영만) → 지난 방송 → 바닥.
+// 구간은 모두 같은 칸(frame.css): 제목 띠 + 내용이 한 테두리 안에.
 // 운영 수·로그(수집 소스 수 · 차단 · 수동 확인)는 읽지도 싣지도 않는다.
 (function () {
   'use strict';
@@ -89,7 +90,7 @@
   function section(tone, kicker, title, desc, body) {
     return '<section class="section ' + tone + '">' +
       '<div class="sectionHead"><div class="inner">' +
-        '<p class="kicker">' + esc(kicker) + '</p>' +
+        (kicker ? '<p class="kicker">' + esc(kicker) + '</p>' : '') +
         '<h2 class="title">' + esc(title) + '</h2>' +
         (desc ? '<p class="desc">' + esc(desc) + '</p>' : '') +
       '</div></div>' +
@@ -123,7 +124,7 @@
         '<a class="miniTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cleanTitle(a.title)) + '">' + esc(cleanTitle(a.title)) + '</a>' +
         metaLine(a) + '</div>';
     }).join('');
-    return section('', M.top.kicker + ' · ' + win, M.top.title, '', card + '<div class="topMinis">' + minis + '</div>');
+    return section('', M.top.kicker ? M.top.kicker + ' · ' + win : win, M.top.title, '', card + (minis ? '<div class="topMinis">' + minis + '</div>' : ''));
   }
 
   // 큰 수 = 전용 수 API(NEWS-Q24 ■3 · 목록 앞 100행 한계 없음). 날 = 가장 늦은 수집 날(KST) — 정오 앞이면 어제 수이고 날짜가 그대로 보인다.
@@ -141,10 +142,13 @@
     TODAY = { tiles: tiles, day: day, isToday: isToday, open: '' };
     var total = Number((list && list.broadcastsTotal) || (counts && counts.broadcastsTotal)) || 0;
     var notes = { articles: M.today.articlesNote, broadcasts: fill(M.today.broadcastsNote, { n: total }), world: M.today.worldNote };
+    // ADDICT-3 ■5: 칸마다 같은 꼴 — 「오늘 0편 · 최근 7일 23편」(그날이 오늘이 아니면 「12월 25일 3편 · …」)
+    var when = isToday && M.today.todayWord ? M.today.todayWord : monthDay(day);
     var tile = function (t) {
       var inner = '<span class="tileLabel">' + esc(M.today[t.key]) + '</span>' +
         '<span class="tileNumber">' + t.count + '<span class="tileUnit">' + esc(M.today.unit) + '</span></span>' +
-        '<span class="tileNote">' + esc(notes[t.key]) + '</span>';
+        (T && T.countLine && M.today.week ? '<span class="tileWeek">' + esc(T.countLine(t, when, M.today.unit)) + '</span>'
+          : '<span class="tileNote">' + esc(notes[t.key]) + '</span>');
       if (!t.canOpen || !M.today.open) return '<div class="tile">' + inner + '</div>';
       return '<button type="button" class="tile tileBtn" data-today="' + t.key + '" aria-expanded="false" aria-controls="todayPanel">' +
         inner + '<span class="tileOpen">' + esc(M.today.open) + '</span></button>';
@@ -200,16 +204,19 @@
     }
   }
 
-  // NEWS-ADDICT-2 ■5: 세계 지도 띠 — 그리는 코드와 나라 모양은 늦게 불러온다(globe_mount.js).
+  // NEWS-ADDICT-3 ■8: 맨 위 칸 = 세계 지도. 넓은 화면은 지구본과 짧은 안내가 나란히, 좁은 화면은 지구본이 위(작게).
+  // 그리는 코드와 나라 모양은 늦게 불러온다(globe_mount.js). 분야 단추는 안내 쪽에 놓인다.
   function globeSection() {
     var g = M.globe;
     if (!g) return '';
-    return '<section class="section globeBand" aria-labelledby="globeTitle"><div class="inner globeRow">' +
-      '<div class="globeText"><p class="kicker">' + esc(g.kicker) + '</p><h2 class="title" id="globeTitle">' + esc(g.title) + '</h2>' +
-        '<p class="desc">' + esc(g.desc) + '</p>' +
-        '<p class="more"><a class="link" href="/countries.html">' + esc(g.more) + '</a></p></div>' +
-      '<div class="globeBox" id="homeGlobe"><p class="globeWait">' + esc(g.wait) + '</p></div>' +
-    '</div></section>';
+    return section('', g.kicker, g.title, '',
+      '<div class="globeRow">' +
+        '<div class="globeBox globeHome" id="homeGlobe"><p class="globeWait">' + esc(g.wait) + '</p></div>' +
+        '<div class="globeGuide"><p class="globeLead">' + esc(g.desc) + '</p>' +
+          (g.how ? '<p class="globeHow">' + esc(g.how) + '</p>' : '') +
+          '<div id="homeGlobeFields"></div>' +
+          '<p class="more"><a class="link" href="/countries.html">' + esc(g.more) + '</a></p></div>' +
+      '</div>');
   }
 
   function rowsHtml(list) {
@@ -340,14 +347,15 @@
   }).then(function (r) {
     var top = r[0], counts = r[1], casts = r[2], issue = r[3], grouped = r[4], version = r[5], todayList = r[6];
     app.innerHTML = headHtml() + '<main>' +
-      topSection(top) + globeSection() + todaySection(todayList, counts) + issueSection(issue, top) +
+      globeSection() + topSection(top) + todaySection(todayList, counts) + issueSection(issue, top) +
       broadcastSection(casts) + worldSection(grouped) + (M.enc ? '<div id="encSlot"></div>' : '') + chronicleSection(casts) +
       '</main>' + bottomHtml(version);
     app.setAttribute('data-ready', '1');
     wireToday();
     var globeBox = document.getElementById('homeGlobe');
     if (globeBox && window.NewsGlobe) {
-      window.NewsGlobe.mount(globeBox, { labels: M.globe, fieldButtons: false });
+      // 좁은 화면(390)에서는 지구본을 작게 — 머리 띠 아래 첫 화면에 지구본 전체가 들어오게
+      window.NewsGlobe.mount(globeBox, { labels: M.globe, fieldButtons: true, fieldsBox: document.getElementById('homeGlobeFields'), maxWidth: window.innerWidth < 900 ? 260 : 400 });
     }
     if (encLoad) {
       encLoad.then(function (items) {
