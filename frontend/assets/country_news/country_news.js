@@ -121,9 +121,16 @@
   function loadArticles(page) {
     var my = turn, list = $('cnRows'), more = $('cnMore');
     more.disabled = true;
+    if (page === 1) {
+      // 기다리는 동안 앞 나라의 기사가 남아 있지 않게 먼저 비운다
+      list.textContent = '';
+      $('cnHead').textContent = nameOf(state.c) || '나라별 중독뉴스';
+      $('cnScope').textContent = '기사를 불러오는 중입니다.';
+      ['cnEmpty', 'cnWiden', 'cnMore', 'cnSociety'].forEach(function (id) { $(id).hidden = true; });
+      $('cnPanel').removeAttribute('data-country');
+    }
     return json(API + '/articles/country/' + state.c + query('&page=' + page)).then(function (r) {
       if (my !== turn) return;
-      if (page === 1) list.textContent = '';
       var firstNew = null;
       r.items.forEach(function (a) { var li = row(a); if (!firstNew) firstNew = li; list.appendChild(li); });
       var scope = [state.f ? R.nameOf(R.FIELDS, state.f) : '', R.nameOf(R.PERIODS, state.d)].filter(Boolean).join(' · ');
@@ -175,10 +182,11 @@
   function choose(next, toPanel) {
     var was = state;
     state = Object.assign({}, state, next);
-    window.history.pushState(null, '', R.href(state));
-    draw(was.f !== state.f || was.d !== state.d).then(function () {
-      if (toPanel && window.innerWidth < 900) $('cnPanel').scrollIntoView({ block: 'start' });
-    });
+    if (R.href(was) !== R.href(state)) window.history.pushState(null, '', R.href(state));
+    var show = function () { if (toPanel && window.innerWidth < 900) $('cnPanel').scrollIntoView({ block: 'start' }); };
+    var loaded = draw(was.f !== state.f || was.d !== state.d);
+    show();
+    loaded.then(show);
   }
 
   buttons($('cnPeriods'), R.PERIODS, 'd');

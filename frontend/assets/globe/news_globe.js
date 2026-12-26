@@ -68,8 +68,9 @@
     var shapes = Object.assign({}, parts[1], { countries: parts[1].countries.map(named) });
     var points = ((parts[2] && parts[2].points) || []).map(named);
     var L = opts.labels;
-    var lastPick = 0;
-    var pick = function (iso3) { lastPick = Date.now(); opts.onPick(iso3); };
+    // 손가락으로 누른 것은 click 이 온 뒤에 고른다 — 손을 뗄 때 바로 고르면 화면이 움직여, 뒤따르는 click 이 그 자리에 온 다른 것을 누른다
+    var finger = null, waiting = '';
+    var pick = function (iso3) { if (finger) waiting = iso3; else opts.onPick(iso3); };
     box.textContent = '';
     box.classList.add('newsGlobe');
     var globe = mod.createGlobe(box, {
@@ -79,13 +80,16 @@
       labels: { aria: L.aria, noData: L.noData, open: L.open },
     });
     var canvas = box.querySelector('canvas');
-    // 터치는 그리는 코드가 안내 칸을 먼저 보인다 — 그 안내의 고리를 바로 눌러 한 번에 고르게 한다(안내 칸은 감춤)
-    var down = null;
-    canvas.addEventListener('pointerdown', function (e) { down = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY]; });
-    canvas.addEventListener('pointerup', function (e) {
-      if (!down || Math.abs(e.clientX - down[0]) + Math.abs(e.clientY - down[1]) > 6 || Date.now() - lastPick < 80) return;
+    // 터치는 그리는 코드가 안내 칸을 먼저 보인다 — 그 안내의 고리를 이어서 눌러 한 번에 고르게 한다(안내 칸은 감춤)
+    canvas.addEventListener('pointerdown', function (e) { finger = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY]; waiting = ''; }, true);
+    canvas.addEventListener('pointercancel', function () { finger = null; });
+    canvas.addEventListener('click', function (e) {
+      if (!finger) return;
+      var moved = Math.abs(e.clientX - finger[0]) + Math.abs(e.clientY - finger[1]) > 6;
       var a = box.querySelector('.addict-globe-info a');
-      if (a) a.click();
+      finger = null;
+      if (waiting) opts.onPick(waiting);
+      else if (a && !moved) a.click();
     });
     var legend = el('div', 'ngLegend');
     (opts.legendBox || box).appendChild(legend);
