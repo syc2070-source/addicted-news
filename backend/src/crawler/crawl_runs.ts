@@ -63,6 +63,8 @@ export interface RunProgressLike {
   keywordGroups?: Record<string, { candidates?: number; saved?: number; archived?: number; rejected?: number }>;
   /** NEWS-Q12 ■2: 오래된 보도 날짜라 보관한 기사 수 */
   oldDatedArchived?: number;
+  /** NEWS-ADDICT-1 ■1: 낱말만 스쳐 실림 대신 보관한 기사 수(규칙 id → 수) */
+  keywordArchived?: Record<string, number>;
   /** NEWS-Q12 ■3: 본문 추출 단락기 */
   bodyBreaker?: object;
   /** NEWS-Q12 ■1 · Q13 ■2: 설정 archive_ids / keep_ids 로 옮긴 방송 id */

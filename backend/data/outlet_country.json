@@ -1,0 +1,290 @@
+{
+  "_comment": "NEWS-ADDICT-1 ■4(12-26): 매체 → 나라 표(원본). 프런트 frontend/assets/paper/paper_rules.js 의 OUTLET_COUNTRY · TLD_COUNTRY 와 같은 값(시험이 두 벌을 대조 — 프런트는 빌드가 없어 이 파일을 읽지 못한다). 내보내기 문(export v0)의 outletCountry 는 이 표로 계산만 한다(DB 저장 0). 차례 = 매체 이름(소문자) → 주소 꼬리(tld · 긴 것 먼저 적힌 차례 그대로) → tld_backend_only → 모르면 null. 호출부호(K · W) 짐작은 쓰지 않는다.",
+  "outlets": {
+    "la tercera": "칠레",
+    "o estado de s. paulo": "브라질",
+    "the star": "말레이시아",
+    "south china morning post": "홍콩",
+    "al jazeera english": "카타르",
+    "the times of india": "인도",
+    "the guardian (world)": "영국",
+    "euronews": "유럽",
+    "the conversation (au)": "호주",
+    "mail & guardian": "남아공",
+    "business daily": "케냐",
+    "codeblue": "말레이시아",
+    "iceland review": "아이슬란드",
+    "knews, kathimerini": "키프로스",
+    "fbc news": "피지",
+    "cbc": "캐나다",
+    "ctv news": "캐나다",
+    "the independent": "영국",
+    "new statesman": "영국",
+    "manx radio": "맨섬",
+    "cbs news": "미국",
+    "sciencedaily": "미국",
+    "eurekalert!": "미국",
+    "the washington post": "미국",
+    "the new york times": "미국",
+    "the wall street journal": "미국",
+    "bangkok post": "태국",
+    "the straits times": "싱가포르",
+    "arab news": "사우디아라비아",
+    "infobae": "아르헨티나",
+    "the irish times": "아일랜드",
+    "deutsche welle (english)": "독일",
+    "hoodline": "미국",
+    "tobacco reporter": "미국",
+    "cdc gaming": "미국",
+    "gambling news": "미국",
+    "yogonet": "아르헨티나",
+    "spectrum news": "미국",
+    "kpbs": "미국",
+    "audacy": "미국",
+    "9and10news.com": "미국",
+    "vending times": "미국",
+    "clarksville now": "미국",
+    "hilton head island packet": "미국",
+    "the boulder reporting lab": "미국",
+    "your ohio news": "미국",
+    "positively osceola": "미국",
+    "proactive financial news": "영국",
+    "fox 9 minneapolis-st. paul": "미국",
+    "valley news live": "미국",
+    "nbc connecticut": "미국",
+    "cstore decisions": "미국",
+    "fanduel": "미국",
+    "optometry advisor": "미국",
+    "sports business journal": "미국",
+    "saskatoon starphoenix": "캐나다",
+    "the real wv": "미국",
+    "north edinburgh news": "영국",
+    "the manitoulin expositor": "캐나다",
+    "95.7 ben fm": "미국",
+    "your valley": "미국",
+    "fox43.com": "미국",
+    "cbs19.tv": "미국",
+    "scienceblog": "미국",
+    "tradingview": "미국",
+    "wset": "미국",
+    "whas11": "미국",
+    "kvue": "미국",
+    "ksl news": "미국",
+    "kimt": "미국",
+    "kttc": "미국",
+    "whec.com": "미국",
+    "weny news": "미국",
+    "wilx": "미국",
+    "knoe": "미국",
+    "wbrc 6 news": "미국",
+    "wvtm": "미국",
+    "wxxv news 25": "미국",
+    "wsyx": "미국",
+    "wfie | 14 news": "미국",
+    "koki fox 23": "미국",
+    "sdpb": "미국",
+    "wlio": "미국"
+  },
+  "tld": [
+    [
+      ".co.uk",
+      "영국"
+    ],
+    [
+      ".org.uk",
+      "영국"
+    ],
+    [
+      ".uk",
+      "영국"
+    ],
+    [
+      ".ca",
+      "캐나다"
+    ],
+    [
+      ".com.au",
+      "호주"
+    ],
+    [
+      ".au",
+      "호주"
+    ],
+    [
+      ".co.nz",
+      "뉴질랜드"
+    ],
+    [
+      ".org.nz",
+      "뉴질랜드"
+    ],
+    [
+      ".nz",
+      "뉴질랜드"
+    ],
+    [
+      ".com.my",
+      "말레이시아"
+    ],
+    [
+      ".my",
+      "말레이시아"
+    ],
+    [
+      ".co.za",
+      "남아공"
+    ],
+    [
+      ".com.br",
+      "브라질"
+    ],
+    [
+      ".br",
+      "브라질"
+    ],
+    [
+      ".cl",
+      "칠레"
+    ],
+    [
+      ".com.ar",
+      "아르헨티나"
+    ],
+    [
+      ".mx",
+      "멕시코"
+    ],
+    [
+      ".com.fj",
+      "피지"
+    ],
+    [
+      ".fj",
+      "피지"
+    ],
+    [
+      ".com.cy",
+      "키프로스"
+    ],
+    [
+      ".cy",
+      "키프로스"
+    ],
+    [
+      ".ie",
+      "아일랜드"
+    ],
+    [
+      ".de",
+      "독일"
+    ],
+    [
+      ".fr",
+      "프랑스"
+    ],
+    [
+      ".es",
+      "스페인"
+    ],
+    [
+      ".it",
+      "이탈리아"
+    ],
+    [
+      ".nl",
+      "네덜란드"
+    ],
+    [
+      ".se",
+      "스웨덴"
+    ],
+    [
+      ".jp",
+      "일본"
+    ],
+    [
+      ".sg",
+      "싱가포르"
+    ],
+    [
+      ".in",
+      "인도"
+    ],
+    [
+      ".ph",
+      "필리핀"
+    ],
+    [
+      ".th",
+      "태국"
+    ],
+    [
+      ".is",
+      "아이슬란드"
+    ],
+    [
+      ".ke",
+      "케냐"
+    ],
+    [
+      ".ng",
+      "나이지리아"
+    ]
+  ],
+  "_tld_backend_only_comment": "프런트 표에는 없는 꼬리(프런트는 해외 기사에만 나라를 붙인다) — 내보내기 문에서 국내 매체를 「한국」으로 읽으려고 둠.",
+  "tld_backend_only": [
+    [
+      ".co.kr",
+      "한국"
+    ],
+    [
+      ".or.kr",
+      "한국"
+    ],
+    [
+      ".go.kr",
+      "한국"
+    ],
+    [
+      ".kr",
+      "한국"
+    ]
+  ],
+  "_iso3_comment": "나라 이름 → ISO 3166-1 alpha-3(곳간 export 의 iso3 과 맞추는 열쇠). 「유럽」은 나라가 아니라 null.",
+  "iso3": {
+    "칠레": "CHL",
+    "브라질": "BRA",
+    "말레이시아": "MYS",
+    "홍콩": "HKG",
+    "카타르": "QAT",
+    "인도": "IND",
+    "영국": "GBR",
+    "유럽": null,
+    "호주": "AUS",
+    "남아공": "ZAF",
+    "케냐": "KEN",
+    "아이슬란드": "ISL",
+    "키프로스": "CYP",
+    "피지": "FJI",
+    "캐나다": "CAN",
+    "맨섬": "IMN",
+    "미국": "USA",
+    "태국": "THA",
+    "싱가포르": "SGP",
+    "사우디아라비아": "SAU",
+    "아르헨티나": "ARG",
+    "아일랜드": "IRL",
+    "독일": "DEU",
+    "뉴질랜드": "NZL",
+    "멕시코": "MEX",
+    "프랑스": "FRA",
+    "스페인": "ESP",
+    "이탈리아": "ITA",
+    "네덜란드": "NLD",
+    "스웨덴": "SWE",
+    "일본": "JPN",
+    "필리핀": "PHL",
+    "나이지리아": "NGA",
+    "한국": "KOR"
+  }
+}

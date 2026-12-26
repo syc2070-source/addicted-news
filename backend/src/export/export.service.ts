@@ -16,6 +16,7 @@ import {
   OTHER_GROUP,
   subtypeIdsOfGroups,
 } from '../crawler/keyword_groups';
+import { outletCountryOf, regionOf } from './place';
 
 export const EXPORT_PAGE = 200;
 
@@ -49,6 +50,20 @@ export interface ExportArticle {
   subtype: string[];
   /** NEWS-Q12 ■4: 방송 프로그램 영어 이름(방송이 아니거나 모르면 null) */
   sourceEn: string | null;
+  /** NEWS-ADDICT-1 ■4: 피드 설정이 붙인 지역을 한 벌로 맞춘 값(data/region_map.json · KR = kr · 표에 없으면 UNSPECIFIED) */
+  region: string;
+  /** NEWS-ADDICT-1 ■4: region 이 나라 하나를 가리킬 때만 ISO3(KOR · USA · JPN · GBR · AUS · CAN) — 아니면 null */
+  regionCountry: string | null;
+  /** NEWS-ADDICT-1 ■4: DB 의 region 값 그대로(고침 0) */
+  regionRaw: string | null;
+  /** NEWS-ADDICT-1 ■4: 원문 언어(articles.lang · ko · en · ja · zh …) — 값이 없으면 null */
+  lang: string | null;
+  /** NEWS-ADDICT-1 ■4: 매체의 나라(계산값 · 저장 0 · 매체 이름 표 → 주소 꼬리) — 모르면 null. 기사가 다루는 나라가 아니다. */
+  outletCountry: string | null;
+  /** NEWS-ADDICT-1 ■4: 매체의 나라 ISO3(모르거나 나라가 아니면 null) */
+  outletCountryIso3: string | null;
+  /** NEWS-ADDICT-1 ■4: 무엇으로 알았나 — outlet(매체 이름 표) · tld(주소 꼬리) · 모르면 null */
+  outletCountryBasis: 'outlet' | 'tld' | null;
 }
 
 export interface ExportPage {
@@ -165,7 +180,7 @@ export function buildExportSql(
   if (q.cursor != null) where.push(`id > ${p(q.cursor)}`);
   const sql =
     // keywords(짧은 꼬리표)는 subtype 셈에만 쓰고 내보내지 않는다 · 본문·요약은 읽지도 않음
-    `SELECT id, title, source, published_at, source_url, category, source_type, keywords` +
+    `SELECT id, title, source, published_at, source_url, category, source_type, keywords, region, lang` +
     `${cols.publishedTs ? ', published_ts' : ', NULL AS published_ts'}` +
     `${cols.tier ? ', tier' : ', NULL AS tier'}` +
     `${cols.sourceGrade ? ', source_grade' : ', NULL AS source_grade'}` +
@@ -211,6 +226,8 @@ export function exportRowOf(
     r.published_at instanceof Date
       ? r.published_at.toISOString().slice(0, 10)
       : String(r.published_at ?? '');
+  const region = regionOf(r.region);
+  const outlet = outletCountryOf(r.source, r.source_url);
   return {
     id: Number(r.id),
     title: String(r.title ?? ''),
@@ -229,6 +246,13 @@ export function exportRowOf(
       r.source_type === 'broadcast'
         ? (englishNames[String(r.source ?? '')] ?? null)
         : null,
+    region: region.group,
+    regionCountry: region.country,
+    regionRaw: r.region == null || r.region === '' ? null : String(r.region),
+    lang: r.lang == null || r.lang === '' ? null : String(r.lang),
+    outletCountry: outlet ? outlet.name : null,
+    outletCountryIso3: outlet ? outlet.iso3 : null,
+    outletCountryBasis: outlet ? outlet.basis : null,
   };
 }
 

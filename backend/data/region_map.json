@@ -1,0 +1,23 @@
+{
+  "_comment": "NEWS-ADDICT-1 ■3(12-26): articles.region 읽기 대응표. DB 값은 그대로 두고(고침 0) 읽는 쪽이 이 표 하나로 받는다. 대소문자는 가리지 않는다(KR = kr). 값 = { group: 대륙 묶음, country: 나라가 뚜렷할 때만 ISO3 }. group 값: KR · NORTH_AMERICA · EUROPE · ASIA_PACIFIC · LATIN_AMERICA · OCEANIA · MIDDLE_EAST_AFRICA · GLOBAL · OTHER · UNSPECIFIED. 표에 없는 값 · 빈 값 = UNSPECIFIED. 「region」은 피드 설정이 붙인 값이지 기사 내용의 나라가 아니다(기사의 나라는 Statory 책상이 붙인다).",
+  "_measured_1226": "12-26 표 전체 7,295건: kr 3273 · KR 1819 · US 647 · global 517 · AS 208 · EU 147 · JP 133 · specialty 113 · europe 99 · asia_pacific 71 · latin_america 70 · oceania 52 · middle_east_africa 38 · OTHER 33 · north_america 31 · GLOBAL 23 · UK 17 · AU 2 · CA 2 (19 가지).",
+  "map": {
+    "kr": { "group": "KR", "country": "KOR" },
+    "us": { "group": "NORTH_AMERICA", "country": "USA" },
+    "ca": { "group": "NORTH_AMERICA", "country": "CAN" },
+    "north_america": { "group": "NORTH_AMERICA", "country": null },
+    "eu": { "group": "EUROPE", "country": null },
+    "europe": { "group": "EUROPE", "country": null },
+    "uk": { "group": "EUROPE", "country": "GBR" },
+    "as": { "group": "ASIA_PACIFIC", "country": null },
+    "asia_pacific": { "group": "ASIA_PACIFIC", "country": null },
+    "jp": { "group": "ASIA_PACIFIC", "country": "JPN" },
+    "latin_america": { "group": "LATIN_AMERICA", "country": null },
+    "au": { "group": "OCEANIA", "country": "AUS" },
+    "oceania": { "group": "OCEANIA", "country": null },
+    "middle_east_africa": { "group": "MIDDLE_EAST_AFRICA", "country": null },
+    "global": { "group": "GLOBAL", "country": null },
+    "other": { "group": "OTHER", "country": null },
+    "specialty": { "group": "UNSPECIFIED", "country": null }
+  }
+}

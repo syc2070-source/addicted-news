@@ -231,6 +231,7 @@
           (n.rapha ? '<a href="/rapha.html">' + esc(n.rapha) + '</a>' : '') +
           (n.feature ? '<a href="/feature.html">' + esc(n.feature) + '</a>' : '') +
           '<a href="/encyclopedia.html">' + esc(n.encyclopedia) + '</a><a href="/reports.html">' + esc(n.reports) + '</a>' +
+          (n.countries ? '<a href="/countries.html">' + esc(n.countries) + '</a>' : '') +
           (n.about ? '<a href="/about.html">' + esc(n.about) + '</a>' : '') +
           '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></nav>' +
       '</div></header>';

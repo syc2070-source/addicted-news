@@ -263,6 +263,10 @@ export interface RunProgress {
   keywordGroups?: GroupCounts;
   /** NEWS-Q12 ■2: 보도 날짜가 30일 넘게 오래돼 실림 대신 보관한 기사 수 */
   oldDatedArchived?: number;
+  /** NEWS-ADDICT-1 ■2: Statory 검색 길에서 해만 있어(보도일 없음) 싣지 않은 항목 수 — 「해-01-01」 채움을 끈 뒤 */
+  statoryYearOnlySkipped?: number;
+  /** NEWS-ADDICT-1 ■1: 낱말만 스쳐(빗댄 꼴뿐 · 본문 한 자리뿐) 실림 대신 보관한 기사 수(규칙 id → 수) */
+  keywordArchived?: Record<string, number>;
   /** NEWS-Q12 ■3: 본문 추출이 거듭 멈춰 이번 실행에서 건너뛴 호스트 · 건너뛴 수 */
   bodyBreaker?: { tripped: string[]; skipped: Record<string, number> };
   /** NEWS-Q12 ■1: 설정 archive_ids 로 이번 실행이 보관층으로 옮긴 방송 id */

@@ -51,6 +51,8 @@ import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
 import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
 import { decideTier, effectiveTier, oldDatedTier, Tier } from './tier';
+import { keywordArchiveHit } from './keyword_archive';
+import { statoryPublishedAt } from './statory_date';
 import { FEED_BREAKER_RUN, FEED_BREAKER_STATUS, FeedStatusBreaker, HostBreaker } from './host_breaker';
 import { attemptsFromRuns, planPromotion, standbyLast } from './blocked_promote';
 import { archiveSpamArticles, spamPublisherOf } from './spam_publisher';
@@ -1793,24 +1795,14 @@ function _displaySource(collectMethod: string): string {
   return map[key] ?? (key || 'Statory');
 }
 
-function resolveStatoryPublishedAt(item: Record<string, unknown>): string {
-  const pubYear = item.pub_year;
-  if (typeof pubYear === 'number' && pubYear > 0) {
-    return `${pubYear}-01-01`;
-  }
-  if (pubYear != null && !Number.isNaN(Number(pubYear))) {
-    const y = Number(pubYear);
-    if (y > 0) return `${y}-01-01`;
-  }
-  const meta = item.source_meta;
-  if (meta && typeof meta === 'object') {
-    for (const key of ['published', 'published_at', 'pubdate']) {
-      const val = (meta as Record<string, unknown>)[key];
-      if (val == null) continue;
-      const dt = new Date(String(val));
-      if (!Number.isNaN(dt.getTime())) return toYmd(dt);
-    }
-  }
+/**
+ * NEWS-ADDICT-1 ■2: 해만 받으면 「해-01-01」로 채우던 줄을 껐다(statory_date.ts).
+ * 날짜가 읽히면 그 날 · 해만 있으면 null(보도일 없음) · 아무것도 없으면 옛 규칙(수집일).
+ */
+function resolveStatoryPublishedAt(item: Record<string, unknown>): string | null {
+  const d = statoryPublishedAt(item);
+  if (d.basis === 'date') return d.publishedAt;
+  if (d.basis === 'year_only') return null;
   return toYmd(new Date());
 }
 
@@ -1826,6 +1818,13 @@ function statoryItemToCandidate(item: Record<string, unknown>, query: string): C
     typeof item.collect_method === 'string' ? item.collect_method : '';
   const region = process.env.STATORY_NEWS_REGION_HINT?.trim() || 'KR';
   const lang = detectLanguage(`${title} ${abstract}`);
+  // NEWS-ADDICT-1 ■2: 해만 있는 항목 = 보도일 없음. articles.published_at 이 NOT NULL(date)이라 빈 칸으로 실을 수 없다 →
+  // 가짜 날짜로 채우지 않고 싣지 않는다(관문 호출 0 · 수만 셈). 열이 빈 칸을 받게 되면 이 자리에서 null 로 싣는 길을 낸다.
+  const publishedAt = resolveStatoryPublishedAt(item);
+  if (publishedAt === null) {
+    if (RUN.progress) RUN.progress.statoryYearOnlySkipped = (RUN.progress.statoryYearOnlySkipped || 0) + 1;
+    return null;
+  }
 
   return {
     title,
@@ -1844,7 +1843,7 @@ function statoryItemToCandidate(item: Record<string, unknown>, query: string): C
     origin: 'statory',
     isTop: false,
     isFeature: false,
-    publishedAt: resolveStatoryPublishedAt(item),
+    publishedAt,
     lang,
     isForeign: lang !== 'ko',
     blocked: false,
@@ -2135,13 +2134,16 @@ async function saveCandidates(list: Candidate[]) {
     }
     // NEWS-Q2: 묶음 SQL 2 열(tier·published_ts·source_grade·url_resolve)은 INSERT 뒤 열이 선 것만 채운다.
     // NEWS-Q12 ■2: 보도 날짜가 수집일보다 gate.old_dated_archive_days 넘게 오래된 기사 = 보관(앞으로만)
-    // 방송(되짚기 100일 · 재업로드)과 Statory(pub_year 만 있으면 YYYY-01-01 이라 날짜가 아님)는 빼고
+    // 방송(되짚기 100일 · 재업로드)과 Statory(전에는 pub_year 만 있으면 YYYY-01-01 로 채웠다 · NEWS-ADDICT-1 ■2 부터 채우지 않음)는 빼고
     const aged = oldDatedTier(c.tier === 'archive' ? 'archive' : 'publish', c.publishedAt, {
       days: PROFILE.gate.old_dated_archive_days, broadcast: isBroadcast || c.origin === 'statory', tierColumn: RUN.flags.tier,
     });
     if (aged.demoted) console.log(`  │   🗄️ 보관(old_dated · 보도 ${c.publishedAt}): ${c.title.slice(0, 30)}`);
+    // NEWS-ADDICT-1 ■1: 낱말만 스친 기사(빗댄 꼴뿐 · 본문 한 자리뿐) = 실림 대신 보관 — 켜진 규칙만 · 본문 있는 기사만 · 방송 뺌 · tier 열 있을 때만
+    const kwArchive = aged.tier === 'publish' && !isBroadcast && RUN.flags.tier ? keywordArchiveHit(c.originalTitle || c.title, c.rawBody) : null;
+    if (kwArchive) console.log(`  │   🗄️ 보관(keyword_${kwArchive}): ${c.title.slice(0, 30)}`);
     const extras = {
-      tier: aged.tier,
+      tier: kwArchive ? ('archive' as const) : aged.tier,
       publishedTs: c.publishedTs ?? null,
       sourceGrade: c.sourceGrade ?? defaultGrade(c.sourceType),
       urlResolve: c.urlResolve ?? null,
@@ -2159,6 +2161,10 @@ async function saveCandidates(list: Candidate[]) {
       }
       if (extras.tier === 'archive') archived++;
       if (c.partialNote) c.partialNote.id = id;
+      if (kwArchive && RUN.progress) {
+        const ka = (RUN.progress.keywordArchived ||= {});
+        ka[kwArchive] = (ka[kwArchive] || 0) + 1;
+      }
       if (aged.demoted) {
         crawlStats.oldDatedArchive++;
         if (RUN.progress) RUN.progress.oldDatedArchived = (RUN.progress.oldDatedArchived || 0) + 1;

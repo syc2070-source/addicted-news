@@ -3,6 +3,7 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   Between,
+  FindOptionsOrder,
   FindOptionsWhere,
   In,
   IsNull,
@@ -83,6 +84,12 @@ export function isFresh(publishedTs: Date | null | undefined, publishedAt: strin
   if (Number.isNaN(t)) return false;
   return now.getTime() - t <= hours * 3600 * 1000 && t <= now.getTime() + 3600 * 1000;
 }
+
+/**
+ * NEWS-ADDICT-1 ■2: 목록 차례 = 보도일 새 것부터 · 보도일이 빈 행은 맨 뒤에 들어온 차례(id)로.
+ * (Postgres 는 DESC 에서 빈 값을 맨 앞에 둔다 — 그대로 두면 보도일 없는 기사가 목록 맨 위로 뜬다. 지금 열은 NOT NULL 이라 빈 값은 없다.)
+ */
+export const LIST_ORDER: FindOptionsOrder<Article> = { publishedAt: { direction: 'DESC', nulls: 'LAST' }, id: 'DESC' };
 
 type Flags = { deletedAt: boolean; tier: boolean; publishedTs: boolean; sourceGrade: boolean; clusterId: boolean };
 
@@ -318,7 +325,7 @@ export class ArticlesService implements OnModuleInit {
     const idRows = await this.articleRepo.find({
       select: { id: true },
       where,
-      order: { publishedAt: 'DESC', id: 'DESC' },
+      order: LIST_ORDER,
       take: GROUP_SCAN_MAX,
     });
     const groups = groupIds(idRows.map((r) => r.id), st.index);
@@ -349,7 +356,7 @@ export class ArticlesService implements OnModuleInit {
   private async plainList(where: FindOptionsWhere<Article> | FindOptionsWhere<Article>[], take: number, skip = 0) {
     const [items, total] = await this.articleRepo.findAndCount({
       where,
-      order: { publishedAt: 'DESC', id: 'DESC' },
+      order: LIST_ORDER,
       skip,
       take,
     });

@@ -1,4 +1,4 @@
-# 읽기 전용 내보내기 문 v0 (NEWS-Q10 ■3 · 2026-10-19 · NEWS-Q12 ■4 칸 셋 더함 · 2026-10-22)
+# 읽기 전용 내보내기 문 v0 (NEWS-Q10 ■3 · 2026-10-19 · NEWS-Q12 ■4 칸 셋 더함 · 2026-10-22 · NEWS-ADDICT-1 ■4 칸 일곱 더함 · 2026-12-26)
 
 중독뉴스(분야 `addiction`)가 Statory 서재 입구(11월 · LT15)에 기사 **목록 칸만** 내어 주는 읽기 전용 문.
 ECO-LINK1 계약 초안(분야 id · 출처 등급 · 승인 · slug)이 이 문서를 참조한다.
@@ -59,7 +59,14 @@ GET /api/export/articles?since=&kind=&tier=&cursor=
       "sourceGrade": "press",
       "sourceType": "kr_press",
       "subtype": ["gambling"],
-      "sourceEn": null
+      "sourceEn": null,
+      "region": "KR",
+      "regionCountry": "KOR",
+      "regionRaw": "kr",
+      "lang": "ko",
+      "outletCountry": "한국",
+      "outletCountryIso3": "KOR",
+      "outletCountryBasis": "tld"
     },
     {
       "id": 5873,
@@ -75,7 +82,14 @@ GET /api/export/articles?since=&kind=&tier=&cursor=
       "sourceGrade": "press",
       "sourceType": "broadcast",
       "subtype": ["gambling"],
-      "sourceEn": "MBC PD Notebook"
+      "sourceEn": "MBC PD Notebook",
+      "region": "KR",
+      "regionCountry": "KOR",
+      "regionRaw": "kr",
+      "lang": "ko",
+      "outletCountry": null,
+      "outletCountryIso3": null,
+      "outletCountryBasis": null
     }
   ],
   "nextCursor": "aWQ6NTY3Mg"
@@ -98,6 +112,48 @@ GET /api/export/articles?since=&kind=&tier=&cursor=
 | `sourceType` | 출처 종류(NEWS-Q12 · `broadcast` · `kr_press` · `world_press` · `institution` · `academic` · `specialty` · `aggregator` …) | 값이 없으면 `null` |
 | `subtype` | 하위 분야 영문 id 배열(NEWS-Q12 · 아래 표) — 여럿일 수 있음 | 어느 묶음에도 안 들면 `[]` |
 | `sourceEn` | 방송 프로그램 영어 이름(NEWS-Q12 · `sourceType = broadcast` 일 때만 · 아래 표) | 방송이 아니거나 모르면 `null` |
+| `region` | 피드 설정이 붙인 지역을 **한 벌로 맞춘 값**(NEWS-ADDICT-1 · 아래 표) — 기사가 다루는 나라가 아니다 | 표에 없는 값 · 빈 값 = `UNSPECIFIED` |
+| `regionCountry` | `region` 이 나라 하나를 가리킬 때만 ISO3(`KOR` · `USA` · `JPN` · `GBR` · `AUS` · `CAN`) | 묶음(대륙)만 알면 `null` |
+| `regionRaw` | DB 의 region 값 그대로(`kr` · `KR` · `US` · `north_america` … · 고침 0) | 값이 없으면 `null` |
+| `lang` | 원문 언어(`ko` · `en` · `ja` · `zh` …) — 제목 · 요약은 늘 한국어 | 값이 없으면 `null` |
+| `outletCountry` | **매체의 나라**(계산값 · 저장 0 · 한국어 이름) — 매체 이름 표 → 주소 꼬리(아래) | 모르면 `null` |
+| `outletCountryIso3` | 매체의 나라 ISO3 | 모르거나 나라가 아니면(`유럽`) `null` |
+| `outletCountryBasis` | 무엇으로 알았나: `outlet`(매체 이름 표) · `tld`(주소 꼬리) | 모르면 `null` |
+
+### region — 읽기 대응표 (NEWS-ADDICT-1 ■3 · backend/data/region_map.json)
+
+DB 의 region 은 피드 설정마다 적는 법이 달라 두 벌이다(`KR` 과 `kr` · `US` 와 `north_america`). **DB 값은 고치지 않고** 읽는 쪽이 표 하나로 받는다(대소문자 무시).
+
+| DB 값(12-26 건수) | `region` | `regionCountry` |
+|---|---|---|
+| `kr`(3,273) · `KR`(1,819) | `KR` | `KOR` |
+| `US`(647) | `NORTH_AMERICA` | `USA` |
+| `CA`(2) | `NORTH_AMERICA` | `CAN` |
+| `north_america`(31) | `NORTH_AMERICA` | `null` |
+| `EU`(147) · `europe`(99) | `EUROPE` | `null` |
+| `UK`(17) | `EUROPE` | `GBR` |
+| `AS`(208) · `asia_pacific`(71) | `ASIA_PACIFIC` | `null` |
+| `JP`(133) | `ASIA_PACIFIC` | `JPN` |
+| `latin_america`(70) | `LATIN_AMERICA` | `null` |
+| `oceania`(52) | `OCEANIA` | `null` |
+| `AU`(2) | `OCEANIA` | `AUS` |
+| `middle_east_africa`(38) | `MIDDLE_EAST_AFRICA` | `null` |
+| `global`(517) · `GLOBAL`(23) | `GLOBAL` | `null` |
+| `OTHER`(33) | `OTHER` | `null` |
+| `specialty`(113 · 전문지 피드 묶음 이름 — 지역이 아님) | `UNSPECIFIED` | `null` |
+| 그 밖 · 빈 값 | `UNSPECIFIED` | `null` |
+
+- `region` 은 **피드 설정이 붙인 값**이다. 기사 내용의 나라가 아니다(한국 매체가 쓴 미국 소식도 `KR`). 기사의 나라는 Statory 책상이 붙인다.
+- 실행 기록에 없는 수집기가 넣은 행(NEWS-ADDICT-1 보고 ■1)도 같은 표로 읽힌다.
+
+### outletCountry — 매체의 나라 (NEWS-ADDICT-1 ■4 · backend/data/outlet_country.json)
+
+**계산값**이다(표에 저장하지 않는다). 차례 = ① 매체 이름 표(`source` 소문자 · 83개) → ② 원문 주소 꼬리(`.co.uk` → 영국 … 36개 · 긴 꼬리 먼저) → ③ 백엔드만의 꼬리(`.kr` → 한국) → 모르면 `null`.
+
+- 표의 원본은 `backend/data/outlet_country.json` 이고 프런트 `frontend/assets/paper/paper_rules.js` 의 `OUTLET_COUNTRY` · `TLD_COUNTRY` 와 값이 같다(프런트는 빌드가 없어 백엔드 파일을 읽지 못함 → 시험 `place.spec.ts` 가 두 벌을 대조).
+- `.com` · `.net` · `.org` 꼬리와 구글뉴스 주소(`news.google.com` — 원문 주소를 못 푼 행)는 `null` 이다. 호출부호(K · W) 짐작은 쓰지 않는다.
+- 12-26 실림층 기사에 대어 본 값은 보고 `docs/reports/202612/NEWS-ADDICT-1_1226.txt` ■4.
+- 「매체의 나라」는 **매체가 있는 나라**다. 기사가 다루는 나라가 아니다.
 
 ### subtype 영문 id (NEWS-Q12 ■4)
 
@@ -155,3 +211,4 @@ sourceEn 은 `program_en` 한 칸에서만 나온다. `name_source`(NEWS-Q13 ■
 | 2026-10-22 | NEWS-Q12 ■4 | 칸 셋 더함(subtype · sourceEn · clusterId) — 늘리기만 | v0 |
 | 2026-10-23 | NEWS-Q13 ■4 | `tier` 기본값 실림만(`publish`) · `archive` · `all` = 400. 보관층은 내보내지 않음 | **v0 유지**(읽는 쪽 0 — 문이 꺼진 채 404 였고 받아 간 쪽 없음 · NEWS-Q14 ■6 CTO 판정 ⑤) |
 | 2026-10-24 | NEWS-Q14 ■5 | 방송 보관 목록은 이 문이 아니라 따로 공개(`GET /api/broadcast/archive` · docs/BROADCAST_ARCHIVE_LIST.md) — 이 문 칸은 그대로 | v0 |
+| 2026-12-26 | NEWS-ADDICT-1 ■4 | 칸 일곱 더함(region · regionCountry · regionRaw · lang · outletCountry · outletCountryIso3 · outletCountryBasis) — 늘리기만 · 문은 꺼진 채(404) | v0 |

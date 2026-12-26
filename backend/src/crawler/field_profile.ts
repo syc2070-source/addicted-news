@@ -131,6 +131,16 @@ export interface FieldProfile {
      * 이미 실린 기사는 다음 실행 시작에 보관층으로(keep_ids = 되돌림). 없으면 끔.
      */
     topic_exclude?: Array<{ id: string; must: string[]; context: string[]; except: string[]; keep_ids?: number[]; sweep_created_before?: string }>;
+    /**
+     * NEWS-ADDICT-1 ■1: 낱말만 스친 기사를 실림 대신 보관(LLM 0 · 앞으로만 · keyword_archive.ts). 없으면 끔 · 규칙마다 enabled.
+     * figurative_only = 홑 낱말(word)이 빗댄 꼴(바로 뒤 figurative_after)로만 나오고 다른 분야 낱말이 없음 ·
+     * body_once = 센 낱말이 제목에 없고 본문에 한 자리만 · body_chars = 본문을 읽는 길이(기본 6000 = raw_body 길이).
+     */
+    keyword_archive?: {
+      body_chars?: number;
+      figurative_only?: { enabled?: boolean; word?: string; figurative_after?: string[]; field_words_extra?: string[] };
+      body_once?: { enabled?: boolean };
+    };
   };
   prompts: {
     summary_system: string;

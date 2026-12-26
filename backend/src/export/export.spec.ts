@@ -31,6 +31,14 @@ const COLS = [
   'sourceType',
   'subtype',
   'sourceEn',
+  // NEWS-ADDICT-1 ■4
+  'region',
+  'regionCountry',
+  'regionRaw',
+  'lang',
+  'outletCountry',
+  'outletCountryIso3',
+  'outletCountryBasis',
 ];
 
 function row(id: number, over: Record<string, unknown> = {}) {

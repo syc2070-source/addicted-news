@@ -240,6 +240,12 @@ export function contextKeywordHit(title: string, body: string, key: string, c: S
   return c.leadAny.some((w) => hasWordStart(lead, w));
 }
 
+/** NEWS-ADDICT-1 ■1: strong 핵심어 목록(소문자)과 조건부 설정 — 낱말 자리 세기(keyword_archive.ts)용. */
+export function strongKeywordList(): Array<{ key: string; context: StrongContext | null }> {
+  const { strong, context } = loadKeywords();
+  return strong.map((k) => k.toLowerCase().trim()).filter(Boolean).map((key) => ({ key, context: context.get(key) ?? null }));
+}
+
 /** 이 글이 맞춘 strong 핵심어(없으면 null) — 조건부 핵심어는 contextKeywordHit 로. 실측·시험용으로도 쓴다. */
 export function strongHit(title: string, body: string): string | null {
   const text = `${title || ''} ${body || ''}`.toLowerCase();
