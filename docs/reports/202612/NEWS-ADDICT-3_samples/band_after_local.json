@@ -1,0 +1,584 @@
+[
+ {
+  "size": "1920x1080",
+  "page": "/",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 364,
+  "textRight": 1556,
+  "col": 1192,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 86
+   },
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 743
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 340,
+    "width": 1240,
+    "top": 1371
+   },
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 1774
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 340,
+    "width": 1240,
+    "top": 2447
+   },
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 3304
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 340,
+    "width": 1240,
+    "top": 3929
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 340,
+    "width": 1240,
+    "top": 4303
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/countries.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 364,
+  "textRight": 1556,
+  "col": 1192,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/country.html?c=KOR",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 364,
+  "textRight": 1556,
+  "col": 1192,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/about.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 364,
+  "textRight": 1556,
+  "col": 1192,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 340,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/category.html?cat=%EC%A4%91%EB%8F%85%EC%A0%95%EC%B1%85",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 365,
+  "textRight": 1555,
+  "col": 1190,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/feature.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 365,
+  "textRight": 1154,
+  "col": 789,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/rapha.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 365,
+  "textRight": 1138,
+  "col": 773,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/reports.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 365,
+  "textRight": 1148,
+  "col": 783,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1920x1080",
+  "page": "/encyclopedia.html",
+  "W": 1920,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 365,
+  "textRight": 1138,
+  "col": 773,
+  "headWidth": 1920,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.frameBox",
+    "left": 340,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 87,
+  "textRight": 1279,
+  "col": 1192,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 86
+   },
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 743
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 63,
+    "width": 1240,
+    "top": 1371
+   },
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 1774
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 63,
+    "width": 1240,
+    "top": 2447
+   },
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 3304
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 63,
+    "width": 1240,
+    "top": 3929
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 63,
+    "width": 1240,
+    "top": 4303
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/countries.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 87,
+  "textRight": 1279,
+  "col": 1192,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/country.html?c=KOR",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 87,
+  "textRight": 1279,
+  "col": 1192,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/about.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 87,
+  "textRight": 1279,
+  "col": 1192,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 63,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/category.html?cat=%EC%A4%91%EB%8F%85%EC%A0%95%EC%B1%85",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 88,
+  "textRight": 1278,
+  "col": 1190,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/feature.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 88,
+  "textRight": 877,
+  "col": 789,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/rapha.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 88,
+  "textRight": 861,
+  "col": 773,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/reports.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 88,
+  "textRight": 871,
+  "col": 783,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "1366x768",
+  "page": "/encyclopedia.html",
+  "W": 1366,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 88,
+  "textRight": 861,
+  "col": 773,
+  "headWidth": 1366,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.frameBox",
+    "left": 63,
+    "width": 1240,
+    "top": 86
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 28,
+  "textRight": 917,
+  "col": 889,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 191
+   },
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 965
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 12,
+    "width": 366,
+    "top": 1776
+   },
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 2177
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 12,
+    "width": 366,
+    "top": 3345
+   },
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 5417
+   },
+   {
+    "name": "section.section.toneDown",
+    "left": 12,
+    "width": 366,
+    "top": 6561
+   },
+   {
+    "name": "section.section.toneUp",
+    "left": 12,
+    "width": 366,
+    "top": 6914
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/countries.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 28,
+  "textRight": 362,
+  "col": 334,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 191
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/country.html?c=KOR",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 28,
+  "textRight": 503,
+  "col": 475,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 191
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/about.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 28,
+  "textRight": 362,
+  "col": 334,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.section",
+    "left": 12,
+    "width": 366,
+    "top": 166
+   }
+  ],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/category.html?cat=%EC%A4%91%EB%8F%85%EC%A0%95%EC%B1%85",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 29,
+  "textRight": 361,
+  "col": 332,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/feature.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 29,
+  "textRight": 361,
+  "col": 332,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/rapha.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 29,
+  "textRight": 360,
+  "col": 331,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/reports.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 29,
+  "textRight": 358,
+  "col": 329,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [],
+  "overflowX": 0
+ },
+ {
+  "size": "390x844",
+  "page": "/encyclopedia.html",
+  "W": 390,
+  "pageBg": "rgb(238, 241, 245)",
+  "textLeft": 29,
+  "textRight": 358,
+  "col": 329,
+  "headWidth": 390,
+  "wide": [],
+  "sections": [
+   {
+    "name": "section.frameBox",
+    "left": 12,
+    "width": 366,
+    "top": 166
+   }
+  ],
+  "overflowX": 0
+ }
+]

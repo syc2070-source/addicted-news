@@ -1,0 +1,496 @@
+{
+ "at": "2026-12-26T12:10:21.930Z",
+ "seed": 20261226,
+ "stat": {
+  "sources": 77,
+  "ok": 73,
+  "failed": 4,
+  "read": 1631,
+  "inWindow": 1360,
+  "passed": 120,
+  "dropped": 1240,
+  "noDate": 0
+ },
+ "sample": [
+  {
+   "source": "NPR",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "How AI companies can avoid paying their fair share",
+   "snippet": "The AI industry is in a unique position to avoid paying their fair share in U.S. taxes. A new paper outlines nine ways companies can leverage the tax system to their advantage.",
+   "snippetLen": 176
+  },
+  {
+   "source": "BBC News Africa",
+   "lang": "en",
+   "day": "2026-12-20",
+   "title": "Hiking boom draws more Kenyans to the mountains despite safety concerns",
+   "snippet": "As more and more Kenyans take up hiking, the number of accidents and even fatalities is also rising.",
+   "snippetLen": 100
+  },
+  {
+   "source": "Clarín",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "La generación de diciembre de 2001 - Clarín",
+   "snippet": "La generación de diciembre de 2001 Clarín",
+   "snippetLen": 41
+  },
+  {
+   "source": "Euronews",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Uzbekistan's president honours world chess champion Sindarov and sets €430bn GDP target in annual address",
+   "snippet": "President Shavkat Mirziyoyev used Javokhir Sindarov's world chess title to highlight the achievements of a new generation of Uzbeks and the importance of education.",
+   "snippetLen": 164
+  },
+  {
+   "source": "Arab News",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Russian missiles target Kyiv after Christmas truce ends",
+   "snippet": "Russian forces launched ballistic missiles at Kyiv shortly after a Christmas truce ended, causing explosions in the capital. The attack came despite calls to extend the ceasefire.",
+   "snippetLen": 179
+  },
+  {
+   "source": "The Conversation (AU)",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "From Milwaukee to Québec City: How the ‘Great Replacement’ conspiracy theory fuels anti-Muslim violence",
+   "snippet": "A 19-year-old gunman wearing body armour marked with a swastika recently opened fire on a congregation and shot and killed a volunteer security guard at an Islamic centre in Milwaukee, Wis. He live-streamed his deadly act of violence. Now, ",
+   "snippetLen": 6346
+  },
+  {
+   "source": "O Estado de S. Paulo",
+   "lang": "pt",
+   "day": "2026-12-26",
+   "title": "Sobrou vinho ou espumante das festas? Saiba como conservar e aproveitar a bebida",
+   "snippet": "Saiba como conservar vinhos e espumantes depois de abertos e aprenda a aproveitar as sobras das festas de fim de ano no preparo de drinques",
+   "snippetLen": 139
+  },
+  {
+   "source": "The Korea Herald",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Trump says he will sign a bill curbing China&apos;s access to advanced US computing chips",
+   "snippet": "WASHINGTON (AP) — US President Donald Trump on Thursday said he will sign sweeping legislation that would further restrict China's access to powerful computing chips but will also use presidential discretion as allowed by the bill to decide",
+   "snippetLen": 500
+  },
+  {
+   "source": "BBC News (World)",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+   "snippet": "Local media reports suggest the death toll from the explosion in the Khyber Pakhtunkhwa province may rise further.",
+   "snippetLen": 114
+  },
+  {
+   "source": "CBC News",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Boko Haram killed 56 soldiers in Lake Chad region, army spokesperson says",
+   "snippet": "An attack by Boko Haram killed 56 Chadian soldiers and wounded 145 others, an army spokesperson said in a late Friday broadcast.",
+   "snippetLen": 128
+  },
+  {
+   "source": "NBC News",
+   "lang": "en",
+   "day": "2026-12-18",
+   "title": "Amid mountains of trash and frustrated residents, Cuba will charge for garbage collection",
+   "snippet": "Weary residents in Havana described their frustration at the rotting detritus on the streets and whether the new plan will make a difference.",
+   "snippetLen": 141
+  },
+  {
+   "source": "Infobae",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "Ordenan liberar en 24 horas a dos cubanos detenidos en Florida sin derecho a fianza pese a tener parole",
+   "snippet": "La jueza Sheri Polster Chappell falló a favor de ambos migrantes después de que el Gobierno de Estados Unidos admitiera por escrito que su propia postura contradice un precedente vinculante",
+   "snippetLen": 189
+  },
+  {
+   "source": "Al Jazeera English",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "India’s women Gen Z protesters fighting for change",
+   "snippet": "As protests against India’s government continue, 101 East meets the young female leaders defying a severe crackdown.",
+   "snippetLen": 116
+  },
+  {
+   "source": "The Globe and Mail",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "B.C. clinic offers free cancer scans amid dispute with provincial agency over capacity",
+   "snippet": "Initio Medical Group founder says BC Cancer was referring too few patients, while others waited needlessly or paid out of pocket",
+   "snippetLen": 128
+  },
+  {
+   "source": "ABC News (Australia)",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Telstra services being restored after mobile user issue",
+   "snippet": "As of 5:58pm AEDT, Telstra said its 4G and 5G data services had begun to be restored.",
+   "snippetLen": 85
+  },
+  {
+   "source": "The Indian Express",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Indian-origin man charged with wife’s murder after she planned India return",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "BBC News (World)",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "The Nairobi roundabout home to 50 churches",
+   "snippet": "The roundabout lies on one on Nairobi's busiest roads, but the churches now face an uncertain future.",
+   "snippetLen": 101
+  },
+  {
+   "source": "The Globe and Mail",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Thousands without power across Maritimes as Christmas morning sees storms for parts of Canada",
+   "snippet": "More than 70,000 customers are affected by outages across Nova Scotia, New Brunswick and PEI according to provincial utilities",
+   "snippetLen": 126
+  },
+  {
+   "source": "O Estado de S. Paulo",
+   "lang": "pt",
+   "day": "2026-12-26",
+   "title": "Depois dos motoristas de aplicativo, empresas vão puxar vendas de carros elétricos em 2027",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "CBC News",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Carney condemns what he says was 'highly likely' to have been a Russian cruise missile in Finnish airspace",
+   "snippet": "Canadian Prime Minister Mark Carney called the incursion of the cruise missile into Finland's territory \"Russia's latest provocation\" that serves as a warning about the ongoing threats that Canada and its allies face years after Russia inva",
+   "snippetLen": 252
+  },
+  {
+   "source": "France 24 (English)",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Boko Haram attack kills more than 50 Chadian soldiers",
+   "snippet": "A Boko Haram attack on a Chadian military patrol in the Lake Chad region killed 56 soldiers and wounded 145, the army said on Friday. Army spokesman General Chanane Issakha Acheikh said more than 200 of the group’s militants had been killed",
+   "snippetLen": 257
+  },
+  {
+   "source": "Arab News",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Iraqi delegation in Iran for talks on tanker attacks, factions: security source",
+   "snippet": "An Iraqi delegation is in Tehran to address oil tanker attacks and efforts to rein in pro-Iran groups. Iraqi PM Ali Al-Zaidi faces US pressure to disarm these groups, affecting Iran-Iraq relations.",
+   "snippetLen": 197
+  },
+  {
+   "source": "El Universal (Mexico)",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "Suben a 73 los muertos por avalancha de lodo en Perú; reportan 71 heridos",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "The Washington Post",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "In south Lebanon, Santa rolls in with the peacekeeping forces",
+   "snippet": "The Christian communities of south Lebanon are celebrating Christmas with the U.N. peacekeepers who have become a lifeline for towns isolated by war. But with the U.N. mandate set to expire, it may be the last time.",
+   "snippetLen": 215
+  },
+  {
+   "source": "El País (América)",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "Rumania, a la caza de los drones rusos en sus aguas y en su cielo",
+   "snippet": "Aviones militares rumanos y de países aliados han realizado 119 misiones en lo que va de año, casi cinco veces más que en 2025, para perseguir aeronaves supuestamente procedentes de Moscú, y han logrado derribar siete de ellas",
+   "snippetLen": 226
+  },
+  {
+   "source": "The Washington Post",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "Italian authorities say U.S. farm bill allows food identity theft",
+   "snippet": "Italy’s largest agricultural body blasted the law, which allows U.S. producers to label their food as mortadella, parmesan and other regional names in Europe.",
+   "snippetLen": 158
+  },
+  {
+   "source": "La Tercera",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "Así funciona la red de Metro este sábado 26 de diciembre: toda la red está disponible",
+   "snippet": "Revisa el estado de las líneas del servicio de transporte de la Región Metropolitana y las recomendaciones que hace.",
+   "snippetLen": 116
+  },
+  {
+   "source": "Los Angeles Times",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Deported from Florida to Cuba, a mother now wonders if U.S. will invade",
+   "snippet": "Torn from her 3-year-old daughter and deported back to Cuba under sweeping new Trump-era policies, Heidy Sánchez now endures rolling blackouts and rising fears of U.S. military action.",
+   "snippetLen": 184
+  },
+  {
+   "source": "The Indian Express",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "US-Iran War: Tehran’s IRGC says two more tankers hit mines in Persian Gulf",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "El País (América)",
+   "lang": "es",
+   "day": "2026-12-25",
+   "title": "Espíritu de equipo",
+   "snippet": "Felipe VI alerta del peligro de que los jóvenes hereden un “país enfadado y dividido” y llama a la unidad para vencer los desafíos",
+   "snippetLen": 130
+  },
+  {
+   "source": "Canberra Times",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "How a faithful dog helped a family endure grief and cancer",
+   "snippet": "Beau comforted a mother in her last years. Now he helps her daughter heal.",
+   "snippetLen": 74
+  },
+  {
+   "source": "The Sydney Morning Herald",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "All is bright: How the world lights up for Christmas",
+   "snippet": "A visual tour of 26 dazzling displays for Christmas (or, in some places, the New Year) in 2026.",
+   "snippetLen": 95
+  },
+  {
+   "source": "The Globe and Mail",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "Victims of Alberta cyberattack won’t be notified until the new year, province says",
+   "snippet": "Roughly 100 online government systems ‘temporarily and deliberately’ taken offline as province recovers",
+   "snippetLen": 103
+  },
+  {
+   "source": "The Jerusalem Post",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Turkey's entry into Syrian air defense could threaten Israel's air superiority - report",
+   "snippet": "One cause of Turkey's newfound presence in Syrian air defense is the fact that so many of Syria's existing systems were destroyed during the Syrian civil war, forcing Damascus to change its strategy.",
+   "snippetLen": 199
+  },
+  {
+   "source": "The Guardian (World)",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Alarm at US building new Jerusalem embassy on Palestinian land",
+   "snippet": "Landowners’ families fear no change under Gadi Eisenkot after approval of 3,000 homes in occupied West Bank Israel has been engaged in the steady appropriation of land owned by Palestinians for decades as part of a pattern of annexation tha",
+   "snippetLen": 499
+  },
+  {
+   "source": "Infobae",
+   "lang": "es",
+   "day": "2026-12-26",
+   "title": "¿Cuál es el precio de la gasolina hoy sábado 26 de diciembre en Nuevo León?",
+   "snippet": "La Comisión Nacional de Energía es el organismo encargado de informar todos los días el costo de los carburantes en el país",
+   "snippetLen": 123
+  },
+  {
+   "source": "Folha de S.Paulo",
+   "lang": "pt",
+   "day": "2026-12-26",
+   "title": "Prefeito de Nova York cita judeus de Recife em plano de combate ao antissemitismo",
+   "snippet": "Quase 400 anos ap�s um grupo de judeus fugirem de Recife para a Am�rica do Norte, a prefeitura de Nova York resgatou essa jornada para anunciar o primeiro plano municipal de combate ao antissemitismo. Leia mais (12/25/2026 - 23h00)",
+   "snippetLen": 231
+  },
+  {
+   "source": "Politico Europe",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "The Christmas food and drink rituals of Westminster - POLITICO.eu",
+   "snippet": "The Christmas food and drink rituals of Westminster POLITICO.eu",
+   "snippetLen": 63
+  },
+  {
+   "source": "Africanews",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Iran says more tankers caught fire after hitting mines in Hormuz Strait",
+   "snippet": "Two more oil tankers caught fire on Friday night after hitting mines in the waters west of the Strait of Hormuz, according to the navy of Iran's revolutionary guards.",
+   "snippetLen": 166
+  },
+  {
+   "source": "The Hindu",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Andhra Pradesh constitutes panels to strengthen critical minerals research and technology",
+   "snippet": "The committees will oversee the proposed Extension Centre and Centre of Excellence, including a dedicated Beach Sands Excellence Centre, under an agreement with TEXMiN Foundation of IIT (ISM), Dhanbad",
+   "snippetLen": 200
+  },
+  {
+   "source": "BBC News Africa",
+   "lang": "en",
+   "day": "2026-12-17",
+   "title": "'Injustice' and safety behind Senegal's Afcon final walk-off - Thiaw",
+   "snippet": "Former Senegal boss Pape Thiaw says a sense of \"injustice\" and safety concerns for his players were the reasons he called his side off the pitch in the Afcon 2025 final.",
+   "snippetLen": 169
+  },
+  {
+   "source": "Stuff (NZ)",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "What's it really like inside a data centre? We’ll show you.",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "O Estado de S. Paulo",
+   "lang": "pt",
+   "day": "2026-12-26",
+   "title": "Caipirinha de romã para as festas de fim de ano",
+   "snippet": "A combinação da fruta com o espumante branco dá um toque festivo à bebida",
+   "snippetLen": 73
+  },
+  {
+   "source": "Los Angeles Times",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "SpaceX rocket launch is halted with seconds to spare as aircraft intrudes, according to feed",
+   "snippet": "A SpaceX rocket launch was postponed less than a minute before liftoff Wednesday from Vandenberg Space Force Base due to an unauthorized aircraft, a live feed shows.",
+   "snippetLen": 165
+  },
+  {
+   "source": "Crikey",
+   "lang": "en",
+   "day": "2026-12-22",
+   "title": "Labor is claiming credit for the EV boom. But who is really responsible?",
+   "snippet": "The energy minister says his efficiency standard is delivering. But petrol prices and cheap Chinese cars are doing a lot of the work — and the government's emissions rules need to catch up. The post Labor is claiming credit for the EV boom.",
+   "snippetLen": 297
+  },
+  {
+   "source": "The Wall Street Journal",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "How Online Scams Grew Into the World’s Most Profitable Crime",
+   "snippet": "Online scams have grown into a global criminal industry that, by some estimates, generates as much as $500 billion each year.",
+   "snippetLen": 125
+  },
+  {
+   "source": "South China Morning Post",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Tai Tong Riding Club takes in 4 horses from Hong Kong stable facing closure",
+   "snippet": "A Hong Kong rural leader has taken in four horses from a private riding school facing closure but warned that one of the animals may have to be euthanised because of a serious leg injury. Tai Tong Riding Club, run by former Shap Pat Heung r",
+   "snippetLen": 498
+  },
+  {
+   "source": "BBC News (World)",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "'Absolutely dumping': Australians revel in rare Christmas snowfall",
+   "snippet": "Australians shared footage of the summer snowfall in the Snowy Mountains, home to the region's ski resorts.",
+   "snippetLen": 107
+  },
+  {
+   "source": "The Asahi Shimbun AJW",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "【そもそも解説】子ども食堂とは？ 寄付だけで成り立つの？",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "The Sydney Morning Herald",
+   "lang": "en",
+   "day": "2026-12-24",
+   "title": "Eisenkot strikes a new tone to reset Israel’s relationship with the US",
+   "snippet": "The new Israeli prime minister’s first face-to-face talks with President Donald Trump showcased a different approach from that of his predecessor, Benjamin Netanyahu.",
+   "snippetLen": 166
+  },
+  {
+   "source": "WHO",
+   "lang": "en",
+   "day": "2026-12-22",
+   "title": "IPC South Sudan food insecurity and malnutrition analysis",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "Arab News",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Thousands protest in Bangladesh as ousted PM Hasina plans return from exile",
+   "snippet": "Thousands of supporters of Sheikh Hasina, the former Prime Minister of Bangladesh, protested as she plans to return from exile in India. Hasina faces a death sentence for crimes against humanity.",
+   "snippetLen": 195
+  },
+  {
+   "source": "The Straits Times",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Israel’s PM Eisenkot says will reinstate regular briefings for opposition head",
+   "snippet": "Predecessor Benjamin Netanyahu only held the meetings sporadically.",
+   "snippetLen": 67
+  },
+  {
+   "source": "The Jerusalem Post",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Populist leaders are more likely to threaten military force, Israeli-led study finds",
+   "snippet": "Instead of being a single fixed ideology, populism is a political strategy that can span left-wing, right-wing, or centrist movements – and it can function in both democratic and authoritarian ways.",
+   "snippetLen": 198
+  },
+  {
+   "source": "Brisbane Times",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "How Trump could topple the Cuban regime",
+   "snippet": "Hundreds of US Marines and special forces have been conducting raid-like exercises at Guantanamo Bay as the White House evaluates several options, including a possible invasion, attacks or a more surgical strike.",
+   "snippetLen": 212
+  },
+  {
+   "source": "Africanews",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Chinese astronaut sets new record for number of consecutive days in orbit",
+   "snippet": "Chinese astronaut Zhu Yangzhu has spent 215 consecutive days in orbit as of Friday, breaking the previous 210-day record held by the Shenzhou-21 crew and pressing ahead with China's first year-long in-orbit stay experiment.",
+   "snippetLen": 223
+  },
+  {
+   "source": "SBS News (AU)",
+   "lang": "en",
+   "day": "2026-12-23",
+   "title": "Sam Kerr left Chelsea just six months ago. She's already going back",
+   "snippet": "The Matildas captain has signed a new deal keeping her at Chelsea until 2030.",
+   "snippetLen": 77
+  },
+  {
+   "source": "The Jerusalem Post",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "Tel Aviv braces for renewed right-wing protests after week of riots, threats against politicians",
+   "snippet": "Protests against Eisenkot's government will resume on Saturday after a week of violent clashes, death threats against MKs, and attacks on Arab Israelis.",
+   "snippetLen": 152
+  },
+  {
+   "source": "The Indian Express",
+   "lang": "en",
+   "day": "2026-12-26",
+   "title": "US-Iran War Live Updates: 4 tankers catch fire after hitting mines near Strait of Hormuz, says Iran",
+   "snippet": "",
+   "snippetLen": 0
+  },
+  {
+   "source": "The Sydney Morning Herald",
+   "lang": "en",
+   "day": "2026-12-25",
+   "title": "Explorer Sir Ranulph Fiennes given ‘best Christmas present’ in reunion with loved ones",
+   "snippet": "The British explorer has had an emotional reunion with loved ones after a court suspended his wife’s legal power over him.",
+   "snippetLen": 122
+  }
+ ]
+}
