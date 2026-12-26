@@ -40,6 +40,8 @@ describe('NEWS-ADDICT-4 ■2 — 사안의 크기와 주요 뉴스', () => {
   it('설정: 크기로 고른다 · 크기는 요약 호출이 답하고 관문의 판정 글에는 들어가지 않는다', () => {
     expect(rule.national_only).toBe('scale');
     expect(fieldProfile().prompts.scale_system).toContain('national');
+    // 의학회 지침을 풀어 쓴 건강 글도 알림(12-28 에 다시 오를 뻔한 것을 막음)
+    expect(fieldProfile().prompts.scale_system).toContain('건강 상식 글로 본다');
     expect(judgeSystem()).not.toContain('scale');
   });
 
