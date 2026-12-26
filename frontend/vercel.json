@@ -1,7 +1,7 @@
 {
   "version": 2,
   "name": "addicted-news",
-  "buildCommand": null,
+  "buildCommand": "node build_version.js",
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/(.*)", "destination": "/$1" }

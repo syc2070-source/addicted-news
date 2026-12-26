@@ -1,6 +1,6 @@
-// NEWS-ADDICT-1 ■5 — 나라별 쪽의 규칙(순수 함수 · 화면 없음 · LLM 0).
+// NEWS-ADDICT-1 ■5 · ADDICT-2 ■3 — 나라별 페이지의 규칙(순수 함수 · 화면 없음 · LLM 0).
 // 브라우저에서는 window.CountryRules, 시험(backend jest)에서는 require 로 같은 파일을 읽는다.
-// 자료 = /data/addict_store_export_v1.json (Statory 곳간 내보내기 · contract addict_store_export_v1). 값은 고치지 않고 보이기만 한다.
+// 자료 = /data/ 의 나라별 지표 파일 하나. 값은 고치지 않고 보이기만 한다. 화면 글에는 파일 이름 · 작업 말을 쓰지 않는다(ADDICT-2 ■3).
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -9,7 +9,7 @@
   'use strict';
 
   var CONTRACT = 'addict_store_export_v1';
-  // 곳간의 분야 다섯 · 겹 넷(파일의 fields · layers 차례 그대로) → 화면 이름
+  // 분야 다섯 · 영역 넷(파일의 fields · layers 차례 그대로) → 화면 이름
   var FIELD_KO = { alcohol: '술', tobacco: '담배', drugs: '약물', gambling: '도박', gaming: '게임·디지털' };
   var LAYER_KO = { supply: '공급', use: '사용', harm: '피해', policy: '정책' };
   var NO_VALUE = '공식 수 없음';
@@ -19,8 +19,8 @@
   /** 파일이 약속한 꼴인가(아니면 까닭 글). */
   function checkExport(j) {
     if (!j || typeof j !== 'object') return '파일이 비었음';
-    if (j.contract !== CONTRACT) return 'contract 가 ' + CONTRACT + ' 가 아님';
-    if (!Array.isArray(j.fields) || !Array.isArray(j.layers) || !Array.isArray(j.countries)) return 'fields · layers · countries 가 목록이 아님';
+    if (j.contract !== CONTRACT) return '자료 형식이 다름';
+    if (!Array.isArray(j.fields) || !Array.isArray(j.layers) || !Array.isArray(j.countries)) return '자료 형식이 다름';
     return '';
   }
 
@@ -134,7 +134,59 @@
     return null;
   }
 
-  /** 내보낸 때(UTC ISO) → 「2026-12-26 16:27 KST」. 읽히지 않으면 ''. */
+  /** 자료 기준일(UTC ISO → KST 날짜) → 「2026년 12월 26일」. 읽히지 않으면 ''. */
+  function asOfDate(iso) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var d = new Date(t + 9 * 3600000).toISOString();
+    return Number(d.slice(0, 4)) + '년 ' + Number(d.slice(5, 7)) + '월 ' + Number(d.slice(8, 10)) + '일';
+  }
+
+  // 출처 이름 → 화면에 적을 묶음(차례 고정). 어디에도 안 맞으면 「각국 감독 기관」.
+  var SOURCE_GROUPS = [
+    ['WHO', /\bWHO\b|World Health Organization/i],
+    ['UNODC', /\bUNODC\b/i],
+    ['세계은행', /World Bank/i],
+  ];
+  var SOURCE_OTHER = '각국 감독 기관';
+
+  /** 출처 묶음 이름들(나라를 주면 그 나라의 지표만 · 안 주면 파일 전체). 지표가 하나도 없으면 []. */
+  function sourceGroups(j, country) {
+    var seen = {};
+    var list = country ? [country] : (j && j.countries) || [];
+    list.forEach(function (c) {
+      (c.cells || []).forEach(function (cell) {
+        (cell.indicators || []).forEach(function (i) {
+          var s = String(i.source || '');
+          if (!s) return;
+          var name = SOURCE_OTHER;
+          for (var n = 0; n < SOURCE_GROUPS.length; n++) if (SOURCE_GROUPS[n][1].test(s)) { name = SOURCE_GROUPS[n][0]; break; }
+          seen[name] = true;
+        });
+      });
+    });
+    return SOURCE_GROUPS.map(function (g) { return g[0]; }).concat([SOURCE_OTHER]).filter(function (n) { return seen[n]; });
+  }
+
+  /** 페이지 머리의 자료 줄: 「자료: WHO, UNODC, 세계은행, 각국 감독 기관 · 2026년 12월 26일 기준」. */
+  function sourceLine(j, country) {
+    var groups = sourceGroups(j, country);
+    var when = asOfDate(j && j.exported_at);
+    return '자료: ' + (groups.length ? groups.join(', ') : '공식 수 없음') + (when ? ' · ' + when + ' 기준' : '');
+  }
+
+  /** 세계 지도용 작은 찾아보기: 나라마다 이름과 분야별 지표 수(0 인 분야는 뺀다). */
+  function globeIndex(j) {
+    var countries = {};
+    (j.countries || []).forEach(function (c) {
+      var f = {};
+      coverage(j, c).forEach(function (x) { if (x.count) f[x.field] = x.count; });
+      countries[c.iso3] = { ko: c.name_ko || '', en: c.name_en || '', f: f };
+    });
+    return { exported_at: j.exported_at || null, fields: (j.fields || []).slice(), countries: countries };
+  }
+
+  /** 내보낸 때(UTC ISO) → 「2026-12-26 16:27 KST」. 읽히지 않으면 ''. (화면에는 쓰지 않는다 · 시험과 보고용) */
   function exportedAtKst(iso) {
     var t = Date.parse(iso);
     if (isNaN(t)) return '';
@@ -145,6 +197,6 @@
     CONTRACT: CONTRACT, FIELD_KO: FIELD_KO, LAYER_KO: LAYER_KO, NO_VALUE: NO_VALUE, NO_YEAR: NO_YEAR, NO_CONTINENT: NO_CONTINENT,
     checkExport: checkExport, fieldName: fieldName, layerName: layerName, countryName: countryName, formatNumber: formatNumber,
     indicatorView: indicatorView, cellOf: cellOf, matrix: matrix, coverage: coverage, byContinent: byContinent, matches: matches,
-    findCountry: findCountry, exportedAtKst: exportedAtKst,
+    findCountry: findCountry, exportedAtKst: exportedAtKst, asOfDate: asOfDate, sourceGroups: sourceGroups, sourceLine: sourceLine, globeIndex: globeIndex,
   };
 });

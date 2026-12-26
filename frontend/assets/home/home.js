@@ -1,6 +1,6 @@
 // NEWS-Q23 ■2 · Q24 ■3 · 대문 한 벌: 운영 / (body data-home="live" = B · 글 /messages/ko.json · 바닥글은 index.html) ·
 // 미리보기 /preview/home(A = 기본 · B = ?v=b · 글 /messages/preview/ko.json). 자료 = 공개 API(읽기만).
-// 구간 순서: TOP → 오늘 들어온 소식 → 중독이슈 → 방송(실림만) → 세계 → 오늘의 중독백과(운영만) → 연대기 → 바닥.
+// 구간 순서: TOP → 세계 지도 띠(ADDICT-2) → 오늘 들어온 소식(칸을 누르면 목록 · ADDICT-2) → 중독이슈 → 방송(실림만) → 세계 → 오늘의 중독백과(운영만) → 연대기 → 바닥.
 // 운영 수·로그(수집 소스 수 · 차단 · 수동 확인)는 읽지도 싣지도 않는다.
 (function () {
   'use strict';
@@ -127,22 +127,89 @@
   }
 
   // 큰 수 = 전용 수 API(NEWS-Q24 ■3 · 목록 앞 100행 한계 없음). 날 = 가장 늦은 수집 날(KST) — 정오 앞이면 어제 수이고 날짜가 그대로 보인다.
-  function todaySection(counts) {
-    if (!counts || !counts.day) return section('toneUp', M.today.titleToday, M.today.titleToday, '', '<p class="empty">' + esc(counts ? M.empty : M.failed) + '</p>');
-    var day = counts.day;
+  // NEWS-ADDICT-2 ■4: 칸을 누르면 그날 들어온 목록이 칸 아래에 펼쳐진다(단추 · 키보드로도). 수 = 목록의 길이(TodayRules.tiles).
+  // 목록 응답(today-list)이 없으면(백엔드가 옛 판) 옛 수(today-counts)만 보이고 칸은 눌리지 않는다.
+  var TODAY = { tiles: [], day: '', isToday: false, open: '' };
+  function todaySection(list, counts) {
+    var T = window.TodayRules;
+    var day = T ? T.dayOf(list, counts) : (counts && counts.day);
+    if (!day) return section('toneUp', M.today.titleToday, M.today.titleToday, '', '<p class="empty">' + esc(counts || list ? M.empty : M.failed) + '</p>');
     var isToday = day === kstDay(new Date().toISOString());
-    var tile = function (label, n, note) {
-      return '<div class="tile"><p class="tileLabel">' + esc(label) + '</p>' +
-        '<p class="tileNumber">' + n + '<span class="tileUnit">' + esc(M.today.unit) + '</span></p>' +
-        '<p class="tileNote">' + esc(note) + '</p></div>';
+    var tiles = T ? T.tiles(list, counts) : ['articles', 'broadcasts', 'world'].map(function (k) {
+      return { key: k, count: Number(counts[k]) || 0, canOpen: false, items: [], latest: [], latestDay: null };
+    });
+    TODAY = { tiles: tiles, day: day, isToday: isToday, open: '' };
+    var total = Number((list && list.broadcastsTotal) || (counts && counts.broadcastsTotal)) || 0;
+    var notes = { articles: M.today.articlesNote, broadcasts: fill(M.today.broadcastsNote, { n: total }), world: M.today.worldNote };
+    var tile = function (t) {
+      var inner = '<span class="tileLabel">' + esc(M.today[t.key]) + '</span>' +
+        '<span class="tileNumber">' + t.count + '<span class="tileUnit">' + esc(M.today.unit) + '</span></span>' +
+        '<span class="tileNote">' + esc(notes[t.key]) + '</span>';
+      if (!t.canOpen || !M.today.open) return '<div class="tile">' + inner + '</div>';
+      return '<button type="button" class="tile tileBtn" data-today="' + t.key + '" aria-expanded="false" aria-controls="todayPanel">' +
+        inner + '<span class="tileOpen">' + esc(M.today.open) + '</span></button>';
     };
     return section('toneUp', fill(M.today.kicker, { date: monthDay(day) }),
       isToday ? M.today.titleToday : fill(M.today.title, { date: monthDay(day) }), M.today.desc,
-      '<div class="tiles">' +
-        tile(M.today.articles, Number(counts.articles) || 0, M.today.articlesNote) +
-        tile(M.today.broadcasts, Number(counts.broadcasts) || 0, fill(M.today.broadcastsNote, { n: Number(counts.broadcastsTotal) || 0 })) +
-        tile(M.today.world, Number(counts.world) || 0, M.today.worldNote) +
-      '</div>');
+      '<div class="tiles">' + tiles.map(tile).join('') + '</div>' +
+      '<div class="todayPanel" id="todayPanel" role="region" aria-live="polite" hidden></div>');
+  }
+
+  function todayPanelHtml(t) {
+    var p = window.TodayRules.panel(t);
+    var label = M.today[t.key];
+    var when = TODAY.isToday ? M.today.todayWord : monthDay(TODAY.day);
+    var head, note = '';
+    if (!p.empty) {
+      head = fill(M.today.listTitle, { when: when, label: label, n: p.rows.length });
+    } else {
+      head = fill(M.today.noneTitle, { when: when });
+      note = p.rows.length ? fill(M.today.noneLatest, { date: monthDay(p.latestDay), label: label, n: p.rows.length }) : M.today.noneEver;
+    }
+    var rows = p.rows.map(function (a) {
+      return '<li class="todayRow"><a class="todayTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) +
+        '<span class="todayOut"> ' + esc(M.today.out) + '</span></a>' +
+        '<p class="meta"><span>' + esc(a.source) + '</span><span>' + esc(a.date) + '</span></p></li>';
+    }).join('');
+    return '<h3 class="todayHead" id="todayHead" tabindex="-1">' + esc(head) + '</h3>' +
+      (note ? '<p class="todayNote">' + esc(note) + '</p>' : '') +
+      (rows ? '<ol class="todayList">' + rows + '</ol>' : '');
+  }
+
+  function wireToday() {
+    var panel = document.getElementById('todayPanel');
+    var buttons = app.querySelectorAll('.tileBtn');
+    if (!panel || !buttons.length) return;
+    var set = function (key) {
+      TODAY.open = key;
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-expanded', buttons[i].getAttribute('data-today') === key ? 'true' : 'false');
+      }
+      var t = null;
+      for (var j = 0; j < TODAY.tiles.length; j++) if (TODAY.tiles[j].key === key) t = TODAY.tiles[j];
+      if (!t) { panel.hidden = true; panel.innerHTML = ''; return; }
+      panel.innerHTML = todayPanelHtml(t);
+      panel.setAttribute('data-open', key);
+      panel.hidden = false;
+    };
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var key = this.getAttribute('data-today');
+        set(TODAY.open === key ? '' : key);
+      });
+    }
+  }
+
+  // NEWS-ADDICT-2 ■5: 세계 지도 띠 — 그리는 코드와 나라 모양은 늦게 불러온다(globe_mount.js).
+  function globeSection() {
+    var g = M.globe;
+    if (!g) return '';
+    return '<section class="section globeBand" aria-labelledby="globeTitle"><div class="inner globeRow">' +
+      '<div class="globeText"><p class="kicker">' + esc(g.kicker) + '</p><h2 class="title" id="globeTitle">' + esc(g.title) + '</h2>' +
+        '<p class="desc">' + esc(g.desc) + '</p>' +
+        '<p class="more"><a class="link" href="/countries.html">' + esc(g.more) + '</a></p></div>' +
+      '<div class="globeBox" id="homeGlobe"><p class="globeWait">' + esc(g.wait) + '</p></div>' +
+    '</div></section>';
   }
 
   function rowsHtml(list) {
@@ -268,14 +335,20 @@
       api('/articles/issue?limit=12'),
       api('/articles/latest-paged?limit=60&page=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
+      api('/articles/today-list'),
     ]);
   }).then(function (r) {
-    var top = r[0], counts = r[1], casts = r[2], issue = r[3], grouped = r[4], version = r[5];
+    var top = r[0], counts = r[1], casts = r[2], issue = r[3], grouped = r[4], version = r[5], todayList = r[6];
     app.innerHTML = headHtml() + '<main>' +
-      topSection(top) + todaySection(counts) + issueSection(issue, top) +
+      topSection(top) + globeSection() + todaySection(todayList, counts) + issueSection(issue, top) +
       broadcastSection(casts) + worldSection(grouped) + (M.enc ? '<div id="encSlot"></div>' : '') + chronicleSection(casts) +
       '</main>' + bottomHtml(version);
     app.setAttribute('data-ready', '1');
+    wireToday();
+    var globeBox = document.getElementById('homeGlobe');
+    if (globeBox && window.NewsGlobe) {
+      window.NewsGlobe.mount(globeBox, { labels: M.globe, fieldButtons: false });
+    }
     if (encLoad) {
       encLoad.then(function (items) {
         document.getElementById('encSlot').outerHTML = encyclopediaSection(items);

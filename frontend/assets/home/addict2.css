@@ -1,0 +1,70 @@
+/*
+ * NEWS-ADDICT-2 ■4 ■5: 「오늘 들어온 소식」 칸 펼치기 · 세계 지도 띠(대문) · 세계 지도(나라별 페이지).
+ * 색은 home.css 토큰만 쓴다. home.css 는 고치지 않는다(다른 페이지가 하루 기억으로 쓰고 있다).
+ */
+
+/* ── 칸 = 단추 ── */
+.tile > span { display: block; }
+.tileNumber > .tileUnit { display: inline; }
+.tileBtn {
+  appearance: none; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  border: 2px solid transparent; min-height: 44px;
+}
+.tileBtn:hover { border-color: var(--line-2, #8a97a4); }
+.tileBtn:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.tileBtn[aria-expanded='true'] { border-color: var(--link); }
+.tileOpen { margin-top: 6px; font-size: var(--fs-sm); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.tileOpen::after { content: ' ▾'; }
+.tileBtn[aria-expanded='true'] .tileOpen::after { content: ' ▴'; }
+
+/* ── 펼친 목록 ── */
+.todayPanel { margin-top: var(--space-2); padding: var(--space-3); background: var(--card); border-radius: var(--radius-lg); }
+.todayHead { font-size: 1.0625rem; font-weight: 700; }
+.todayNote { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+.todayList { list-style: none; margin: var(--space-1) 0 0; padding: 0; }
+.todayRow { padding: 12px 0; border-top: 1px solid var(--line); }
+.todayRow:first-child { border-top: 0; }
+.todayTitle { color: var(--text); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+.todayTitle:hover, .todayTitle:focus-visible { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.todayOut { color: var(--muted); }
+.todayRow .meta { margin-top: 2px; }
+
+/* ── 세계 지도 띠(대문) ── */
+.page .globeBand, .planB .globeBand {
+  background: var(--blue-0); padding: var(--space-3); border-top: 0;
+  --head-accent: var(--blue-accent); --head-muted: var(--blue-muted); --head-text: var(--blue-text);
+  color: var(--blue-text);
+}
+.globeRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--space-4); align-items: center; }
+.globeBand .link { color: var(--blue-link); }
+.globeBox { min-width: 0; }
+.globeBand .globeBox { min-height: 300px; }
+.globeWait { font-size: var(--fs-sm); color: inherit; opacity: 0.85; }
+.globeCount { margin-top: 6px; font-size: var(--fs-sm); }
+.globeBox canvas:focus-visible { outline: 3px solid var(--blue-accent, #c2703d); outline-offset: 3px; }
+
+/* ── 세계 지도(나라별 페이지) ── */
+.ctyGlobeHelp { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--muted); max-width: 60em; }
+.ctyGlobe { margin-top: var(--space-2); max-width: 520px; min-height: 360px; }
+.ctyGlobe canvas:focus-visible { outline-color: var(--link); }
+.globeFields { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--space-2); }
+.globeField {
+  appearance: none; font: inherit; font-size: 0.9375rem; min-height: 44px; padding: 6px 16px; cursor: pointer;
+  color: var(--text); background: #fff; border: 1px solid #8a97a4; border-radius: 999px;
+}
+.globeField:hover { border-color: var(--text); }
+.globeField:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.globeField[aria-pressed='true'] { background: var(--blue-0); border-color: var(--blue-0); color: #fff; font-weight: 600; }
+
+@media (max-width: 899px) {
+  .globeRow { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .globeBand .globeBox { max-width: 320px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 599px) {
+  .page .globeBand, .planB .globeBand { padding: var(--space-3) var(--space-2); }
+  .todayPanel { padding: var(--space-2); }
+}
+
+/* 띠와 아래 구간 머리(같은 남색) 사이 금 · 첫 화면에 지도가 더 걸리게 위 구간의 아래 여백을 줄인다 */
+.globeBand { border-bottom: 1px solid var(--blue-line); }
+.planB .section:has(+ .globeBand) { padding-bottom: var(--space-2); }

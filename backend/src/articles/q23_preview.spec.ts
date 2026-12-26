@@ -53,9 +53,9 @@ describe('NEWS-Q23 · Q24 대문', () => {
     }
   });
 
-  it('구간 순서 = TOP → 오늘 → 중독이슈 → 방송 → 세계 → 오늘의 중독백과 → 연대기 → 바닥', () => {
+  it('구간 순서 = TOP → 세계 지도 띠(ADDICT-2) → 오늘 → 중독이슈 → 방송 → 세계 → 오늘의 중독백과 → 연대기 → 바닥', () => {
     const order =
-      /topSection\(top\) \+ todaySection\(counts\) \+ issueSection\(issue, top\) \+\s+broadcastSection\(casts\) \+ worldSection\(grouped\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+ chronicleSection\(casts\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
+      /topSection\(top\) \+ globeSection\(\) \+ todaySection\(todayList, counts\) \+ issueSection\(issue, top\) \+\s+broadcastSection\(casts\) \+ worldSection\(grouped\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+ chronicleSection\(casts\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
     expect(js).toMatch(order);
   });
 

@@ -335,16 +335,17 @@ describe('NEWS-ADDICT-1 ■5 — 쪽 둘 · 대문의 길 하나 · 지구본 �
     };
     expect(ko.nav.countries).toBe('나라별');
     const js = read('assets/home/home.js');
-    expect(js.match(/href="\/countries\.html"/g)).toHaveLength(1);
+    // NEWS-ADDICT-2 ■5: 세계 지도 띠의 「나라 목록 보기」가 더해져 둘(머리 고리 하나 + 지도 띠 하나)
+    expect(js.match(/href="\/countries\.html"/g)).toHaveLength(2);
     expect(js).toContain('n.countries ? \'<a href="/countries.html">\'');
     const pv = JSON.parse(read('messages/preview/ko.json')) as {
       nav: Record<string, string>;
     };
     expect(pv.nav.countries).toBeUndefined();
     // home.js 를 바꿨으므로 부르는 쪽의 ?v= 도 올렸다(하루 기억)
-    expect(read('index.html')).toContain('/assets/home/home.js?v=addict1');
+    expect(read('index.html')).toContain('/assets/home/home.js?v=addict2');
     expect(read('preview/home/index.html')).toContain(
-      '/assets/home/home.js?v=addict1',
+      '/assets/home/home.js?v=addict2',
     );
   });
 
@@ -353,8 +354,10 @@ describe('NEWS-ADDICT-1 ■5 — 쪽 둘 · 대문의 길 하나 · 지구본 �
     expect(js).not.toMatch(/innerHTML|insertAdjacentHTML|document\.write/);
     expect(js).toContain("var DATA_URL = '/data/addict_store_export_v1.json'");
     expect(js).toContain('자료 준비 중');
+    // NEWS-ADDICT-2 ■5: 세계 지도는 따로 둔 불러오기(globe_mount.js)로만 부른다 — 그리는 꾸러미를 이 파일에 들이지 않는다
     expect(js + read('assets/countries/countries_rules.js')).not.toMatch(
-      /globe|three\.js|d3-geo|orthographic/i,
+      /three\.js|d3-geo|orthographic/i,
     );
+    expect(js).toContain('window.NewsGlobe.mount(');
   });
 });

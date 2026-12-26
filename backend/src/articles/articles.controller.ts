@@ -24,6 +24,12 @@ export class ArticlesController {
     return this.articlesService.getTodayCounts();
   }
 
+  // 대문 「오늘 들어온 소식」 칸을 누르면 펼칠 목록 — today-counts 와 같은 날 · 같은 조건(NEWS-ADDICT-2 ■4)
+  @Get('today-list')
+  getTodayList() {
+    return this.articlesService.getTodayList();
+  }
+
   // TOP 뉴스 — 72시간 안 가장 많은 매체가 다룬 묶음(NEWS-Q3 ■2) · 없으면 7일(topWindow)
   @Get('top')
   getTopNews() {

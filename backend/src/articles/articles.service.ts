@@ -443,17 +443,100 @@ export class ArticlesService implements OnModuleInit {
         broadcastsTotal,
       };
     const { day, from, to } = kstDayRange(latest);
-    const createdAt = Between(from, to);
+    const scope = this.todayScope(from, to);
     const [articles, world, broadcasts] = await Promise.all([
-      this.articleRepo.count({
-        where: this.where({ createdAt, isForeign: false }),
-      }),
-      this.articleRepo.count({
-        where: this.where({ createdAt, isForeign: true }),
-      }),
-      this.articleRepo.count({ where: this.where({ createdAt }, 'broadcast') }),
+      this.articleRepo.count({ where: scope.articles }),
+      this.articleRepo.count({ where: scope.world }),
+      this.articleRepo.count({ where: scope.broadcasts }),
     ]);
     return { day, articles, broadcasts, world, broadcastsTotal };
+  }
+
+  /** NEWS-ADDICT-2 ■4: 「오늘 들어온 소식」 세 칸의 조건 — 수(today-counts)와 목록(today-list)이 같은 조건을 쓴다. */
+  private todayScope(from: Date, to: Date) {
+    const createdAt = Between(from, to);
+    return {
+      articles: this.where({ createdAt, isForeign: false }),
+      world: this.where({ createdAt, isForeign: true }),
+      broadcasts: this.where({ createdAt }, 'broadcast'),
+    };
+  }
+
+  /**
+   * NEWS-ADDICT-2 ■4: 「오늘 들어온 소식」 칸을 누르면 펼칠 목록(공개 · today-counts 와 같은 날 · 같은 조건).
+   * 칸마다 count = items 의 길이(행 한계 없음). 그날 들어온 것이 없는 칸은 가장 최근에 들어온 다섯 건과 그 날(KST)을 함께 준다.
+   */
+  async getTodayList() {
+    const counts = await this.getTodayCounts();
+    const empty = { count: 0, items: [], latestDay: null, latest: [] };
+    if (!counts.day)
+      return {
+        day: null,
+        broadcastsTotal: counts.broadcastsTotal,
+        articles: empty,
+        broadcasts: empty,
+        world: empty,
+      };
+    const { from, to } = kstDayRange(
+      new Date(`${counts.day}T12:00:00.000+09:00`).getTime(),
+    );
+    const scope = this.todayScope(from, to);
+    const select = {
+      id: true,
+      title: true,
+      source: true,
+      sourceUrl: true,
+      publishedAt: true,
+      createdAt: true,
+    } as const;
+    const rowOf = (a: Article) => ({
+      id: Number(a.id),
+      title: a.title,
+      source: a.source,
+      sourceUrl: a.sourceUrl,
+      publishedAt: a.publishedAt ?? null,
+      collectedDay: a.createdAt ? kstDayRange(a.createdAt.getTime()).day : null,
+    });
+    const bucket = async (
+      where: FindOptionsWhere<Article> | FindOptionsWhere<Article>[],
+      recent: FindOptionsWhere<Article> | FindOptionsWhere<Article>[],
+    ) => {
+      const items = (
+        await this.articleRepo.find({
+          where,
+          order: { createdAt: 'DESC', id: 'DESC' },
+          select,
+        })
+      ).map(rowOf);
+      if (items.length)
+        return { count: items.length, items, latestDay: null, latest: [] };
+      const latest = (
+        await this.articleRepo.find({
+          where: recent,
+          order: { createdAt: 'DESC', id: 'DESC' },
+          select,
+          take: 5,
+        })
+      ).map(rowOf);
+      return {
+        count: 0,
+        items,
+        latestDay: latest[0]?.collectedDay ?? null,
+        latest,
+      };
+    };
+    const [articles, broadcasts, world] = await Promise.all([
+      bucket(scope.articles, this.where({ isForeign: false })),
+      bucket(scope.broadcasts, this.where({}, 'broadcast')),
+      bucket(scope.world, this.where({ isForeign: true })),
+    ]);
+    return {
+      day: counts.day,
+      broadcastsTotal: counts.broadcastsTotal,
+      articles,
+      broadcasts,
+      world,
+    };
   }
 
   // 기획기사
