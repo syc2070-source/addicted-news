@@ -49,7 +49,7 @@ export function seededSample<T>(list: T[], n: number, seed: number): T[] {
   return a.slice(0, n);
 }
 
-function stateAt(rows: Row[], now: number) {
+export function stateAt(rows: Row[], now: number) {
   const light = new Map<number, LightRow>();
   const byCluster = new Map<string, LightRow[]>();
   for (const r of rows) {

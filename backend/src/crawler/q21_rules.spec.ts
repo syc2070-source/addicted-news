@@ -91,7 +91,7 @@ describe('NEWS-Q21 ■1 — 요약 위젯 글은 본문 첫 두 문장으로(규
 // ---------- ■1 TOP 자격 ----------
 describe('NEWS-Q21 ■1 — 요약이 없거나 위젯 글이면 TOP 자격 0', () => {
   const now = Date.parse('2026-10-29T13:00:00+09:00');
-  const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords() };
+  const rule = { ...fieldProfile().top_rank!, national_only: undefined, topic_words: topicTitleWords() };
   const row = (id: number, title: string, source: string, hoursAgo: number, summaryOk?: boolean): LightRow => ({
     id, title, source, sourceUrl: '', publishedAt: '', publishedTs: null, sourceGrade: 'press', category: null,
     ts: now - hoursAgo * 3600000, summaryOk,

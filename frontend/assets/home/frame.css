@@ -87,10 +87,42 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
 .globeGuide .globeHow { font-size: var(--fs-sm); color: var(--muted); }
 .globeBox canvas:focus-visible { outline-color: var(--link); }
 
-/* ── 「오늘의 새 소식」 칸의 둘째 줄(오늘 0편 · 최근 7일 23편) ── */
-.tileWeek { margin-top: 2px; font-size: var(--fs-sm); color: var(--text); font-variant-numeric: tabular-nums; }
+/* ── 들어온 소식 한 줄(ADDICT-4 ■5) ── */
+.planB .todayLine .sectionBody { padding: 8px var(--frame-pad); }
+.todayRowLine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-variant-numeric: tabular-nums; }
+.todayWhen { font-weight: 500; margin-right: 2px; }
+.todaySep { color: var(--muted); }
+.todayWeek { color: var(--muted); }
+.todayBtn, .pastBtn {
+  appearance: none; font: inherit; min-height: 44px; padding: 0 8px; cursor: pointer; background: none; border: 0; border-radius: var(--radius-sm);
+  color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+}
+.todayBtn:hover, .pastBtn:hover { background: var(--card); }
+.todayBtn:focus-visible, .pastBtn:focus-visible { outline: 3px solid var(--link); outline-offset: 0; }
+.todayBtn[aria-expanded='true'] { background: var(--card); font-weight: 600; }
+.pastBtn { border: 1px solid #8a97a4; padding: 0 16px; text-decoration: none; }
+.pastList { margin-top: var(--space-2); }
+
+/* ── 분야별 기사(ADDICT-4 ■3): 위 세 칸 · 아래 두 칸 ── */
+.fieldGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-4); }
+.fieldBlock { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; }
+.fieldBlock:nth-child(n + 4) { grid-column: span 3; }
+.fieldHead { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--line-2); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+.fieldDot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--type-none); }
+.fieldDot.policy { background: #2b4763; }
+.fieldDot.alcohol { background: var(--type-alcohol); }
+.fieldDot.gambling { background: var(--type-gambling); }
+.fieldDot.game { background: var(--type-game); }
+.fieldDot.issue { background: var(--type-drug); }
+.fieldRow { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fieldRow .meta { margin-top: 4px; }
+.fieldRow .same { margin-top: 4px; }
+.fieldBlock .empty { padding: 12px 0; font-size: var(--fs-sm); }
+.fieldMore { margin-top: auto; padding-top: 10px; font-size: var(--fs-sm); }
 
 @media (max-width: 899px) {
+  .fieldGrid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .fieldBlock, .fieldBlock:nth-child(n + 4) { grid-column: auto; }
   .globeRow { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .globeHome { width: 100%; max-width: 300px; margin: 0 auto; min-height: 0; }
 }

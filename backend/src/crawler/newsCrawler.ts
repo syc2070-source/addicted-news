@@ -74,6 +74,7 @@ import {
   recordCrawlRun,
 } from './crawl_runs';
 import { alertFactsOf, alertLine, evaluateRunAlerts } from './run_alerts';
+import type { ArticleScale } from './article_scale';
 import { backfillGoogleUrls, hostOf, isGoogleNewsLink, UrlResolveState } from './url_resolve';
 import { decodeGoogleNewsUrl } from './google_news_url';
 import { writeRowExtras } from './row_extras';
@@ -135,6 +136,8 @@ type Candidate = {
   publishedTs?: Date | null;
   sourceGrade?: SourceGrade | null;
   urlResolve?: UrlResolveState | null;
+  /** NEWS-ADDICT-4 ■2: 사안의 크기(요약 호출의 답) */
+  scale?: ArticleScale | null;
   sourceId?: string;
   /** NEWS-Q3 ■1: 묶음 둘째 기사(관문 건너뛰고 대표 판정 상속) — 저장 때 제목 닮음 중복으로 버리지 않는다 */
   clusterMember?: boolean;
@@ -643,7 +646,7 @@ function enforceThreeLines(raw: string, title: string): string {
 }
 
 // ---------- OpenAI pack ----------
-type AiPack = { titleKo: string; teaser: string; summary: string; keywords: string[]; suggestedCategory?: CategoryName; isIncident?: boolean; categoryFit?: boolean; confidence?: Confidence };
+type AiPack = { titleKo: string; teaser: string; summary: string; keywords: string[]; suggestedCategory?: CategoryName; isIncident?: boolean; categoryFit?: boolean; confidence?: Confidence; scale?: ArticleScale | null };
 
 function safeJsonParse<T>(text: string): T | null {
   try { return JSON.parse(text) as T; } catch { return null; }
@@ -669,6 +672,7 @@ async function generateKoreanPack(originalTitle: string, content: string, lang: 
       isIncident: pack.isIncident,
       categoryFit: pack.categoryFit,
       confidence: pack.confidence,
+      scale: pack.scale ?? null,
     };
   }
 
@@ -1766,7 +1770,7 @@ async function judgeSource(
         sourceUrl, googleUrl, imageUrl, origin: 'crawler', isTop: false, isFeature: false,
         publishedAt, lang, isForeign, blocked: false, blockedReason: null,
         sourceType: conf.sourceType, outletId,
-        tier, publishedTs, sourceGrade, urlResolve, sourceId: conf.id, kwGroups,
+        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, sourceId: conf.id, kwGroups,
       });
     }
 
@@ -1998,6 +2002,7 @@ async function finalizeStatoryCandidate(
     lang,
     isForeign,
     tier,
+    scale: pack.scale ?? null,
   };
 }
 
@@ -2147,6 +2152,7 @@ async function saveCandidates(list: Candidate[]) {
       publishedTs: c.publishedTs ?? null,
       sourceGrade: c.sourceGrade ?? defaultGrade(c.sourceType),
       urlResolve: c.urlResolve ?? null,
+      scale: c.scale ?? null,
     };
     const afterInsert = async (id: number | null) => {
       RUN.known.addSaved({

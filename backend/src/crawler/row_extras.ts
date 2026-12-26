@@ -7,6 +7,7 @@ import type { SchemaFlags } from './schema_probe';
 import type { Tier } from './tier';
 import type { SourceGrade } from './field_profile';
 import type { UrlResolveState } from './url_resolve';
+import type { ArticleScale } from './article_scale';
 
 export type QueryFn = (sql: string, params?: unknown[]) => Promise<any[]>;
 
@@ -15,6 +16,8 @@ export interface RowExtras {
   publishedTs: Date | null;
   sourceGrade: SourceGrade | null;
   urlResolve: UrlResolveState | null;
+  /** NEWS-ADDICT-4 ■2: 사안의 크기 — url_resolve(JSON 칸)의 scale 로 함께 적는다 */
+  scale?: ArticleScale | null;
 }
 
 /** 열이 선 것만 SET 절로. 쓸 것이 없으면 null. */
@@ -32,7 +35,9 @@ export function buildExtrasUpdate(
   if (flags.tier && x.tier !== 'publish') add('tier', x.tier);
   if (flags.publishedTs && x.publishedTs) add('published_ts', x.publishedTs);
   if (flags.sourceGrade && x.sourceGrade) add('source_grade', x.sourceGrade);
-  if (flags.urlResolve && x.urlResolve) add('url_resolve', JSON.stringify(x.urlResolve), '::jsonb');
+  if (flags.urlResolve && (x.urlResolve || x.scale)) {
+    add('url_resolve', JSON.stringify({ ...(x.urlResolve || {}), ...(x.scale ? { scale: x.scale } : {}) }), '::jsonb');
+  }
   if (!sets.length) return null;
   return { sql: `UPDATE articles SET ${sets.join(', ')} WHERE id = $1`, params };
 }

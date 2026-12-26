@@ -5,6 +5,7 @@
 // ============================================================
 import { ClusterInfo, gradeRank } from '../crawler/event_cluster';
 import { isSameArticle } from '../crawler/dedup';
+import { ScaleValue, groupScale } from '../crawler/article_scale';
 
 export type GroupMode = 'cluster' | 'none';
 
@@ -25,6 +26,10 @@ export interface LightRow {
   ts: number;
   /** NEWS-Q21 ■1: 요약이 있고 위젯 글이 아님(isTopSummaryOk) · false 면 TOP 에 보일 기사가 못 됨 · 모르면 undefined(옛 꼴) */
   summaryOk?: boolean;
+  /** NEWS-ADDICT-4 ■2: 사안의 크기(요약 호출의 답) · 답이 없으면 null */
+  scale?: ScaleValue | null;
+  /** NEWS-ADDICT-4 ■2: 이 글이 되풀이해 쓰는 긴 낱말(repeatedTerms) — 묶이지 않은 같은 사안을 알아보는 데 쓴다 */
+  terms?: string[];
 }
 
 export interface Group {
@@ -145,6 +150,15 @@ export interface TopRule {
   outlet_first?: boolean | 'all' | 'national' | 'score' | 'national_score';
   /** NEWS-ADDICT-3 ■3 둘째: 한 기관의 행사 알림(보이는 제목의 낱말) — enabled 면 아래로 · min_outlets 이상 매체가 다루면 알림으로 치지 않음 */
   event_notice?: EventNoticeRule;
+  /**
+   * NEWS-ADDICT-4 ■2: 전국 사안만 — 'scale' = 묶음의 크기가 전국 사안인 것만 · 'outlets' = 전국 매체 2곳 이상이 다룬 것만(크기를 둘 자리가 없을 때).
+   * 켜져 있으면 최근 7일에서 고르고, 차례 = 전국 매체 수 → 새 것. 모자라면 있는 만큼만(0 이면 빈 목록).
+   */
+  national_only?: 'scale' | 'outlets';
+  /** 되풀이되어도 사안을 가르지 못하는 흔한 긴 낱말(repeatedTerms 가 뺀다) */
+  common_terms?: string[];
+  /** 빗댄 말 앞에 오는 꼴(정규식) — 「○○계의 △△」의 △△는 분야 낱말로 치지 않는다(national_only 일 때) */
+  figurative_before?: string;
 }
 
 export interface EventNoticeRule {
@@ -334,6 +348,29 @@ export function compareTopPicks(
   return b.score.score - a.score.score || b.institutions.length - a.institutions.length || b.newest - a.newest || b.size - a.size;
 }
 
+/**
+ * NEWS-ADDICT-4 ■2: 제목과 요약에 두 번 넘게 나오는 네 글자 이상의 낱말(끝 조사 뗌) — 「유사니코틴」 · 「도박사이트」처럼 사안을 가리키는 말.
+ * 기관 이름과 설정의 흔한 말(common_terms)은 뺀다. 요약이 저마다 달라 묶음(cluster)이 갈린 같은 사안을 한 자리로 모으는 데만 쓴다.
+ */
+export function repeatedTerms(title: string, summary: string | null | undefined, rule: Pick<TopRule, 'institution_words' | 'institution_parents' | 'common_terms'>): string[] {
+  const inst = institutionNames(rule);
+  const common = new Set(rule.common_terms || []);
+  const n = new Map<string, number>();
+  for (const raw of `${title} ${summary || ''}`.split(/[^가-힣]+/)) {
+    const p = PARTICLES.find((x) => raw.endsWith(x) && raw.length - x.length >= 2);
+    const w = p ? raw.slice(0, raw.length - p.length) : raw;
+    if (w.length < 4 || common.has(w) || inst.some((x) => w.includes(x))) continue;
+    n.set(w, (n.get(w) || 0) + 1);
+  }
+  const out = [...n].filter(([, c]) => c >= 2).map(([w]) => w);
+  // 제목의 큰 금액(1천억 원 이상)도 사안을 가리킨다: 「1조 4천억」 · 「1조4천억」 · 「1조4000억」 = 14000
+  for (const m of title.matchAll(/(?:(\d+)\s*조\s*)?(?:(\d[\d,]*)\s*(천)?\s*억)?/g)) {
+    const v = Number(m[1] || 0) * 10000 + Number((m[2] || '0').replace(/,/g, '')) * (m[3] ? 1000 : 1);
+    if (v >= 1000) out.push(`${v}억`);
+  }
+  return out;
+}
+
 export function scoreTopGroup(rows: LightRow[], shown: LightRow, size: number, rule: TopRule): TopScore {
   const names = new Set(rule.national_sources.map(squashName));
   const anyWord = (t: string, words: string[]) => words.some((w) => w && t.includes(w));
@@ -363,9 +400,12 @@ export function scoreTopGroup(rows: LightRow[], shown: LightRow, size: number, r
   // NEWS-Q19 ■3: 묶음 제목 어디에도 분야 핵심어가 없으면 감점(느슨한 전국 기사가 +1 만으로 올라오지 않게)
   // 리뷰(Q19): 제목 끝 「 - 매체」 꼬리는 빼고 봄(「…인터넷신문」이 핵심어로 맞지 않게) · 보이는 제목 하나가 아니라 묶음 전부
   const words = rule.topic_words || [];
+  const figurative = rule.national_only && rule.figurative_before ? new RegExp(`(?:${rule.figurative_before})[가-힣a-z]+`, 'g') : null;
   const onTopic = (t: string) => {
     const tail = titleOutlet(t);
-    const body = (tail ? t.slice(0, t.length - tail.length - 3) : t).toLowerCase();
+    const plain = (tail ? t.slice(0, t.length - tail.length - 3) : t).toLowerCase();
+    // NEWS-ADDICT-4 ■2: 「○○계의 △△」처럼 빗댄 낱말은 지우고 본다
+    const body = figurative ? plain.replace(figurative, '') : plain;
     return words.some((w) => w && body.includes(w));
   };
   const offTopic = !!rule.off_topic_penalty && words.length > 0 && ![shown, ...rows].some((r) => onTopic(r.title || ''));
@@ -388,7 +428,8 @@ export function rankTopWeighted(
   const names = new Set(rule.national_sources.map(squashName));
   let last: WeightedPick[] = [];
   // NEWS-ADDICT-3 ■3: 새 규칙(outlet_first)이 켜져 있으면 창을 7일로 넓혀 셋을 채우지 않는다(있는 만큼만)
-  const windows: ReadonlyArray<readonly ['72h' | '7d', number]> = rule.outlet_first ? [['72h', 72]] : [['72h', 72], ['7d', 24 * 7]];
+  // NEWS-ADDICT-4 ■2: 전국 사안만 고르는 규칙은 처음부터 최근 7일
+  const windows: ReadonlyArray<readonly ['72h' | '7d', number]> = rule.national_only ? [['7d', 24 * 7]] : rule.outlet_first ? [['72h', 72]] : [['72h', 72], ['7d', 24 * 7]];
   for (const [window, hours] of windows) {
     const since = now - hours * 3600 * 1000;
     const inWin = [...light.values()].filter((r) => Number.isFinite(r.ts) && r.ts >= since && r.ts <= now + 3600 * 1000);
@@ -419,9 +460,13 @@ export function rankTopWeighted(
       const institutions = institutionsOf(all, rule);
       const outlets = outletCountOf(all);
       const nationalOutlets = outletCountOf(all.filter((r) => isNationalRow(r, names)));
+      if (rule.national_only === 'scale' && groupScale(all.map((r) => r.scale)) !== 'national') return [];
+      if (rule.national_only === 'outlets' && nationalOutlets < 2) return [];
       const notice = !!rule.event_notice?.enabled && isEventNotice(shown.title || '', rule.event_notice);
       const pick: WeightedPick = { id: shown.id, size, window, score: scoreTopGroup(all, shown, rule.outlet_first === 'score' ? outlets : rule.outlet_first === 'national_score' ? Math.max(1, nationalOutlets) : size, rule), newest: g.newest, event, institutions, sameEventIds: [], outlets, nationalOutlets, notice };
-      return [{ pick, sig: { institutions, nouns: titleNouns(shown.title || '', rule), newest: g.newest } }];
+      // 제목 어디에도 분야 낱말이 없는 묶음은 크기가 전국이어도 이 사이트의 주요 뉴스가 아니다
+      if (rule.national_only && pick.score.offTopic) return [];
+      return [{ pick, terms: [...new Set(all.flatMap((r) => r.terms || []))], sig: { institutions, nouns: titleNouns(shown.title || '', rule), newest: g.newest } }];
     });
     // NEWS-Q22 ■2: 동점 = 기관 수 → 최신 → 묶음 큰 것(Q18 리뷰의 옛 순서는 맨 끝)
     // NEWS-ADDICT-3 ■3: 행사 알림은 아래로(둘째 · 켜져 있을 때) → 매체 수 많은 것이 위(첫째) → 옛 차례(점수 → 기관 수 → 최신 → 묶음 크기)
@@ -429,17 +474,19 @@ export function rankTopWeighted(
     // · 'national_score' = 그 가산을 전국 매체 수로(12-13 ~ 12-26 재생에서 전국 사안 자리가 가장 많았던 꼴 · 지금 켜진 값) · false · 없음 = 옛 차례 그대로
     const mode = rule.outlet_first === true ? 'all' : rule.outlet_first || '';
     const outletKey = (p: WeightedPick) => (mode === 'all' ? p.outlets || 1 : mode === 'national' ? p.nationalOutlets || 0 : 0);
-    picks.sort(
-      (a, b) =>
-        Number(!!a.pick.notice) - Number(!!b.pick.notice) ||
+    picks.sort((a, b) =>
+      rule.national_only
+        ? (b.pick.nationalOutlets || 0) - (a.pick.nationalOutlets || 0) || b.pick.newest - a.pick.newest || a.pick.id - b.pick.id
+        : Number(!!a.pick.notice) - Number(!!b.pick.notice) ||
         outletKey(b.pick) - outletKey(a.pick) ||
-        compareTopPicks(a.pick, b.pick),
+          compareTopPicks(a.pick, b.pick),
     );
     // NEWS-Q22 ■1: 같은 사건 다른 묶음은 앞 자리 하나만(뒤 것은 빼고 앞 것의 sameEventIds 에 적음)
     const chosen: typeof picks = [];
     for (const p of picks) {
       if (chosen.length >= take) break;
-      const twin = chosen.find((c) => sameEvent(c.sig, p.sig));
+      // NEWS-ADDICT-4 ■2: 전국 사안만 고를 때는 되풀이하는 긴 낱말이 같은 것도 같은 사안(앞 자리 하나만)
+      const twin = chosen.find((c) => sameEvent(c.sig, p.sig) || (!!rule.national_only && c.terms.some((t) => p.terms.includes(t))));
       if (twin) twin.pick.sameEventIds.push(p.pick.id);
       else chosen.push(p);
     }

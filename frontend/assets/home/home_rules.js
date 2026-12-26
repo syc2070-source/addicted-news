@@ -1,0 +1,106 @@
+// NEWS-ADDICT-4 ■3 ■4 ■5 — 대문의 분야별 기사 · 방송 · 해외 뉴스를 고르는 규칙(순수 함수 · 화면 없음 · 시계를 읽지 않는다).
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.HomeRules = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var DAY = 86400000;
+
+  function ymd(a) {
+    return String((a && a.publishedAt) || '').slice(0, 10);
+  }
+  /** 같은 사안의 열쇠: 묶음이 있으면 묶음, 없으면 그 기사. */
+  function eventKey(a) {
+    return a.clusterId ? 'c' + a.clusterId : 'a' + a.id;
+  }
+  function keysOf(list) {
+    var seen = {};
+    (list || []).forEach(function (a) {
+      seen[eventKey(a)] = 1;
+      seen['a' + a.id] = 1;
+    });
+    return seen;
+  }
+  function has(seen, a) {
+    return !!(seen[eventKey(a)] || seen['a' + a.id]);
+  }
+  function mark(seen, a) {
+    seen[eventKey(a)] = 1;
+    seen['a' + a.id] = 1;
+  }
+  function byDay(a, b) {
+    return ymd(b).localeCompare(ymd(a));
+  }
+
+  /**
+   * 분야마다 최신 take 건. lists = [{ key, items(null = 못 읽음) }] · top = 주요 뉴스 · today = 'YYYY-MM-DD'.
+   *  · 최근 7일(오늘 포함 일곱 날)에 새 기사가 없는 분야는 rows 가 비고 quiet = true.
+   *  · 차례: 7일 안의 국내 → 7일 안의 해외 → 그 앞의 국내. 주요 뉴스에 나온 것은 빼되, 그것뿐인 분야는 그것을 보인다.
+   *  · 같은 사안은 분야끼리도 한 번만.
+   * 돌려주는 seen = 보인 것(해외 칸이 뺀다).
+   */
+  function pickFields(lists, top, today, take) {
+    var n = take || 3;
+    var from = new Date(Date.parse(today + 'T00:00:00Z') - 6 * DAY).toISOString().slice(0, 10);
+    var topSeen = keysOf(top);
+    var seen = {};
+    var fields = lists.map(function (f) {
+      if (!f.items) return { key: f.key, failed: true, quiet: false, rows: [] };
+      var fresh = f.items.filter(function (a) { return ymd(a) >= from; });
+      if (!fresh.length) return { key: f.key, failed: false, quiet: true, rows: [] };
+      var rows = [];
+      var add = function (list, max) {
+        list.forEach(function (a) {
+          if (rows.length >= max || has(seen, a)) return;
+          mark(seen, a);
+          rows.push(a);
+        });
+      };
+      var rest = function (list) { return list.filter(function (a) { return !has(topSeen, a); }); };
+      add(rest(fresh.filter(function (a) { return !a.isForeign; })), n);
+      add(rest(fresh.filter(function (a) { return a.isForeign; })), n);
+      if (!rows.length) add(fresh, n);
+      if (rows.length) add(rest(f.items.filter(function (a) { return !a.isForeign && ymd(a) < from; })), n);
+      return { key: f.key, failed: false, quiet: false, rows: rows.sort(byDay) };
+    });
+    return { fields: fields, seen: seen };
+  }
+
+  /** 해외 뉴스: 해외 기사 가운데 위에서 이미 보인 것을 뺀 최신 take 건. */
+  function pickWorld(items, top, seen, take) {
+    var topSeen = keysOf(top);
+    return (items || []).filter(function (a) {
+      return a.isForeign && !has(topSeen, a) && !has(seen || {}, a);
+    }).slice(0, take || 6);
+  }
+
+  var FULL = /\[\s*(full|풀\s*영상|풀\s*버전|실시간)\s*\]/i;
+  /** 원래 방송된 날(없으면 올라온 날). */
+  function airedDay(a) {
+    return String(a.airedOn || a.publishedAt || '').slice(0, 10);
+  }
+  /**
+   * 같은 방송(episodeKey)은 한 편으로. 보일 영상 = 전체 영상 → 그림이 있는 것 → 먼저 들어온 것. others = 같은 방송의 다른 영상.
+   * 차례 = 원래 방송된 날(새 것부터).
+   */
+  function foldEpisodes(items) {
+    var order = [];
+    var by = {};
+    (items || []).forEach(function (a) {
+      var k = a.episodeKey || 'v' + a.id;
+      if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push(a);
+    });
+    return order.map(function (k) {
+      var g = by[k].slice().sort(function (a, b) {
+        return Number(FULL.test(b.title || '')) - Number(FULL.test(a.title || '')) ||
+          Number(!!b.imageUrl) - Number(!!a.imageUrl) || Number(a.id) - Number(b.id);
+      });
+      return { key: k, day: airedDay(g[0]), main: g[0], others: g.slice(1) };
+    }).sort(function (a, b) { return b.day.localeCompare(a.day) || Number(b.main.id) - Number(a.main.id); });
+  }
+
+  return { pickFields: pickFields, pickWorld: pickWorld, foldEpisodes: foldEpisodes, eventKey: eventKey, airedDay: airedDay };
+});

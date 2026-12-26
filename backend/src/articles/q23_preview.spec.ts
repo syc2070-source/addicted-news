@@ -53,9 +53,9 @@ describe('NEWS-Q23 · Q24 대문', () => {
     }
   });
 
-  it('구간 순서 = 나라별 통계(지구본 · ADDICT-3) → 주요 뉴스 → 오늘 → 분야별 기사 → 방송 → 해외 → 오늘의 중독백과 → 지난 방송 → 바닥', () => {
+  it('구간 순서 = 나라별 통계(지구본 · ADDICT-3) → 주요 뉴스 → 들어온 소식 한 줄 → 분야별 기사 → 해외 → 방송 → 오늘의 중독백과 → 바닥(ADDICT-4)', () => {
     const order =
-      /globeSection\(\) \+ topSection\(top\) \+ todaySection\(todayList, counts\) \+ issueSection\(issue, top\) \+\s+broadcastSection\(casts\) \+ worldSection\(grouped\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+ chronicleSection\(casts\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
+      /globeSection\(\) \+ topSection\(top\) \+ todaySection\(todayList, counts\) \+ fieldsSection\(picked\) \+\s+worldSection\(grouped, \(top \|\| \[\]\)\.slice\(0, 3\), picked\.seen\) \+ broadcastSection\(casts\) \+ \(M\.enc \? '<div id="encSlot"><\/div>' : ''\) \+\s+'<\/main>' \+ bottomHtml\(version\)/;
     expect(js).toMatch(order);
   });
 

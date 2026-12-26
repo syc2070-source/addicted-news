@@ -5,6 +5,8 @@
 //    google_url 은 보존(없으면 옛 source_url 을 넣음) · 바꾸기 전 값은 url_resolve.prev 에 남겨 되돌릴 수 있다.
 //    실패는 attempts 를 올리고 3회째면 status='failed' 로 표시(그 뒤로는 건너뜀).
 // ============================================================
+import type { ArticleScale } from './article_scale';
+
 export type QueryFn = (sql: string, params?: unknown[]) => Promise<any[]>;
 
 export const RESOLVE_MAX_ATTEMPTS = 3;
@@ -40,6 +42,8 @@ export interface UrlResolveState {
   attempts: number;
   at: string;
   prev?: { source_url: string; source: string | null; outlet_id: string | null };
+  /** NEWS-ADDICT-4 ■2: 사안의 크기(같은 JSON 칸에 함께 둠) — 주소를 다시 풀 때도 지우지 않는다 */
+  scale?: ArticleScale;
 }
 
 export interface ResolveRow {
@@ -66,6 +70,7 @@ export interface ResolvePlan {
 export function planResolution(row: ResolveRow, decoded: string | null, now: Date = new Date()): ResolvePlan {
   const attempts = Number(row.url_resolve?.attempts || 0) + 1;
   const at = now.toISOString();
+  const keep = row.url_resolve?.scale ? { scale: row.url_resolve.scale } : {};
   if (decoded && !isGoogleNewsLink(decoded) && /^https?:\/\//i.test(decoded)) {
     const host = hostOf(decoded);
     return {
@@ -77,6 +82,7 @@ export function planResolution(row: ResolveRow, decoded: string | null, now: Dat
       state: {
         status: 'ok', attempts, at,
         prev: { source_url: row.source_url, source: row.source, outlet_id: row.outlet_id },
+        ...keep,
       },
       ok: true,
     };
@@ -87,7 +93,7 @@ export function planResolution(row: ResolveRow, decoded: string | null, now: Dat
     googleUrl: row.google_url,
     source: row.source,
     outletId: row.outlet_id,
-    state: { status: attempts >= RESOLVE_MAX_ATTEMPTS ? 'failed' : 'pending', attempts, at },
+    state: { status: attempts >= RESOLVE_MAX_ATTEMPTS ? 'failed' : 'pending', attempts, at, ...keep },
     ok: false,
   };
 }

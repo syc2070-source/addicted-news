@@ -26,8 +26,8 @@
   gap: var(--space-4);
 }
 .brand { text-decoration: none; line-height: 1.2; flex: none; color: inherit; }
-.brandKo { display: block; font-family: var(--serif); font-size: 1.25rem; font-weight: 500; }
-.brandEn { display: block; font-size: 0.6875rem; color: var(--blue-muted); }
+/* NEWS-ADDICT-4 ■1: 글자 로고 대신 윤곽선 그림. 높이 = 앞 글자 로고 상자(20 × 1.2 + 11 × 1.2 = 37.2px) — 머리 띠 높이가 그대로 */
+.brandLogo { display: block; height: 37.2px; width: auto; }
 .nav { display: flex; gap: 2px var(--space-2); flex-wrap: wrap; font-size: var(--fs-sm); line-height: 1.7; flex: 1; min-width: 0; }
 .nav a { text-decoration: none; color: var(--blue-muted); white-space: nowrap; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--blue-text); }

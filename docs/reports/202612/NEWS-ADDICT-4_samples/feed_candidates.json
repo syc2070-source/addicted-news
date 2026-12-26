@@ -1,0 +1,1235 @@
+[
+ {
+  "name": "UNODC",
+  "country": "국제기구",
+  "field": "마약",
+  "url": "https://www.unodc.org/unodc/en/frontpage/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "UNODC",
+  "country": "국제기구",
+  "field": "마약",
+  "url": "https://www.unodc.org/rss/unodc-en.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "WHO 뉴스",
+  "country": "국제기구",
+  "field": "일반",
+  "url": "https://www.who.int/rss-feeds/news-english.xml",
+  "items": 83,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-10-10",
+  "sample": []
+ },
+ {
+  "name": "WHO 유럽",
+  "country": "국제기구",
+  "field": "일반",
+  "url": "https://www.who.int/europe/rss-feeds/news",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "PAHO",
+  "country": "국제기구",
+  "field": "일반",
+  "url": "https://www.paho.org/en/rss.xml",
+  "items": 10,
+  "days30": 10,
+  "hits30": 0,
+  "newest": "2026-12-22",
+  "sample": [
+   "El Niño: PAHO warns health risks could increase across the Americas in 2027",
+   "2026: Diez acontecimientos que marcaron la salud en las Américas",
+   "PAHO launches regional roadmap to strengthen action on air quality and health"
+  ]
+ },
+ {
+  "name": "UN News 보건",
+  "country": "국제기구",
+  "field": "일반",
+  "url": "https://news.un.org/feed/subscribe/en/news/topic/health/feed/rss.xml",
+  "items": 30,
+  "days30": 18,
+  "hits30": 0,
+  "newest": "2026-12-24",
+  "sample": [
+   "War-torn Sudan launches polio vaccine drive in 12 states",
+   "WHO congratulates Kenya on ending Ebola, but upholds need for vigilance",
+   "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, co"
+  ]
+ },
+ {
+  "name": "UN News 마약·범죄",
+  "country": "국제기구",
+  "field": "마약",
+  "url": "https://news.un.org/feed/subscribe/en/news/topic/law-and-crime-prevention/feed/rss.xml",
+  "items": 30,
+  "days30": 5,
+  "hits30": 1,
+  "newest": "2026-12-24",
+  "sample": [
+   "UN urges ratification of cybercrime treaty as threat grows",
+   "Deepfakes: When proving the truth becomes harder than creating a lie",
+   "Myanmar: Families turn to opium cultivation as poverty and displacement deepen"
+  ]
+ },
+ {
+  "name": "INCB",
+  "country": "국제기구",
+  "field": "마약",
+  "url": "https://www.incb.org/incb/en/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "EUDA",
+  "country": "유럽연합",
+  "field": "마약",
+  "url": "https://www.euda.europa.eu/rss.xml",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "EUDA 뉴스",
+  "country": "유럽연합",
+  "field": "마약",
+  "url": "https://www.euda.europa.eu/news/rss_en",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "EUDA 뉴스(옛)",
+  "country": "유럽연합",
+  "field": "마약",
+  "url": "https://www.emcdda.europa.eu/rss/news.xml",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "NIDA",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://nida.nih.gov/rss.xml",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-05",
+  "sample": []
+ },
+ {
+  "name": "NIDA 뉴스",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://nida.nih.gov/news-events/news-releases/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "NIAAA",
+  "country": "미국",
+  "field": "알코올",
+  "url": "https://www.niaaa.nih.gov/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "FDA 담배",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/ctp-newsroom/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "FDA 보도자료",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "CDC MMWR",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.cdc.gov/mmwr/rss/mmwr.xml",
+  "items": 61,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2018-06-28",
+  "sample": []
+ },
+ {
+  "name": "CDC 과다복용",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://tools.cdc.gov/api/v2/resources/media/132608.rss",
+  "items": 1848,
+  "days30": 3,
+  "hits30": 0,
+  "newest": "2026-12-22",
+  "sample": [
+   "CDC Releases Plan to Regain U.S. Measles Elimination Status",
+   "CDC Announces Expansion Updates to Traveler-based Genomic Surveillance Program",
+   "CDC Director Dr. Erica Schwartz Adopts National Definition for Measles-Associate"
+  ]
+ },
+ {
+  "name": "DEA 보도자료",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://www.dea.gov/press-releases/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "ONDCP",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://www.whitehouse.gov/ondcp/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "영국 도박위원회",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.gamblingcommission.gov.uk/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "영국 도박위원회 뉴스",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.gamblingcommission.gov.uk/news/rss",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "영국 도박위원회 GOV.UK",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.gov.uk/government/organisations/gambling-commission.atom",
+  "items": 20,
+  "days30": 11,
+  "hits30": 8,
+  "newest": "2026-12-16",
+  "sample": [
+   "Official Statistics: Young People and Gambling Survey 2027",
+   "Official Statistics: Gambling Industry Statistics (Annual publication- Apr 2026 ",
+   "Official Statistics: Gambling Industry Statistics (Q4 Jan - Mar 2027)"
+  ]
+ },
+ {
+  "name": "영국 ACMD GOV.UK",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.gov.uk/government/organisations/advisory-council-on-the-misuse-of-drugs.atom",
+  "items": 20,
+  "days30": 5,
+  "hits30": 2,
+  "newest": "2026-12-15",
+  "sample": [
+   "ACMD publishes new report on cannabis-based medicines",
+   "Corporate report: ACMD review of cannabis based products for medicinal use in hu",
+   "Correspondence: Extending the prescribing responsibilities of physiotherapists"
+  ]
+ },
+ {
+  "name": "영국 OHID GOV.UK",
+  "country": "영국",
+  "field": "일반",
+  "url": "https://www.gov.uk/government/organisations/office-for-health-improvement-and-disparities.atom",
+  "items": 20,
+  "days30": 20,
+  "hits30": 0,
+  "newest": "2026-12-23",
+  "sample": [
+   "Official Statistics: Oral health survey of care home residents aged 65 years and",
+   "Official Statistics: Mortality profile: February 2027 update",
+   "Official Statistics: Child and maternal health profiles: February 2027 update"
+  ]
+ },
+ {
+  "name": "영국 마약 정책 GOV.UK",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.gov.uk/search/news-and-communications.atom?topical_events%5B%5D=drugs",
+  "items": 0,
+  "days30": 0,
+  "hits30": 0,
+  "newest": null,
+  "sample": []
+ },
+ {
+  "name": "ASH 영국",
+  "country": "영국",
+  "field": "담배",
+  "url": "https://ash.org.uk/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "ASH 영국 뉴스",
+  "country": "영국",
+  "field": "담배",
+  "url": "https://ash.org.uk/media-centre/news/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Alcohol Change UK",
+  "country": "영국",
+  "field": "알코올",
+  "url": "https://alcoholchange.org.uk/feed",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "IAS",
+  "country": "영국",
+  "field": "알코올",
+  "url": "https://www.ias.org.uk/feed/",
+  "items": 20,
+  "days30": 3,
+  "hits30": 0,
+  "newest": "2026-12-15",
+  "sample": [
+   "Reducing isolation, supporting recovery – what should we do about alcohol remote",
+   "Alcohol’s role in domestic abuse and sexual assault",
+   "Worrying signs in the latest alcohol deaths figures for England & Wales"
+  ]
+ },
+ {
+  "name": "Transform",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://transformdrugs.org/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Release",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.release.org.uk/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "DrugScience",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.drugscience.org.uk/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Gambling Harm UK GambleAware",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.gambleaware.org/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "SHAAP",
+  "country": "영국",
+  "field": "알코올",
+  "url": "https://shaap.org.uk/feed/",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "Alcohol Focus Scotland",
+  "country": "영국",
+  "field": "알코올",
+  "url": "https://www.alcohol-focus-scotland.org.uk/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Scottish Drugs Forum",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.sdf.org.uk/feed/",
+  "items": 10,
+  "days30": 3,
+  "hits30": 2,
+  "newest": "2026-12-15",
+  "sample": [
+   "Response to the evaluation of the Scottish Government National Drug Deaths Missi",
+   "SDF view on the Misuse of Drugs Act",
+   "40 years of Scottish Drugs Forum: putting evidence at the heart of the debate at"
+  ]
+ },
+ {
+  "name": "DDN Magazine",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.drinkanddrugsnews.com/feed/",
+  "items": 30,
+  "days30": 26,
+  "hits30": 10,
+  "newest": "2026-12-22",
+  "sample": [
+   "The tools to survive Christmas",
+   "Ex-serviceman highlights the critical need for veteran support this Christmas",
+   "People with mental health conditions being ‘left behind’ in smoking cessation"
+  ]
+ },
+ {
+  "name": "Filter",
+  "country": "미국",
+  "field": "마약·담배",
+  "url": "https://filtermag.org/feed/",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-08-12",
+  "sample": []
+ },
+ {
+  "name": "Addiction Professional",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.hmpgloballearningnetwork.com/site/addiction/rss.xml",
+  "error": "Attribute without value"
+ },
+ {
+  "name": "Recovery Research Institute",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.recoveryanswers.org/feed/",
+  "items": 12,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-09-16",
+  "sample": []
+ },
+ {
+  "name": "Partnership to End Addiction",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://drugfree.org/feed/",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "Join Together 뉴스",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://drugfree.org/category/drug-and-alcohol-news/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Truth Initiative",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://truthinitiative.org/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Tobacco-Free Kids",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://www.tobaccofreekids.org/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Tobacco Tactics",
+  "country": "영국",
+  "field": "담배",
+  "url": "https://www.tobaccotactics.org/feed/",
+  "items": 5,
+  "days30": 1,
+  "hits30": 1,
+  "newest": "2026-11-30",
+  "sample": [
+   "CSR: Clean Up & Waste Initiatives"
+  ]
+ },
+ {
+  "name": "Tobacco Reporter",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://tobaccoreporter.com/feed/",
+  "items": 10,
+  "days30": 10,
+  "hits30": 10,
+  "newest": "2026-12-23",
+  "sample": [
+   "Altria/JT Make ‘Best and Final’ Offer in Imperial Bid",
+   "Haypp President Reviews 2026 Market",
+   "KT&G Sets Sights on U.S. Pouch Market"
+  ]
+ },
+ {
+  "name": "STAT 중독",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.statnews.com/tag/addiction/feed/",
+  "items": 20,
+  "days30": 4,
+  "hits30": 3,
+  "newest": "2026-12-22",
+  "sample": [
+   "Supervised drug consumption site in Rhode Island is sued by Justice Department",
+   "Opinion: Patrick J. Kennedy: We must measure mental health care by whether peopl",
+   "STAT+: The nation’s biggest anti-weed advocate is playing the long game"
+  ]
+ },
+ {
+  "name": "STAT 오피오이드",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://www.statnews.com/tag/opioids/feed/",
+  "items": 20,
+  "days30": 2,
+  "hits30": 2,
+  "newest": "2026-12-22",
+  "sample": [
+   "Supervised drug consumption site in Rhode Island is sued by Justice Department",
+   "Required training in pain and addiction treatment is being dropped for medical r"
+  ]
+ },
+ {
+  "name": "KFF Health News 약물",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://kffhealthnews.org/topics/substance-abuse/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "KFF Health News 오피오이드",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://kffhealthnews.org/news/tag/opioids/feed/",
+  "items": 10,
+  "days30": 1,
+  "hits30": 1,
+  "newest": "2026-12-19",
+  "sample": [
+   "Journalists Drill Down the Top Health Topics of 2026, From Measles to Opioid Pay"
+  ]
+ },
+ {
+  "name": "Stateline",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://stateline.org/tag/opioids/feed/",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "The Conversation 중독",
+  "country": "호주",
+  "field": "일반",
+  "url": "https://theconversation.com/topics/addiction-1016/articles.atom",
+  "items": 17,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2025-04-15",
+  "sample": []
+ },
+ {
+  "name": "The Conversation 알코올",
+  "country": "호주",
+  "field": "알코올",
+  "url": "https://theconversation.com/topics/alcohol-321/articles.atom",
+  "items": 25,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-23",
+  "sample": []
+ },
+ {
+  "name": "The Conversation 도박",
+  "country": "호주",
+  "field": "도박",
+  "url": "https://theconversation.com/topics/gambling-1155/articles.atom",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Guardian 도박",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.theguardian.com/society/gambling/rss",
+  "items": 20,
+  "days30": 10,
+  "hits30": 6,
+  "newest": "2026-12-26",
+  "sample": [
+   "Unregulated gambling firms to be banned from sponsoring Premier League clubs",
+   "Children may have been given access to underage gambling for Christmas",
+   "Betting on rage: the rogue gambling website making millions off toxic online con"
+  ]
+ },
+ {
+  "name": "Guardian 마약 정책",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.theguardian.com/politics/drugspolicy/rss",
+  "items": 20,
+  "days30": 4,
+  "hits30": 2,
+  "newest": "2026-12-26",
+  "sample": [
+   "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head o",
+   "Demand for medical cannabis is soaring – could it soon be available on NHS?",
+   "Researchers say ban on lesser-known psychedelics could hamper rollout of new med"
+  ]
+ },
+ {
+  "name": "Guardian 약물",
+  "country": "영국",
+  "field": "마약",
+  "url": "https://www.theguardian.com/society/drugs/rss",
+  "items": 20,
+  "days30": 14,
+  "hits30": 8,
+  "newest": "2026-12-26",
+  "sample": [
+   "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head o",
+   "The party that went wrong: I ate some cake. Then some more. Suddenly I was catat",
+   "‘So many systemic failings’: vulnerable prison leavers need support, say bereave"
+  ]
+ },
+ {
+  "name": "Guardian 알코올",
+  "country": "영국",
+  "field": "알코올",
+  "url": "https://www.theguardian.com/society/alcohol/rss",
+  "items": 20,
+  "days30": 17,
+  "hits30": 3,
+  "newest": "2026-12-22",
+  "sample": [
+   "Bad Santa: ex-chief of SantaCon charity bar crawl pleads guilty to tax charge",
+   "Not so merry Christmas: UK festive season is tipped to be least boozy ever",
+   "‘You’re getting your life back’: success stories from alcohol addiction scheme b"
+  ]
+ },
+ {
+  "name": "Guardian 전자담배",
+  "country": "영국",
+  "field": "담배",
+  "url": "https://www.theguardian.com/society/e-cigarettes/rss",
+  "items": 20,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-20",
+  "sample": []
+ },
+ {
+  "name": "Guardian 담배",
+  "country": "영국",
+  "field": "담배",
+  "url": "https://www.theguardian.com/society/smoking/rss",
+  "items": 20,
+  "days30": 2,
+  "hits30": 1,
+  "newest": "2026-12-22",
+  "sample": [
+   "Burnham: letting children have mobile phones is like giving them cigarettes",
+   "Smoking cannabis probably causes cancer, says World Health Organization"
+  ]
+ },
+ {
+  "name": "Guardian 오피오이드",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://www.theguardian.com/us-news/opioids-crisis/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "ADF",
+  "country": "호주",
+  "field": "마약",
+  "url": "https://adf.org.au/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "FARE",
+  "country": "호주",
+  "field": "알코올",
+  "url": "https://fare.org.au/feed/",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "NDARC",
+  "country": "호주",
+  "field": "마약",
+  "url": "https://www.unsw.edu.au/research/ndarc/news/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Alliance for Gambling Reform",
+  "country": "호주",
+  "field": "도박",
+  "url": "https://www.agr.org.au/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "AIFS 도박",
+  "country": "호주",
+  "field": "도박",
+  "url": "https://aifs.gov.au/rss.xml",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "Penington Institute",
+  "country": "호주",
+  "field": "마약",
+  "url": "https://www.penington.org.au/feed/",
+  "items": 10,
+  "days30": 2,
+  "hits30": 2,
+  "newest": "2026-12-17",
+  "sample": [
+   "Is the current medicinal cannabis system keeping up?",
+   "More than 700,000 Australians now using prescribed medicinal cannabis, up 30-fol"
+  ]
+ },
+ {
+  "name": "NZ Drug Foundation",
+  "country": "뉴질랜드",
+  "field": "마약",
+  "url": "https://drugfoundation.org.nz/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "NZ PGF",
+  "country": "뉴질랜드",
+  "field": "도박",
+  "url": "https://www.pgf.nz/feed",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Alcohol Healthwatch",
+  "country": "뉴질랜드",
+  "field": "알코올",
+  "url": "https://www.ahw.org.nz/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "CCSA",
+  "country": "캐나다",
+  "field": "마약",
+  "url": "https://www.ccsa.ca/rss.xml",
+  "items": 3,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-12",
+  "sample": []
+ },
+ {
+  "name": "CCSA 뉴스",
+  "country": "캐나다",
+  "field": "마약",
+  "url": "https://www.ccsa.ca/en/rss.xml",
+  "items": 3,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-12",
+  "sample": []
+ },
+ {
+  "name": "Health Canada",
+  "country": "캐나다",
+  "field": "일반",
+  "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofhealth&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Health",
+  "items": 50,
+  "days30": 4,
+  "hits30": 0,
+  "newest": "2026-12-16",
+  "sample": [
+   "Modernizing dental services for children in the Yukon",
+   "Government of Canada to announce funding to support dental services in the Yukon",
+   "Government of Canada strengthens access to oral health care in Saskatchewan"
+  ]
+ },
+ {
+  "name": "CAMH",
+  "country": "캐나다",
+  "field": "일반",
+  "url": "https://www.camh.ca/en/camh-news-and-stories/rss",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "CDPC",
+  "country": "캐나다",
+  "field": "마약",
+  "url": "https://drugpolicy.ca/feed/",
+  "items": 10,
+  "days30": 1,
+  "hits30": 1,
+  "newest": "2026-12-09",
+  "sample": [
+   "CDPC Signs Canadian Civil Society Declaration In Support Of International Justic"
+  ]
+ },
+ {
+  "name": "GREO",
+  "country": "캐나다",
+  "field": "도박",
+  "url": "https://www.greo.ca/en/rss.aspx",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "MILDECA",
+  "country": "프랑스",
+  "field": "마약",
+  "url": "https://www.drogues.gouv.fr/rss.xml",
+  "items": 0,
+  "days30": 0,
+  "hits30": 0,
+  "newest": null,
+  "sample": []
+ },
+ {
+  "name": "OFDT",
+  "country": "프랑스",
+  "field": "마약",
+  "url": "https://www.ofdt.fr/rss.xml",
+  "items": 67,
+  "days30": 1,
+  "hits30": 0,
+  "newest": "2026-12-02",
+  "sample": [
+   "Appel à candidatures ciblé pour trois sièges de membres du collège scientifique "
+  ]
+ },
+ {
+  "name": "Fédération Addiction",
+  "country": "프랑스",
+  "field": "일반",
+  "url": "https://www.federationaddiction.fr/feed/",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "ANJ",
+  "country": "프랑스",
+  "field": "도박",
+  "url": "https://anj.fr/rss.xml",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2021-09-20",
+  "sample": []
+ },
+ {
+  "name": "Addictions France",
+  "country": "프랑스",
+  "field": "알코올",
+  "url": "https://addictions-france.org/feed/",
+  "error": "Request failed with status code 500"
+ },
+ {
+  "name": "CNCT",
+  "country": "프랑스",
+  "field": "담배",
+  "url": "https://cnct.fr/feed/",
+  "items": 6,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-04-19",
+  "sample": []
+ },
+ {
+  "name": "Génération sans tabac",
+  "country": "프랑스",
+  "field": "담배",
+  "url": "https://www.generationsanstabac.org/feed/",
+  "items": 0,
+  "days30": 0,
+  "hits30": 0,
+  "newest": null,
+  "sample": []
+ },
+ {
+  "name": "DHS",
+  "country": "독일",
+  "field": "일반",
+  "url": "https://www.dhs.de/rss.xml",
+  "error": "Unencoded <"
+ },
+ {
+  "name": "Drogenbeauftragter",
+  "country": "독일",
+  "field": "마약",
+  "url": "https://www.bundesdrogenbeauftragter.de/feed/",
+  "error": "Request failed with status code 500"
+ },
+ {
+  "name": "Trimbos",
+  "country": "네덜란드",
+  "field": "일반",
+  "url": "https://www.trimbos.nl/feed/",
+  "error": "Request failed with status code 401"
+ },
+ {
+  "name": "KSA",
+  "country": "네덜란드",
+  "field": "도박",
+  "url": "https://kansspelautoriteit.nl/rss",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "name": "Kansspelautoriteit nieuws",
+  "country": "네덜란드",
+  "field": "도박",
+  "url": "https://kansspelautoriteit.nl/nieuws/rss/",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "name": "Spelinspektionen",
+  "country": "스웨덴",
+  "field": "도박",
+  "url": "https://www.spelinspektionen.se/rss/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Folkhälsomyndigheten",
+  "country": "스웨덴",
+  "field": "일반",
+  "url": "https://www.folkhalsomyndigheten.se/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Drugnews",
+  "country": "스웨덴",
+  "field": "마약",
+  "url": "https://drugnews.nu/feed/",
+  "items": 10,
+  "days30": 10,
+  "hits30": 1,
+  "newest": "2026-12-22",
+  "sample": [
+   "Tyskland höjer spritskatten",
+   "Movendi vill ge barn en Vit jul",
+   "Alkohol i jul ger baksmälla"
+  ]
+ },
+ {
+  "name": "Accent",
+  "country": "스웨덴",
+  "field": "알코올",
+  "url": "https://accentmagasin.se/feed/",
+  "items": 20,
+  "days30": 14,
+  "hits30": 0,
+  "newest": "2026-12-23",
+  "sample": [
+   "God jul och gott nytt år från Accent!",
+   "Storsatsning på julhelgen i Umeå",
+   "Nykter blick på berusad bransch"
+  ]
+ },
+ {
+  "name": "CAN",
+  "country": "스웨덴",
+  "field": "알코올",
+  "url": "https://www.can.se/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Actis",
+  "country": "노르웨이",
+  "field": "일반",
+  "url": "https://actis.no/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Rus & samfunn",
+  "country": "노르웨이",
+  "field": "일반",
+  "url": "https://rus.no/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "PNSD",
+  "country": "스페인",
+  "field": "마약",
+  "url": "https://pnsd.sanidad.gob.es/rss/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Lasdrogas.info",
+  "country": "스페인",
+  "field": "마약",
+  "url": "https://www.lasdrogas.info/feed/",
+  "items": 30,
+  "days30": 30,
+  "hits30": 8,
+  "newest": "2026-12-24",
+  "sample": [
+   "Brasil establece nuevas normas para la atención en comunidades terapéuticas",
+   "El Plan Nacional sobre Drogas cumple 40 años: las claves de su informe de 2025",
+   "Un estudio analiza las limitaciones de las tiras reactivas de fentanilo en la pr"
+  ]
+ },
+ {
+  "name": "FAD",
+  "country": "스페인",
+  "field": "마약",
+  "url": "https://fad.es/feed/",
+  "items": 10,
+  "days30": 10,
+  "hits30": 2,
+  "newest": "2026-12-22",
+  "sample": [
+   "Gargantoonz, Donut Division and Jurassic Giants in Review",
+   "How a Bogey Won Canada a Green Jacket",
+   "A Team Wins the Series and Loses the Round Count"
+  ]
+ },
+ {
+  "name": "Socidrogalcohol",
+  "country": "스페인",
+  "field": "일반",
+  "url": "https://socidrogalcohol.org/feed/",
+  "error": "Feed not recognized as RSS 1 or 2."
+ },
+ {
+  "name": "Movendi",
+  "country": "스웨덴·국제",
+  "field": "알코올",
+  "url": "https://movendi.ngo/feed/",
+  "items": 10,
+  "days30": 3,
+  "hits30": 0,
+  "newest": "2026-12-23",
+  "sample": [
+   "Big Alcohol Fought Alcohol Taxes With the Same Claims in Country After Country –",
+   "VAST Ghana Shows How Alcohol Policy Can Advance Health and Development",
+   "Swedish Study on Alcohol and Mortality: What It Really Found and What Headlines "
+  ]
+ },
+ {
+  "name": "IDPC",
+  "country": "국제",
+  "field": "마약",
+  "url": "https://idpc.net/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "Talking Drugs",
+  "country": "국제",
+  "field": "마약",
+  "url": "https://www.talkingdrugs.org/feed/",
+  "items": 10,
+  "days30": 10,
+  "hits30": 7,
+  "newest": "2026-12-23",
+  "sample": [
+   "How the Crack Vapes In Switzerland Will Work",
+   "Mauritania’s New Drugs Law Expands Police Surveillance Powers",
+   "The Push and Pull of Drug Policy in Ireland"
+  ]
+ },
+ {
+  "name": "HRI",
+  "country": "국제",
+  "field": "마약",
+  "url": "https://hri.global/feed/",
+  "items": 0,
+  "days30": 0,
+  "hits30": 0,
+  "newest": null,
+  "sample": []
+ },
+ {
+  "name": "FCTC",
+  "country": "국제기구",
+  "field": "담배",
+  "url": "https://fctc.who.int/rss.xml",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "GGTC",
+  "country": "국제",
+  "field": "담배",
+  "url": "https://globaltobaccocontrol.org/rss.xml",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-10-10",
+  "sample": []
+ },
+ {
+  "name": "Gambling Insider",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://www.gamblinginsider.com/rss",
+  "items": 10,
+  "days30": 10,
+  "hits30": 10,
+  "newest": "2026-12-26",
+  "sample": [
+   "Bills Bounce Back From 16 Cents as Kalshi Trades 232 Million NFL Christmas Contr",
+   "Polymarket Rules Jailed Maduro Still Leads Venezuela — its Other Market Says Rod",
+   "Eagles Sink to 25 Cents as Kalshi, Polymarket and DraftKings Line Up on NFL Chri"
+  ]
+ },
+ {
+  "name": "iGaming Business",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://igamingbusiness.com/feed/",
+  "items": 100,
+  "days30": 100,
+  "hits30": 36,
+  "newest": "2026-12-24",
+  "sample": [
+   "Gambling stocks in 2026: What drove the sell-off?",
+   "Unlicensed sites win on the offer, not lighter rules, says Gamecheck’s Elliott",
+   "MrQ trials in-house livestreaming in bid to challenge offshore dominance"
+  ]
+ },
+ {
+  "name": "SBC News",
+  "country": "영국",
+  "field": "도박",
+  "url": "https://sbcnews.co.uk/feed/",
+  "items": 10,
+  "days30": 10,
+  "hits30": 4,
+  "newest": "2026-12-26",
+  "sample": [
+   "Unlicensed gambling companies banned from sponsoring British sport",
+   "How are bookies celebrating Christmas? Coral gets festive while Paddy Power and ",
+   "Bookies Corner: Bumper Boxing Day of Premier League action approaches"
+  ]
+ },
+ {
+  "name": "NCPG",
+  "country": "미국",
+  "field": "도박",
+  "url": "https://www.ncpgambling.org/feed/",
+  "items": 10,
+  "days30": 1,
+  "hits30": 1,
+  "newest": "2026-12-16",
+  "sample": [
+   "Award-Winning Gift Responsibly and Too Young to Bet Campaign Reaches Record Part"
+  ]
+ },
+ {
+  "name": "ISSUP",
+  "country": "국제",
+  "field": "마약",
+  "url": "https://www.issup.net/rss.xml",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-10",
+  "sample": []
+ },
+ {
+  "name": "CNB 싱가포르",
+  "country": "싱가포르",
+  "field": "마약",
+  "url": "https://www.cnb.gov.sg/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "CASAA",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://casaa.org/feed/",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2025-05-27",
+  "sample": []
+ },
+ {
+  "name": "Marijuana Moment",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://www.marijuanamoment.net/feed/",
+  "error": "Request failed with status code 403"
+ },
+ {
+  "name": "SAM",
+  "country": "미국",
+  "field": "마약",
+  "url": "https://learnaboutsam.org/feed/",
+  "items": 12,
+  "days30": 3,
+  "hits30": 3,
+  "newest": "2026-12-18",
+  "sample": [
+   "ALJ Recommends Marijuana Remain Schedule I",
+   "Federal Ban on Intoxicating Hemp THC Takes Effect, Marking a New Day for America",
+   "SAM Thanks House for Keeping Hemp THC Ban on Schedule in Funding Bill, Urges Sen"
+  ]
+ },
+ {
+  "name": "Alcohol Justice",
+  "country": "미국",
+  "field": "알코올",
+  "url": "https://alcoholjustice.org/feed/",
+  "items": 10,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-19",
+  "sample": []
+ },
+ {
+  "name": "ASAM",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.asam.org/rss",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "KNOW Drugs TN",
+  "country": "호주",
+  "field": "일반",
+  "url": "https://www.croakey.org/category/alcohol-and-other-drugs/feed/",
+  "error": "Request failed with status code 404"
+ },
+ {
+  "name": "News-Medical 중독",
+  "country": "영국",
+  "field": "일반",
+  "url": "https://www.news-medical.net/tag/feed/Addiction.aspx",
+  "items": 10,
+  "days30": 10,
+  "hits30": 6,
+  "newest": "2026-12-23",
+  "sample": [
+   "Brain scans reveal dopamine receptor imbalance in opioid addiction",
+   "Overdose prevention centers could reduce drug-related harms by up to 76%",
+   "Social media may play a smaller role in youth anxiety and depression than many t"
+  ]
+ },
+ {
+  "name": "ScienceDaily 중독",
+  "country": "미국",
+  "field": "일반",
+  "url": "https://www.sciencedaily.com/rss/mind_brain/addiction.xml",
+  "items": 60,
+  "days30": 2,
+  "hits30": 1,
+  "newest": "2026-12-11",
+  "sample": [
+   "Cannabis may be ruining your sleep without you even realizing it",
+   "LSD and psilocybin leave surprisingly different marks on the brain"
+  ]
+ },
+ {
+  "name": "ScienceDaily 알코올",
+  "country": "미국",
+  "field": "알코올",
+  "url": "https://www.sciencedaily.com/rss/mind_brain/alcoholism.xml",
+  "items": 60,
+  "days30": 0,
+  "hits30": 0,
+  "newest": "2026-11-11",
+  "sample": []
+ },
+ {
+  "name": "ScienceDaily 담배",
+  "country": "미국",
+  "field": "담배",
+  "url": "https://www.sciencedaily.com/rss/health_medicine/smoking.xml",
+  "items": 60,
+  "days30": 1,
+  "hits30": 1,
+  "newest": "2026-12-13",
+  "sample": [
+   "Scientists crack nature’s secret recipe for a lifesaving cancer drug"
+  ]
+ },
+ {
+  "name": "Medical Xpress 중독",
+  "country": "영국",
+  "field": "일반",
+  "url": "https://medicalxpress.com/rss-feed/addiction-news/",
+  "error": "Request failed with status code 404"
+ }
+]

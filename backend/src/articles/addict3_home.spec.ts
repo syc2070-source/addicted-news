@@ -33,6 +33,7 @@ const R = require(
 describe('NEWS-ADDICT-3 ■3 — 주요 뉴스: 같은 사안을 다룬 서로 다른 매체 수', () => {
   const base = {
     ...fieldProfile().top_rank!,
+    national_only: undefined, // NEWS-ADDICT-4 의 새 규칙을 끈 앞 규칙(뺄 때 돌아가는 자리)
     topic_words: topicTitleWords(),
   } as TopRule;
   const now = Date.parse('2026-12-26T13:00:00+09:00');
@@ -216,7 +217,9 @@ describe('NEWS-ADDICT-3 ■5 — 오늘 수와 최근 7일 수', () => {
       findOne: () => Promise.resolve({ createdAt: latest }),
       find: (o: any) => {
         calls.push({ fn: 'find', where: o.where });
-        return Promise.resolve([]);
+        const v = o.where.createdAt?.value;
+        const n = v && o.where.sourceType === 'broadcast' && v[1].getTime() - v[0].getTime() > 2 * 86400000 ? 23 : 0;
+        return Promise.resolve(Array.from({ length: n }, (_, i) => ({ id: i + 1 })));
       },
       count: (o: any) => {
         calls.push({ fn: 'count', where: o.where });
@@ -236,7 +239,10 @@ describe('NEWS-ADDICT-3 ■5 — 오늘 수와 최근 7일 수', () => {
       .map((c) => c.where.createdAt.value.map((d: Date) => d.toISOString()));
     const week = ranges.filter((r) => r[0] === '2026-12-19T15:00:00.000Z');
     const day = ranges.filter((r) => r[0] === '2026-12-25T15:00:00.000Z');
-    expect([week.length, day.length]).toEqual([3, 3]);
+    // ADDICT-4 ■4: 방송은 같은 방송을 한 편으로 세려고 목록으로 읽는다(count 가 아니라 find)
+    expect([week.length, day.length]).toEqual([2, 2]);
+    const castWeek = calls.filter((c) => c.fn === 'find' && c.where.sourceType === 'broadcast' && c.where.createdAt?.value[0].toISOString() === '2026-12-19T15:00:00.000Z');
+    expect(castWeek).toHaveLength(1);
     // 끝은 같은 때(12-26 의 마지막 순간 KST)
     expect(new Set(ranges.map((r) => r[1])).size).toBe(1);
   });
@@ -358,7 +364,7 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       const links = [
         ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
       ].map((m) => m[1]);
-      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict3');
+      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict4');
       // 머리 띠: 대문은 home.js 가 짓고, 나머지는 페이지에 적혀 있다
       if (p !== 'index.html') expect(html).toContain('class="head"');
     }
@@ -373,21 +379,15 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
     const m = JSON.parse(read('messages', 'ko.json'));
     expect([
       m.top.title,
-      m.top.window72h,
-      m.today.titleToday,
-      m.issue.title,
+      m.fields.title,
       m.broadcast.title,
       m.world.title,
-      m.chronicle.title,
       m.globe.title,
     ]).toEqual([
       '주요 뉴스',
-      '최근 3일',
-      '오늘의 새 소식',
-      '분야별 최신 기사',
+      '분야별 기사',
       '방송',
       '해외 뉴스',
-      '지난 방송',
       '나라별 중독 통계',
     ]);
     const all =
@@ -405,6 +405,9 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       '세계의 중독 소식',
       '방송으로 거슬러 보기',
       '나라별 중독 지표',
+      '오늘의 새 소식',
+      '분야별 최신 기사',
+      '지난 방송',
     ]) {
       // 제목 자리(글 파일의 값 · 태그 안 · 코드의 글)에 옛 제목이 없다
       for (const shape of [`"${old}"`, `>${old}<`, `'${old}'`])

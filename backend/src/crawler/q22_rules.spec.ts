@@ -15,7 +15,7 @@ import { fetchFeedText } from './feed_fetch';
 import { timeoutOf } from './sourceConfig';
 
 const now = Date.parse('2026-10-29T13:00:00+09:00');
-const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords() };
+const rule = { ...fieldProfile().top_rank!, national_only: undefined, topic_words: topicTitleWords() };
 const row = (id: number, title: string, hoursAgo: number, source = '지역일보'): LightRow => ({
   id, title, source, sourceUrl: '', publishedAt: '', publishedTs: null, sourceGrade: 'press', category: null,
   ts: now - hoursAgo * 3600000, summaryOk: true,

@@ -146,6 +146,8 @@ export interface FieldProfile {
     summary_system: string;
     judge_criteria: string;
     judge_system: string;
+    /** NEWS-ADDICT-4 ■2: 요약 호출에 더해 받는 「사안의 크기」(national · regional · notice) — 없으면 묻지 않음 */
+    scale_system?: string;
     judge_schema_name: string;
     judge_fit_description: string;
     fallback_summary_line: string;
@@ -233,6 +235,10 @@ export interface FieldProfile {
   statory_scenario_id: string;
   /** NEWS-Q18 ■3: TOP 무게 규칙 상수(articles/cluster_view TopRule) · 없으면 옛 규칙(묶음 크기) */
   top_rank?: {
+    /** NEWS-ADDICT-4 ■2: 전국 사안만(cluster_view.TopRule.national_only) */
+    national_only?: 'scale' | 'outlets';
+    common_terms?: string[];
+    figurative_before?: string;
     national_sources: string[];
     national_bonus: number;
     institution_words: string[];

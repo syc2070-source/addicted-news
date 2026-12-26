@@ -28,7 +28,7 @@ describe('NEWS-Q20 ■2 — 기관 낱말은 낱말 경계로(Q19 판정 ⑤)', 
   });
 
   it('Q19 의 용인 기사 꼴: 기관 +2 없음 · 지역 감점 그대로', () => {
-    const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords() };
+    const rule = { ...fieldProfile().top_rank!, national_only: undefined, topic_words: topicTitleWords() };
     const r: LightRow = {
       id: 1, title: '용인시, 청소년 도박 예방교육부터 상담까지 지원', source: '지역일보', sourceUrl: '', publishedAt: '',
       publishedTs: null, sourceGrade: 'press', category: null, ts: 0,
@@ -53,7 +53,7 @@ describe('NEWS-Q20 ■2 — 기관 낱말은 낱말 경계로(Q19 판정 ⑤)', 
 // ---------- ■2 한 사건 한 자리 ----------
 describe('NEWS-Q20 ■2 — 한 사건 한 자리(묶음 id)', () => {
   const now = Date.parse('2026-10-28T13:00:00+09:00');
-  const rule = { ...fieldProfile().top_rank!, topic_words: topicTitleWords() };
+  const rule = { ...fieldProfile().top_rank!, national_only: undefined, topic_words: topicTitleWords() };
   const row = (id: number, title: string, source: string, hoursAgo: number): LightRow => ({
     id, title, source, sourceUrl: '', publishedAt: '', publishedTs: null, sourceGrade: 'press', category: null, ts: now - hoursAgo * 3600000,
   });

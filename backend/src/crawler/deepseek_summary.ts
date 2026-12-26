@@ -6,6 +6,7 @@ import OpenAI from 'openai';
 import { extractJsonObject } from './json_extract';
 import { judgeSystem, JUDGE_RETRY_SYSTEM, judgeJsonSchema, buildJudgeUser } from './judge_prompt';
 import { fieldProfile } from './field_profile';
+import { ArticleScale, scaleOf } from './article_scale';
 
 const DEEPSEEK_KEY = process.env.DEEPSEEK_API_KEY || '';
 // 모델명 단일 소스: 환경변수 DEEPSEEK_MODEL. 기본값은 현행 모델(구 deepseek-chat 폐기됨).
@@ -14,8 +15,9 @@ export const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash';
 
 // JSON 절단(finish_reason='length') 방지. 요약 5~8문장 + 판정 필드 + 여유.
 // 기존 900은 부족해 {"titleKo":...,"is_incident":false, 에서 잘리는 사례가 발생했다.
-export const MAX_TOKENS = Number(process.env.DEEPSEEK_MAX_TOKENS || 2000);
-export const MAX_TOKENS_RETRY = Number(process.env.DEEPSEEK_MAX_TOKENS_RETRY || 3000);
+// NEWS-ADDICT-4 ■2: 사안의 크기 두 칸을 더하자 2000 에서 잘려 다시 부르는 일이 늘었다(120건에 121번 → 131번) → 3000 · 다시 부를 때 4000.
+export const MAX_TOKENS = Number(process.env.DEEPSEEK_MAX_TOKENS || 3000);
+export const MAX_TOKENS_RETRY = Number(process.env.DEEPSEEK_MAX_TOKENS_RETRY || 4000);
 export const deepseekAvailable = !!DEEPSEEK_KEY;
 
 // NEWS-Q6 ⓑ′: SDK 기본값(요청당 10분 · 재시도 2)은 DeepSeek 가 응답 없이 멈추면 호출 하나가 30분을 잡는다
@@ -77,7 +79,10 @@ const JUDGE_FORMAT_TAIL =
   '판정이 어려워도 산문으로 답하지 말고, 위 JSON 스키마에 confidence:"low" 로 채워 출력할 것.';
 
 function judgeJsonInstruction(): string {
-  return fieldProfile().prompts.judge_criteria + JUDGE_FORMAT_TAIL;
+  // NEWS-ADDICT-4 ■2: 사안의 크기는 요약 호출에 더해 받는다(호출 수 그대로). 관문의 판정 호출에 더하면 관문의 답이 흔들렸다
+  // (표본 60건에서 통과 54 · 51 → 43) → 판정 호출의 글은 그대로 둔다.
+  const p = fieldProfile().prompts;
+  return p.judge_criteria + JUDGE_FORMAT_TAIL + (p.scale_system ? `\n\n${p.scale_system}` : '');
 }
 
 export function summarySystemKo(): string {
@@ -122,6 +127,7 @@ export type DeepSeekPack = {
   isIncident?: boolean;      // v5.4: true면 거부
   categoryFit?: boolean;     // v5.4: false면 거부
   confidence?: Confidence;   // v5.4: high 아니면 거부(입구 게이트)
+  scale?: ArticleScale | null; // NEWS-ADDICT-4 ■2: 사안의 크기(관문에는 쓰지 않음)
 };
 
 /**
@@ -129,7 +135,7 @@ export type DeepSeekPack = {
  * translate=true 이면 제목도 한국어로 번역해 함께 반환.
  * 실패 시 null
  */
-async function summarizeCombined(
+export async function summarizeCombined(
   title: string,
   content: string,
   opts?: { translate?: boolean; category?: string; forceKorean?: boolean },
@@ -138,7 +144,8 @@ async function summarizeCombined(
   const body = (content || '').trim();
   const translate = !!opts?.translate;
   const catLine = `배정 카테고리: ${opts?.category || '미지정'}\n`;
-  const jsonTail = '\n\n반드시 지정한 JSON 형식(titleKo, summary, report_type, category_fit)만 출력.';
+  const scaleKeys = fieldProfile().prompts.scale_system ? ', scale, scale_reason' : '';
+  const jsonTail = `\n\n반드시 지정한 JSON 형식(titleKo, summary, report_type, category_fit${scaleKeys})만 출력.`;
 
   let userMsg: string;
   if (translate) {
@@ -257,7 +264,7 @@ async function summarizeCombined(
         try {
           const parsed = extracted as {
             titleKo?: unknown; summary?: unknown; is_incident?: unknown;
-            report_type?: unknown; category_fit?: unknown; confidence?: unknown;
+            report_type?: unknown; category_fit?: unknown; confidence?: unknown; scale?: unknown; scale_reason?: unknown;
           };
           const summary = String(parsed.summary || '').trim().replace(/\n{2,}/g, '\n').trim();
           const titleKo = String(parsed.titleKo || '').trim() || title;
@@ -280,7 +287,7 @@ async function summarizeCombined(
           const okTitle = translate ? String(parsed.titleKo || '').trim().length > 0 : true;
           if (okTitle && summary.length >= 10) {
             deepseekStats.ok++;
-            return { titleKo, summary, isIncident, categoryFit, confidence };
+            return { titleKo, summary, isIncident, categoryFit, confidence, scale: scaleOf(parsed.scale, parsed.scale_reason) };
           }
         } catch (pe) {
           // 파싱 실패는 호출 실패와 구분해서 로깅(원인 확정용). 아래 텍스트 폴백으로 진행.
@@ -561,5 +568,6 @@ export async function summarizeKoreanDeepSeek(
     categoryFit: dedicated.categoryFit,
     isIncident: dedicated.isIncident,
     confidence: dedicated.confidence,
+    scale: pack.scale ?? null,
   };
 }

@@ -17,8 +17,10 @@ import { Article } from './article.entity';
 import { columnExists } from '../crawler/schema_probe';
 import { fieldProfile, topicTitleWords } from '../crawler/field_profile';
 import { ClusterInfo, clusterDocs, clusterRules, docTs, leadOf, paraOf, pickRepresentative } from '../crawler/event_cluster';
-import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWeighted, shownId, visibleSql } from './cluster_view';
+import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWeighted, repeatedTerms, shownId, visibleSql } from './cluster_view';
 import { isTopSummaryOk } from '../crawler/summary_widget';
+import { scaleOf } from '../crawler/article_scale';
+import { EpisodeInfo, episodeOf } from '../crawler/episode_key';
 
 /** 카테고리 slug → 이름(분야 설정 categories.slugs · NEWS-Q2 ■1). */
 export function categoryKeyFor(slug: string): string {
@@ -91,7 +93,7 @@ export function isFresh(publishedTs: Date | null | undefined, publishedAt: strin
  */
 export const LIST_ORDER: FindOptionsOrder<Article> = { publishedAt: { direction: 'DESC', nulls: 'LAST' }, id: 'DESC' };
 
-type Flags = { deletedAt: boolean; tier: boolean; publishedTs: boolean; sourceGrade: boolean; clusterId: boolean };
+type Flags = { deletedAt: boolean; tier: boolean; publishedTs: boolean; sourceGrade: boolean; clusterId: boolean; urlResolve: boolean };
 
 /** NEWS-Q3: 묶음 계산 기억(10분). 열(cluster_id) 없으면 최근 7일을 응답 때 계산한다. */
 export const CLUSTER_TTL_MS = 10 * 60 * 1000;
@@ -120,7 +122,7 @@ type Decorated = Article & {
 @Injectable()
 export class ArticlesService implements OnModuleInit {
   private readonly logger = new Logger(ArticlesService.name);
-  private flags: Flags = { deletedAt: false, tier: false, publishedTs: false, sourceGrade: false, clusterId: false };
+  private flags: Flags = { deletedAt: false, tier: false, publishedTs: false, sourceGrade: false, clusterId: false, urlResolve: false };
   private cluster: ClusterState | null = null;
   private clusterLoading: Promise<ClusterState> | null = null;
 
@@ -136,14 +138,15 @@ export class ArticlesService implements OnModuleInit {
   /** 묶음 SQL 열이 섰는지 확인(시작할 때 한 번). 확인 실패는 "없음"(옛 동작). */
   async refreshSchemaFlags() {
     const q = (sql: string, params?: unknown[]) => this.articleRepo.query(sql, params);
-    const [deletedAt, tier, publishedTs, sourceGrade, clusterId] = await Promise.all([
+    const [deletedAt, tier, publishedTs, sourceGrade, clusterId, urlResolve] = await Promise.all([
       columnExists(q, 'articles', 'deleted_at'),
       columnExists(q, 'articles', 'tier'),
       columnExists(q, 'articles', 'published_ts'),
       columnExists(q, 'articles', 'source_grade'),
       columnExists(q, 'articles', 'cluster_id'),
+      columnExists(q, 'articles', 'url_resolve'),
     ]);
-    this.flags = { deletedAt, tier, publishedTs, sourceGrade, clusterId };
+    this.flags = { deletedAt, tier, publishedTs, sourceGrade, clusterId, urlResolve };
     this.logger.log(
       `articles 열: deleted_at ${deletedAt ? '있음(soft 삭제 숨김)' : '없음'} · tier ${tier ? '있음(보관 숨김)' : '없음'} · ` +
       `published_ts ${publishedTs ? '있음' : '없음'} · source_grade ${sourceGrade ? '있음' : '없음'} · ` +
@@ -177,6 +180,9 @@ export class ArticlesService implements OnModuleInit {
       ts: docTs(publishedTs, publishedAt),
       // NEWS-Q21 ■1: TOP 자격(요약 칸을 읽은 행만 · 안 읽었으면 모름)
       summaryOk: 'summary' in r ? isTopSummaryOk(r.summary) : undefined,
+      // NEWS-ADDICT-4 ■2: 사안의 크기(url_resolve JSON 칸의 scale)
+      scale: scaleOf(r.scale)?.v ?? null,
+      terms: repeatedTerms(r.title || '', r.summary, fieldProfile().top_rank || { institution_words: [] }),
     };
   }
 
@@ -190,6 +196,7 @@ export class ArticlesService implements OnModuleInit {
       f.publishedTs ? 'published_ts' : 'NULL AS published_ts',
       f.sourceGrade ? 'source_grade' : 'NULL AS source_grade',
       f.clusterId ? 'cluster_id, cluster_size' : 'NULL AS cluster_id, 1 AS cluster_size',
+      f.urlResolve ? `url_resolve->'scale'->>'v' AS scale` : 'NULL AS scale',
     ].join(', ');
     const timeCond = f.publishedTs
       ? `(published_ts >= $1 OR (published_ts IS NULL AND published_at::text >= $2))`
@@ -209,7 +216,8 @@ export class ArticlesService implements OnModuleInit {
       const f = this.flags;
       const stored: any[] = await this.q(
         `SELECT id, title, summary, source, source_url, published_at, category, cluster_id, cluster_size,
-                ${f.publishedTs ? 'published_ts' : 'NULL AS published_ts'}, ${f.sourceGrade ? 'source_grade' : 'NULL AS source_grade'}
+                ${f.publishedTs ? 'published_ts' : 'NULL AS published_ts'}, ${f.sourceGrade ? 'source_grade' : 'NULL AS source_grade'},
+                ${f.urlResolve ? `url_resolve->'scale'->>'v' AS scale` : 'NULL AS scale'}
            FROM articles WHERE ${visibleSql(f)} AND cluster_id IS NOT NULL AND cluster_size > 1
           ORDER BY id DESC LIMIT 5000`,
       ).catch(() => []);
@@ -389,7 +397,9 @@ export class ArticlesService implements OnModuleInit {
     }))).filter((a) => a.isFresh);
     // NEWS-Q18 ■3: 분야 설정 top_rank 가 있으면 무게 규칙(전국 매체 · 기관 발표 · 지역 캠페인 · 같은 소식 건수) · 없으면 옛 규칙(묶음 크기)
     // NEWS-Q19 ■3: 제목 분야 핵심어는 설정의 기존 목록에서(topicTitleWords)
-    const rule = fieldProfile().top_rank;
+    const base = fieldProfile().top_rank;
+    // NEWS-ADDICT-4 ■2: 전국 사안만 · 크기를 둔 칸이 없으면 「전국 매체 2곳 이상」으로 고른다
+    const rule = base?.national_only === 'scale' && !this.flags.urlResolve ? { ...base, national_only: 'outlets' as const } : base;
     const picks = rule
       ? rankTopWeighted(st.light, st.index, Date.now(), { ...rule, topic_words: topicTitleWords() }, 3)
       : rankTop(st.light, st.index, Date.now(), 3);
@@ -447,7 +457,7 @@ export class ArticlesService implements OnModuleInit {
     const [articles, world, broadcasts] = await Promise.all([
       this.articleRepo.count({ where: scope.articles }),
       this.articleRepo.count({ where: scope.world }),
-      this.articleRepo.count({ where: scope.broadcasts }),
+      this.countEpisodes(scope.broadcasts),
     ]);
     return { day, articles, broadcasts, world, broadcastsTotal };
   }
@@ -501,24 +511,25 @@ export class ArticlesService implements OnModuleInit {
     const bucket = async (
       where: FindOptionsWhere<Article> | FindOptionsWhere<Article>[],
       recent: FindOptionsWhere<Article> | FindOptionsWhere<Article>[],
+      fold: (rows: ReturnType<typeof rowOf>[]) => Promise<ReturnType<typeof rowOf>[]> = async (r) => r,
     ) => {
-      const items = (
+      const items = await fold((
         await this.articleRepo.find({
           where,
           order: { createdAt: 'DESC', id: 'DESC' },
           select,
         })
-      ).map(rowOf);
+      ).map(rowOf));
       if (items.length)
         return { count: items.length, items, latestDay: null, latest: [] };
-      const latest = (
+      const latest = (await fold((
         await this.articleRepo.find({
           where: recent,
           order: { createdAt: 'DESC', id: 'DESC' },
           select,
-          take: 5,
+          take: 20,
         })
-      ).map(rowOf);
+      ).map(rowOf))).slice(0, 5);
       return {
         count: 0,
         items,
@@ -533,10 +544,10 @@ export class ArticlesService implements OnModuleInit {
     );
     const [articles, broadcasts, world, wa, wb, ww] = await Promise.all([
       bucket(scope.articles, this.where({ isForeign: false })),
-      bucket(scope.broadcasts, this.where({}, 'broadcast')),
+      bucket(scope.broadcasts, this.where({}, 'broadcast'), (r) => this.foldBroadcasts(r)),
       bucket(scope.world, this.where({ isForeign: true })),
       this.articleRepo.count({ where: weekScope.articles }),
-      this.articleRepo.count({ where: weekScope.broadcasts }),
+      this.countEpisodes(weekScope.broadcasts),
       this.articleRepo.count({ where: weekScope.world }),
     ]);
     return {
@@ -618,10 +629,45 @@ export class ArticlesService implements OnModuleInit {
     const grouped = this.grouping(kind, tier, group);
     const r = grouped ? await this.groupedPage(where, page, limit) : await this.plainList(where, limit, (page - 1) * limit);
     const { items, total } = r;
+    // NEWS-ADDICT-4 ■4: 방송 목록에는 같은 방송을 알아보는 열쇠와 원래 방송된 날을 붙인다
+    if (kind === 'broadcast') {
+      const eps = await this.episodes(items.map((a) => a.id));
+      for (const a of items) Object.assign(a, eps.get(Number(a.id)) || { episodeKey: `v|${a.id}`, airedOn: null });
+    }
     return {
       items, total, page, limit, totalPages: Math.ceil(total / limit), group: grouped ? 'cluster' : 'none',
       ...this.pageSummary(r, grouped),
     };
+  }
+
+  /** NEWS-ADDICT-4 ■4: 방송 id → 같은 방송 열쇠 · 원래 방송된 날. 본문(raw_body)은 여기서 읽기만 하고 응답에 싣지 않는다. 실패하면 빈 표(저마다 한 편). */
+  private async episodes(ids: number[]): Promise<Map<number, EpisodeInfo>> {
+    if (!ids.length) return new Map();
+    try {
+      const rows = await this.q(
+        `SELECT id, title, source, left(published_at::text, 10) AS published_at, left(raw_body, 6000) AS raw_body FROM articles WHERE id = ANY($1::int[])`,
+        [ids],
+      );
+      return new Map(rows.map((r) => [Number(r.id), episodeOf({ id: Number(r.id), title: r.title || '', source: r.source || '', publishedAt: r.published_at || '', rawBody: r.raw_body })]));
+    } catch (e) {
+      this.logger.warn(`방송 회차 읽기 실패(영상마다 한 편으로): ${(e as Error).message}`);
+      return new Map();
+    }
+  }
+
+  /** 조건에 맞는 방송 수 — 같은 방송이 여러 영상으로 들어온 것은 한 편으로 센다. */
+  private async countEpisodes(where: FindOptionsWhere<Article>): Promise<number> {
+    return (await this.foldBroadcasts(await this.articleRepo.find({ where, select: { id: true } }))).length;
+  }
+
+  /** 같은 방송은 한 번만(앞에 온 것) — 「들어온 소식」의 방송 수와 목록 */
+  private async foldBroadcasts<T extends { id: number }>(rows: T[]): Promise<T[]> {
+    const eps = await this.episodes(rows.map((r) => Number(r.id)));
+    const seen = new Set<string>();
+    return rows.filter((r) => {
+      const k = eps.get(Number(r.id))?.episodeKey || `v|${r.id}`;
+      return seen.has(k) ? false : !!seen.add(k);
+    });
   }
 
   /** 묶음 한 개(■3): id = 묶음 열쇠(cluster_id) 또는 묶음 안 아무 기사 id. 대표 + 매체 목록. */

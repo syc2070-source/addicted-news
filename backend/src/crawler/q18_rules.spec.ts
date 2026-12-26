@@ -121,7 +121,7 @@ describe('NEWS-Q18 ■4 — 같은 호스트 503 이 5 번 잇달아면 이번 �
 // ---------- ■3 TOP 무게 ----------
 describe('NEWS-Q18 ■3 — TOP = 무게(전국 · 기관 · 지역 캠페인 · 같은 소식 건수)', () => {
   // NEWS-ADDICT-3 ■3: 이 묶음은 옛 무게 규칙을 잰다(매체 수 규칙은 끄고) — 새 규칙은 articles/addict3_home.spec.ts
-  const rule = { ...fieldProfile().top_rank!, outlet_first: false as const };
+  const rule = { ...fieldProfile().top_rank!, national_only: undefined, outlet_first: false as const };
   const now = Date.parse('2026-10-26T13:00:00+09:00');
   const row = (id: number, title: string, source: string, hoursAgo: number, grade: string | null = 'press'): LightRow => ({
     id, title, source, sourceUrl: '', publishedAt: '', publishedTs: null, sourceGrade: grade, category: null, ts: now - hoursAgo * 3600000,

@@ -1,6 +1,6 @@
 // NEWS-Q23 ■2 · Q24 ■3 · 대문 한 벌: 운영 / (body data-home="live" = B · 글 /messages/ko.json · 바닥글은 index.html) ·
 // 미리보기 /preview/home(A = 기본 · B = ?v=b · 글 /messages/preview/ko.json). 자료 = 공개 API(읽기만).
-// 구간 순서(ADDICT-3): 나라별 통계(지구본) → 주요 뉴스 → 오늘의 새 소식(칸을 누르면 목록) → 분야별 최신 기사 → 방송(실림만) → 해외 뉴스 → 오늘의 중독백과(운영만) → 지난 방송 → 바닥.
+// 구간 순서(ADDICT-4): 나라별 통계(지구본) → 주요 뉴스(전국 사안만 · 없으면 칸 숨김) → 들어온 소식 한 줄(누르면 목록) → 분야별 기사 → 해외 뉴스 → 방송(같은 방송은 한 편) → 오늘의 중독백과 → 바닥.
 // 구간은 모두 같은 칸(frame.css): 제목 띠 + 내용이 한 테두리 안에.
 // 운영 수·로그(수집 소스 수 · 차단 · 수동 확인)는 읽지도 싣지도 않는다.
 (function () {
@@ -109,7 +109,8 @@
   }
 
   function topSection(top) {
-    if (!top || !top.length) return section('', M.top.kicker, M.top.title, '', '<p class="empty">' + esc(top ? M.empty : M.failed) + '</p>');
+    if (!top) return section('', M.top.kicker, M.top.title, '', '<p class="empty">' + esc(M.failed) + '</p>');
+    if (!top.length) return ''; // ADDICT-4 ■2: 전국 사안이 없는 날은 칸을 두지 않는다
     var first = top[0];
     var win = first.topWindow === '7d' ? M.top.window7d : M.top.window72h;
     var card = '<article class="topCard">' +
@@ -127,36 +128,30 @@
     return section('', M.top.kicker ? M.top.kicker + ' · ' + win : win, M.top.title, '', card + (minis ? '<div class="topMinis">' + minis + '</div>' : ''));
   }
 
-  // 큰 수 = 전용 수 API(NEWS-Q24 ■3 · 목록 앞 100행 한계 없음). 날 = 가장 늦은 수집 날(KST) — 정오 앞이면 어제 수이고 날짜가 그대로 보인다.
-  // NEWS-ADDICT-2 ■4: 칸을 누르면 그날 들어온 목록이 칸 아래에 펼쳐진다(단추 · 키보드로도). 수 = 목록의 길이(TodayRules.tiles).
-  // 목록 응답(today-list)이 없으면(백엔드가 옛 판) 옛 수(today-counts)만 보이고 칸은 눌리지 않는다.
+  // 들어온 소식 한 줄(ADDICT-4 ■5): 「오늘 들어온 소식: 기사 6 · 방송 0 · 해외 0 / 최근 7일: 89 · 3 · 16」. 날 = 가장 늦은 수집 날(KST) — 정오 앞이면 어제이고 날짜가 그대로 보인다.
+  // 수를 누르면 그날 들어온 목록이 아래에 펼쳐진다(단추 · 키보드로도). 수 = 목록의 길이(TodayRules.tiles).
+  // 목록 응답(today-list)이 없으면(백엔드가 옛 판) 옛 수(today-counts)만 보이고 눌리지 않는다.
   var TODAY = { tiles: [], day: '', isToday: false, open: '' };
   function todaySection(list, counts) {
     var T = window.TodayRules;
-    var day = T ? T.dayOf(list, counts) : (counts && counts.day);
-    if (!day) return section('toneUp', M.today.titleToday, M.today.titleToday, '', '<p class="empty">' + esc(counts || list ? M.empty : M.failed) + '</p>');
+    var day = T.dayOf(list, counts);
+    if (!day) return '';
     var isToday = day === kstDay(new Date().toISOString());
-    var tiles = T ? T.tiles(list, counts) : ['articles', 'broadcasts', 'world'].map(function (k) {
-      return { key: k, count: Number(counts[k]) || 0, canOpen: false, items: [], latest: [], latestDay: null };
-    });
+    var tiles = T.tiles(list, counts);
     TODAY = { tiles: tiles, day: day, isToday: isToday, open: '' };
-    var total = Number((list && list.broadcastsTotal) || (counts && counts.broadcastsTotal)) || 0;
-    var notes = { articles: M.today.articlesNote, broadcasts: fill(M.today.broadcastsNote, { n: total }), world: M.today.worldNote };
-    // ADDICT-3 ■5: 칸마다 같은 꼴 — 「오늘 0편 · 최근 7일 23편」(그날이 오늘이 아니면 「12월 25일 3편 · …」)
-    var when = isToday && M.today.todayWord ? M.today.todayWord : monthDay(day);
-    var tile = function (t) {
-      var inner = '<span class="tileLabel">' + esc(M.today[t.key]) + '</span>' +
-        '<span class="tileNumber">' + t.count + '<span class="tileUnit">' + esc(M.today.unit) + '</span></span>' +
-        (T && T.countLine && M.today.week ? '<span class="tileWeek">' + esc(T.countLine(t, when, M.today.unit)) + '</span>'
-          : '<span class="tileNote">' + esc(notes[t.key]) + '</span>');
-      if (!t.canOpen || !M.today.open) return '<div class="tile">' + inner + '</div>';
-      return '<button type="button" class="tile tileBtn" data-today="' + t.key + '" aria-expanded="false" aria-controls="todayPanel">' +
-        inner + '<span class="tileOpen">' + esc(M.today.open) + '</span></button>';
+    var one = function (t) {
+      var text = esc(M.today[t.key]) + ' <b>' + t.count + '</b>';
+      return t.canOpen
+        ? '<button type="button" class="todayBtn" data-today="' + t.key + '" aria-expanded="false" aria-controls="todayPanel">' + text + '</button>'
+        : '<span class="todayNum">' + text + '</span>';
     };
-    return section('toneUp', fill(M.today.kicker, { date: monthDay(day) }),
-      isToday ? M.today.titleToday : fill(M.today.title, { date: monthDay(day) }), M.today.desc,
-      '<div class="tiles">' + tiles.map(tile).join('') + '</div>' +
-      '<div class="todayPanel" id="todayPanel" role="region" aria-live="polite" hidden></div>');
+    var weeks = tiles.map(function (t) { return t.week; });
+    var week = weeks.every(function (w) { return w != null; })
+      ? '<span class="todayWeek">/ ' + esc(M.today.week) + ': ' + weeks.join(' · ') + '</span>' : '';
+    return '<section class="section todayLine"><div class="sectionBody"><p class="todayRowLine">' +
+      '<span class="todayWhen">' + esc(fill(M.today.line, { when: isToday ? M.today.todayWord : monthDay(day) })) + '</span>' +
+      tiles.map(one).join('<span class="todaySep">·</span>') + week + '</p>' +
+      '<div class="todayPanel" id="todayPanel" role="region" aria-live="polite" hidden></div></div></section>';
   }
 
   function todayPanelHtml(t) {
@@ -182,7 +177,7 @@
 
   function wireToday() {
     var panel = document.getElementById('todayPanel');
-    var buttons = app.querySelectorAll('.tileBtn');
+    var buttons = app.querySelectorAll('.todayBtn');
     if (!panel || !buttons.length) return;
     var set = function (key) {
       TODAY.open = key;
@@ -226,32 +221,64 @@
     }).join('') + '</div>';
   }
 
-  function issueSection(issue, top) {
-    var seen = {};
-    (top || []).forEach(function (a) { seen[a.id] = 1; });
-    // TOP 에 보인 것 · 세계 구간 몫(해외 보도)은 뺌 — 한 화면에 같은 기사 두 번 0
-    var list = (issue || []).filter(function (a) { return !seen[a.id] && !a.isForeign; }).slice(0, 6);
-    var body = list.length ? rowsHtml(list) : '<p class="empty">' + esc(issue ? M.empty : M.failed) + '</p>';
-    return section('', M.issue.kicker, M.issue.title, M.issue.desc,
-      body + '<p class="more"><a class="link" href="/category.html?cat=' + encodeURIComponent('중독정책') + '">' + esc(M.issue.more) + '</a></p>');
+  // 분야별 기사(ADDICT-4 ■3): 분야 이름은 자료의 이름 그대로(더 보기 = 그 분야 페이지).
+  var FIELDS = [
+    ['policy', '중독정책'], ['alcohol', '알코올·약물중독'], ['gambling', '도박중독'], ['game', '게임·디지털중독'], ['issue', '중독사회와 회복'],
+  ];
+
+  function fieldsSection(picked) {
+    var blocks = picked.fields.map(function (f, i) {
+      var name = FIELDS[i][1];
+      var rows = f.rows.length ? '<ul class="fieldRows">' + f.rows.map(function (a) {
+        return '<li class="fieldRow"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
+          '<p class="meta"><span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>' + sameBlock(a) + '</li>';
+      }).join('') + '</ul>' : '<p class="empty">' + esc(f.failed ? M.failed : f.quiet ? M.fields.quiet : M.fields.shown) + '</p>';
+      return '<section class="fieldBlock" data-field="' + f.key + '"><h3 class="fieldHead"><span class="fieldDot ' + f.key + '"></span>' + esc(name) + '</h3>' + rows +
+        '<p class="fieldMore"><a class="link" href="/category.html?cat=' + encodeURIComponent(name) + '" aria-label="' + esc(name + ' ' + M.fields.more) + '">' + esc(M.fields.more) + '</a></p></section>';
+    }).join('');
+    return section('', M.fields.kicker, M.fields.title, '', '<div class="fieldGrid">' + blocks + '</div>');
   }
 
-  function byAired(broadcasts) {
-    return ((broadcasts && broadcasts.items) || []).slice().sort(function (a, b) { return ymd(b).localeCompare(ymd(a)); });
-  }
-
+  // 방송(ADDICT-4 ■4): 같은 방송은 한 편(HomeRules.foldEpisodes) · 최근 6편은 그림과 함께 · 나머지는 단추를 누르면 날짜 차례로 모두.
   function broadcastSection(broadcasts) {
-    var list = byAired(broadcasts).slice(0, 6);
-    var body = list.length ? '<div class="cards">' + list.map(function (a) {
-      return '<article class="card"><div class="cardImage">' + img(a.imageUrl) + '</div><div class="cardText">' +
-        '<a class="cardTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + '</a>' +
-        metaLine(a) + '</div></article>';
-    }).join('') + '</div>' : '<p class="empty">' + esc(broadcasts ? M.empty : M.failed) + '</p>';
-    return section('toneDown', M.broadcast.kicker, M.broadcast.title, M.broadcast.desc, body);
+    var list = window.HomeRules.foldEpisodes(broadcasts && broadcasts.items);
+    if (!list.length) return section('toneDown', M.broadcast.kicker, M.broadcast.title, M.broadcast.desc, '<p class="empty">' + esc(broadcasts ? M.empty : M.failed) + '</p>');
+    var meta = function (e) {
+      return '<p class="meta">' + typeTag(e.main) + '<span>' + esc(e.main.source || '') + '</span><span>' + esc(e.day) + '</span></p>';
+    };
+    var others = function (e) {
+      return e.others.length ? '<details class="same"><summary>' + esc(fill(M.broadcast.others, { n: e.others.length })) + '</summary><ul>' + e.others.map(function (a) {
+        return '<li><a href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + '</a></li>';
+      }).join('') + '</ul></details>' : '';
+    };
+    var cards = '<div class="cards">' + list.slice(0, 6).map(function (e) {
+      return '<article class="card" data-episode="' + esc(e.key) + '"><div class="cardImage">' + img(e.main.imageUrl) + '</div><div class="cardText">' +
+        '<a class="cardTitle" href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
+        meta(e) + others(e) + '</div></article>';
+    }).join('') + '</div>';
+    var past = list.slice(6);
+    var more = past.length ? '<p class="more"><button type="button" class="pastBtn" id="pastBtn" aria-expanded="false" aria-controls="pastList">' + esc(M.broadcast.past) + '</button></p>' +
+      '<div class="pastList" id="pastList" hidden><ul>' + past.map(function (e) {
+        return '<li class="event" data-episode="' + esc(e.key) + '"><span class="eventDate">' + esc(e.day) + '</span><span class="dot ' + typeOf(e.main) + '"></span>' +
+          '<div class="eventBody"><a href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
+          '<p class="meta"><span>' + esc(M.types[typeOf(e.main)]) + '</span><span>' + esc(e.main.source || '') + '</span></p>' + others(e) + '</div></li>';
+      }).join('') + '</ul><p class="more"><a class="link" href="' + SOCIETY + '/timeline" target="_blank" rel="noopener noreferrer">' + esc(M.broadcast.timeline) + '</a></p></div>' : '';
+    return section('toneDown', M.broadcast.kicker, M.broadcast.title, M.broadcast.desc, cards + more);
   }
 
-  function worldSection(grouped) {
-    var list = ((grouped && grouped.items) || []).filter(function (a) { return a.isForeign; }).slice(0, 6);
+  function wirePast() {
+    var btn = document.getElementById('pastBtn');
+    var box = document.getElementById('pastList');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+      box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', String(!box.hidden));
+      btn.textContent = box.hidden ? M.broadcast.past : M.broadcast.pastClose;
+    });
+  }
+
+  function worldSection(grouped, top, seen) {
+    var list = window.HomeRules.pickWorld(grouped && grouped.items, top, seen, 6);
     var body = list.length ? rowsHtml(list) : '<p class="empty">' + esc(grouped ? M.empty : M.failed) + '</p>';
     return section('', M.world.kicker, M.world.title, M.world.desc, body);
   }
@@ -274,19 +301,6 @@
     return section('toneDown', M.enc.kicker, M.enc.title, '', body);
   }
 
-  // 연대기: 방송 구간에 보인 6 편 뒤를 원 방송일 차례로(겹침 0)
-  function chronicleSection(broadcasts) {
-    var list = byAired(broadcasts).slice(6, 14);
-    var body = list.length ? '<ul>' + list.map(function (a) {
-      var t = typeOf(a);
-      return '<li class="event"><span class="eventDate">' + esc(ymd(a)) + '</span><span class="dot ' + t + '"></span>' +
-        '<div class="eventBody"><a href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + '</a>' +
-        '<p class="meta"><span>' + esc(M.types[t]) + '</span><span>' + esc(a.source || '') + '</span></p></div></li>';
-    }).join('') + '</ul>' : '<p class="empty">' + esc(broadcasts ? M.empty : M.failed) + '</p>';
-    return section('toneUp', M.chronicle.kicker, M.chronicle.title, M.chronicle.desc,
-      body + '<p class="more"><a class="link" href="' + SOCIETY + '/timeline" target="_blank" rel="noopener noreferrer">' + esc(M.chronicle.more) + '</a></p>');
-  }
-
   function headHtml() {
     var n = M.nav;
     var cat = function (name, label) {
@@ -298,7 +312,7 @@
     var brandHref = LIVE ? '/' : '/preview/home' + (planB ? '?v=b' : '');
     return band +
       '<header class="head"><div class="headInner">' +
-        '<a class="brand" href="' + brandHref + '"><span class="brandKo">' + esc(M.brand) + '</span><span class="brandEn">' + esc(M.brandEn) + '</span></a>' +
+        '<a class="brand" href="' + brandHref + '"><img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="' + esc(M.brand) + '" width="100" height="37"></a>' +
         '<nav class="nav"><a href="/" aria-current="page">' + esc(n.home) + '</a>' +
           cat('중독정책', n.policy) + cat('알코올·약물중독', n.alcohol) + cat('도박중독', n.gambling) +
           cat('게임·디지털중독', n.game) + cat('중독사회와 회복', n.issue) +
@@ -339,19 +353,22 @@
       api('/articles/top'),
       api('/articles/today-counts'),
       api('/articles/latest-paged?kind=broadcast&limit=100&page=1&group=none'),
-      api('/articles/issue?limit=12'),
+      Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=20'); })),
       api('/articles/latest-paged?limit=60&page=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
       api('/articles/today-list'),
     ]);
   }).then(function (r) {
-    var top = r[0], counts = r[1], casts = r[2], issue = r[3], grouped = r[4], version = r[5], todayList = r[6];
+    var top = r[0], counts = r[1], casts = r[2], byField = r[3], grouped = r[4], version = r[5], todayList = r[6];
+    var picked = window.HomeRules.pickFields(
+      FIELDS.map(function (f, i) { return { key: f[0], items: byField[i] }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
     app.innerHTML = headHtml() + '<main>' +
-      globeSection() + topSection(top) + todaySection(todayList, counts) + issueSection(issue, top) +
-      broadcastSection(casts) + worldSection(grouped) + (M.enc ? '<div id="encSlot"></div>' : '') + chronicleSection(casts) +
+      globeSection() + topSection(top) + todaySection(todayList, counts) + fieldsSection(picked) +
+      worldSection(grouped, (top || []).slice(0, 3), picked.seen) + broadcastSection(casts) + (M.enc ? '<div id="encSlot"></div>' : '') +
       '</main>' + bottomHtml(version);
     app.setAttribute('data-ready', '1');
     wireToday();
+    wirePast();
     var globeBox = document.getElementById('homeGlobe');
     if (globeBox && window.NewsGlobe) {
       // 좁은 화면(390)에서는 지구본을 작게 — 머리 띠 아래 첫 화면에 지구본 전체가 들어오게

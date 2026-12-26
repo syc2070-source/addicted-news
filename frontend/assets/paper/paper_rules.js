@@ -157,7 +157,22 @@
 
   // 나라(결정 10): 매체 표 → 주소 꼬리 · 모르면 ''(화면은 「해외」)
   var OUTLET_COUNTRY = {
-    'la tercera': '칠레', 'o estado de s. paulo': '브라질', 'the star': '말레이시아', 'south china morning post': '홍콩',
+    'la tercera': '칠레',
+    'ddn magazine': '영국',
+    'institute of alcohol studies': '영국',
+    'scottish drugs forum': '영국',
+    'advisory council on the misuse of drugs': '영국',
+    'the guardian': '영국',
+    'news-medical': '영국',
+    'talkingdrugs': '영국',
+    'stat': '미국',
+    'smart approaches to marijuana': '미국',
+    'national council on problem gambling': '미국',
+    'canadian drug policy coalition': '캐나다',
+    'penington institute': '호주',
+    'drugnews': '스웨덴',
+    'movendi international': '스웨덴',
+    'lasdrogas.info': '스페인', 'o estado de s. paulo': '브라질', 'the star': '말레이시아', 'south china morning post': '홍콩',
     'al jazeera english': '카타르', 'the times of india': '인도', 'the guardian (world)': '영국', 'euronews': '유럽',
     'the conversation (au)': '호주', 'mail & guardian': '남아공', 'business daily': '케냐', 'codeblue': '말레이시아',
     'iceland review': '아이슬란드', 'knews, kathimerini': '키프로스', 'fbc news': '피지', 'cbc': '캐나다', 'ctv news': '캐나다',

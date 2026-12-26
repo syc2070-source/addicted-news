@@ -28,48 +28,38 @@
     "read": "원문 보기 ↗"
   },
   "today": {
-    "kicker": "{date} 기준",
-    "titleToday": "오늘의 새 소식",
-    "title": "{date}의 새 소식",
-    "desc": "날마다 정오 수집이 끝나면 새 수로 바뀝니다.",
     "articles": "기사",
     "broadcasts": "방송",
     "world": "해외",
-    "unit": "편",
-    "articlesNote": "국내 보도",
-    "broadcastsNote": "지금까지 방송 {n}편",
-    "worldNote": "해외 보도",
-    "open": "목록 보기",
     "todayWord": "오늘",
     "listTitle": "{when} 들어온 {label} {n}편",
     "noneTitle": "{when} 들어온 것이 없습니다.",
     "noneLatest": "가장 최근은 {date}입니다. 가장 최근에 들어온 {n}편을 보입니다.",
     "noneEver": "아직 들어온 것이 없습니다.",
     "out": "↗",
-    "week": "최근 7일"
+    "week": "최근 7일",
+    "line": "{when} 들어온 소식:"
   },
-  "issue": {
+  "fields": {
     "kicker": "",
-    "title": "분야별 최신 기사",
-    "desc": "새로 나온 보도를 사건 묶음으로 모았습니다.",
-    "more": "분야별 기사 전체 보기 →"
+    "title": "분야별 기사",
+    "more": "더 보기 →",
+    "quiet": "최근 7일 새 기사 없음",
+    "shown": "새 기사는 다른 분야 칸에 있습니다."
   },
   "broadcast": {
     "kicker": "",
     "title": "방송",
     "desc": "탐사·시사·다큐 가운데 중독이 주제인 편입니다. 날짜는 원래 방송된 날입니다.",
-    "watch": "영상 보기 ↗"
+    "others": "같은 방송의 다른 영상 {n}편",
+    "past": "지난 방송 더 보기",
+    "pastClose": "지난 방송 접기",
+    "timeline": "중독사회 전체 연대기 보기 ↗"
   },
   "world": {
     "kicker": "",
     "title": "해외 뉴스",
     "desc": "해외 매체 보도를 한국어로 옮겨 실었습니다."
-  },
-  "chronicle": {
-    "kicker": "",
-    "title": "지난 방송",
-    "desc": "중독을 다룬 방송을 원래 방송된 날짜 차례로 놓았습니다.",
-    "more": "중독사회 전체 연대기 보기 ↗"
   },
   "bottom": {
     "together": "함께 보기",

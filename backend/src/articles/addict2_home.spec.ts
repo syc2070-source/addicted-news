@@ -152,10 +152,13 @@ describe('NEWS-ADDICT-2 ■4 — 칸의 수와 펼친 목록의 건수', () => {
                 c.where.isForeign === (kind === 'world')),
         );
       // NEWS-ADDICT-3 ■5: 수 문은 둘 — 그날 수와 최근 7일 수(같은 조건 · 날 범위만 넓다)
-      expect(pick('count')).toHaveLength(2);
-      expect(pick('find')).toHaveLength(1);
-      expect(pick('find')[0].where).toEqual(pick('count')[0].where);
-      expect(pick('find')[0].take).toBeUndefined(); // 행 한계 없음 → 수와 목록이 어긋날 수 없다
+      // NEWS-ADDICT-4 ■4: 방송 수는 같은 방송을 한 편으로 세려고 count 대신 find 로 읽는다(그날 수 · 그날 목록 · 7일 수)
+      const count = kind === 'broadcasts' ? 0 : 2;
+      expect(pick('count')).toHaveLength(count);
+      expect(pick('find')).toHaveLength(3 - count);
+      const same = [...pick('count'), ...pick('find')].map((c) => JSON.stringify(c.where));
+      expect(new Set(same).size).toBe(2); // 그날 · 최근 7일 두 가지 조건뿐
+      for (const c of pick('find')) expect(c.take).toBeUndefined(); // 행 한계 없음 → 수와 목록이 어긋날 수 없다
     }
   });
 
@@ -203,14 +206,15 @@ describe('NEWS-ADDICT-2 ■4 — 칸의 수와 펼친 목록의 건수', () => {
     expect(T.monthDay(p.latestDay)).toBe('12월 25일');
   });
 
-  it('다섯 건만 읽는다(최근 목록의 take = 5) · 목록 줄에는 제목 · 매체 · 날짜 · 원문 주소가 있다', async () => {
+  it('다섯 건만 준다(같은 방송을 접은 뒤 다섯 · 스무 건까지만 읽음) · 목록 줄에는 제목 · 매체 · 날짜 · 원문 주소가 있다', async () => {
     const repo = fakeRepo(data);
     const list = await new ArticlesService(repo as never).getTodayList();
     const recent = repo.calls.filter(
       (c) => c.fn === 'find' && !('createdAt' in c.where),
     );
     expect(recent.length).toBeGreaterThan(0);
-    for (const c of recent) expect(c.take).toBe(5);
+    for (const c of recent) expect(c.take).toBe(20);
+    expect(list.world.latest).toHaveLength(5);
     expect(list.articles.items[0]).toEqual({
       id: 11,
       title: '제목 11',
@@ -242,7 +246,7 @@ describe('NEWS-ADDICT-2 ■4 — 칸의 수와 펼친 목록의 건수', () => {
     expect(rules).not.toMatch(/Date\.now|new Date\(/);
     const js = read('assets', 'home', 'home.js');
     expect(js).toContain("api('/articles/today-list')");
-    expect(js).toContain('<button type="button" class="tile tileBtn"');
+    expect(js).toContain('<button type="button" class="todayBtn"');
     expect(js).toContain('aria-expanded="false" aria-controls="todayPanel"');
     expect(js).toContain('id="todayPanel" role="region"');
     for (const page of [
