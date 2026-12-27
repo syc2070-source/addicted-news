@@ -1,6 +1,6 @@
 // backend/src/articles/articles.controller.ts
 import { Controller, Get, NotFoundException, Param, Query } from '@nestjs/common';
-import { ArticlesService, parseKind, parseTier } from './articles.service';
+import { ArticlesService, parseForeign, parseKind, parseTier } from './articles.service';
 import { parseGroup } from './cluster_view';
 import { parseDays } from './country_view';
 
@@ -71,8 +71,9 @@ export class ArticlesController {
     @Query('kind') kind?: string,
     @Query('tier') tier?: string,
     @Query('group') group?: string,
+    @Query('foreign') foreign?: string,
   ) {
-    return this.articlesService.getByCategory(key, Number(limit) || 20, parseKind(kind), parseTier(tier), parseGroup(group));
+    return this.articlesService.getByCategory(key, Number(limit) || 20, parseKind(kind), parseTier(tier), parseGroup(group), parseForeign(foreign));
   }
 
   // 카테고리별 기사 (페이징)
@@ -115,6 +116,7 @@ export class ArticlesController {
     @Query('kind') kind?: string,
     @Query('tier') tier?: string,
     @Query('group') group?: string,
+    @Query('foreign') foreign?: string,
   ) {
     return this.articlesService.getLatestPaged(
       Number(page) || 1,
@@ -122,6 +124,7 @@ export class ArticlesController {
       parseKind(kind),
       parseTier(tier),
       parseGroup(group),
+      parseForeign(foreign),
     );
   }
 

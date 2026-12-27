@@ -206,7 +206,7 @@
     }).join('') + '</div>';
   }
 
-  // 분야별 기사(ADDICT-4 ■3): 분야 이름은 자료의 이름 그대로(더 보기 = 그 분야 페이지).
+  // 분야별 기사(ADDICT-4 ■3 · ADDICT-6 ■5: 국내 매체만 · 전국 사안 먼저): 분야 이름은 자료의 이름 그대로(더 보기 = 그 분야 페이지).
   var FIELDS = [
     ['policy', '중독정책'], ['alcohol', '알코올·약물중독'], ['gambling', '도박중독'], ['game', '게임·디지털중독'], ['issue', '중독사회와 회복'],
   ];
@@ -346,8 +346,8 @@
       api('/articles/top'),
       api('/articles/today-counts'),
       api('/articles/latest-paged?kind=broadcast&limit=100&page=1&group=none'),
-      Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=20'); })),
-      api('/articles/latest-paged?limit=60&page=1'),
+      Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=40&foreign=0'); })),
+      api('/articles/latest-paged?limit=60&page=1&foreign=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
       api('/articles/today-list'),
       api('/articles/countries?days=90'),

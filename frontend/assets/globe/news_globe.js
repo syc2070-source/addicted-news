@@ -1,13 +1,13 @@
 // NEWS-ADDICT-5 ■3 — 기사가 있는 나라를 칠하는 지구본. 그리는 코드는 addict-globe.mjs(중독사회 정본 그대로 · 고치지 않는다).
 //  · 색 = 기사 수 다섯 단. 금은 한국을 빼고 정하고, 한국은 늘 가장 짙은 색(범례에 한국의 수를 따로 적는다).
+//  · 기사가 없는 나라는 무늬 없이 옅은 바탕색 하나(ADDICT-6 ■2) — 그리는 코드는 값이 없는 나라에 빗금을 치므로, 「기사 없음」도 갈래 하나로 넘긴다.
 //  · 나라를 누르면 주소로 가지 않고 onPick(iso3) 을 부른다. 터치도 한 번 누르면 바로 고른다.
 //  · 무거운 것(그리는 코드 · 나라 모양 · 작은 나라 점)은 상자가 화면 가까이 왔을 때만 받는다.
 (function () {
   'use strict';
-  var V = 'addict5';
+  var V = 'addict6';
   var DIR = '/assets/globe/';
   var HOME = 'KOR';
-  var EMPTY = 'repeating-linear-gradient(135deg, #e6e1d5 0 3px, #b9b2a1 3px 4px)';
   // 모양 자료의 이름 가운데 화면에서 달리 쓰는 것(backend country_names.ts 와 같다)
   var NAMES = {
     KOR: '한국', CHN: '중국', TWN: '대만', PRK: '북한', TUR: '튀르키예', AUS: '호주', NCL: '뉴칼레도니아', COD: '콩고민주공화국', COG: '콩고공화국',
@@ -48,7 +48,7 @@
     };
   }
 
-  function drawLegend(box, p, L) {
+  function drawLegend(box, p) {
     box.textContent = '';
     var item = function (bg, text) {
       var it = el('span', 'ngKey');
@@ -60,7 +60,6 @@
     };
     p.bins.forEach(function (b) { item(b.color, b.lo === b.hi ? b.lo.toLocaleString() + '건' : b.lo.toLocaleString() + ' – ' + b.hi.toLocaleString() + '건'); });
     if (p.home) item(p.dark, NAMES[HOME] + ' ' + p.home.toLocaleString() + '건');
-    item(EMPTY, L.noData);
   }
 
   function build(box, opts, parts, state) {
@@ -96,15 +95,16 @@
 
     state.paint = function (counts) {
       var p = paint(counts, mod);
-      var values = {}, cats = {};
+      var values = {}, cats = { none: { value: 'none', label: L.noData, color: mod.COLORS.land } };
+      shapes.countries.concat(points).forEach(function (c) { values[c.iso3] = 'none'; });
       counts.forEach(function (c) {
         // 같은 수라도 한국은 색이 다를 수 있다 → 열쇠에 나라를 넣는다
         var k = c.iso3 === HOME ? HOME : String(c.count);
         values[c.iso3] = k;
         cats[k] = { value: k, label: '기사 ' + c.count.toLocaleString() + '건', color: p.colorOf(c.iso3, c.count) };
       });
-      globe.setData({ title: '', values: values, categories: Object.keys(cats).length ? Object.keys(cats).map(function (k) { return cats[k]; }) : [{ value: '-', label: '-', color: '#fff' }] });
-      drawLegend(legend, p, L);
+      globe.setData({ title: '', values: values, categories: Object.keys(cats).map(function (k) { return cats[k]; }) });
+      drawLegend(legend, p);
       box.setAttribute('data-painted', String(counts.length));
     };
     state.turn = function (iso3) {

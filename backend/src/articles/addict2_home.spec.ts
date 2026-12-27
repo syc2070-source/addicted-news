@@ -277,9 +277,9 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
     typeof R.globeIndex
   >;
 
-  it('그리는 코드와 나라 모양은 정본을 그대로 베낀 것이다(중독사회 origin/main a6330e3 · ADDICT-3 에서 다시 가져옴 · 고치면 이 시험이 깨진다)', () => {
+  it('그리는 코드와 나라 모양은 정본을 그대로 베낀 것이다(중독사회 origin/main 7f82dbb · ADDICT-6 에서 다시 가져옴 · 고치면 이 시험이 깨진다)', () => {
     expect(sha('assets', 'globe', 'addict-globe.mjs')).toBe(
-      '8174c99f05840e6756a2225d800e7f96d502dcfff6c0092e63852b4035a9c03d',
+      '0e190fce57c5d1a969fe458f05c161a305e0680585ac63b68c84254488f28968',
     );
     expect(sha('assets', 'globe', 'ne110m-countries.json')).toBe(
       '5fac0ea1d0536e753648d1b148e7f53b894717606d2e202597e3b64c5fd8d37c',

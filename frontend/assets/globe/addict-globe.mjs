@@ -21,11 +21,14 @@
  *     onPick: (iso3) => {},                    // 주면 주소로 가는 대신 이것을 부른다
  *     labels: { aria, noData, partial, partialNote, open }, // 화면 글(번역은 부르는 쪽이) · partialNote = 범위 글이 없을 때 안내 칸에 적는 풀이
  *     scopeText: (scope) => scope,             // 「일부만 잰 값」 옆에 적을 범위 글(빈 글이면 적지 않는다)
+ *     scopeBrief: (scope) => '네바다주',        // 없어도 된다 — 올려 보기에서 「일부만 잰 값」 옆에 적을 짧은 범위 글
  *     center: [127.8, 36],                     // 처음 보는 곳 [경도, 위도] — 기본은 한국이 가운데
  *     maxWidth: 560,                           // 지구본의 가장 큰 너비(px)
  *   });
  *   globe.setData({ title, unit, note, valueLabel, values: { KOR: 12.3, USA: [8.1, 2022], GBR: [3, 2025, '범위 글'] } });
  *     valueLabel(없어도 된다): 이름 옆에 값을 적는 틀 — '지표 {v}개' 처럼 {v} 자리에 값이 들어간다. 없으면 「값 단위」.
+ *     notes(없어도 된다): { USA: { label: '주마다 다르다', text: '풀이', year: 2016 } } — 값은 없고 까닭만 있는 나라.
+ *       칠은 「값 없음」 무늬 그대로 두고, 올려 보기와 안내 칸에 「값 없음」 대신 label(해)과 text 를 적는다.
  *   globe.destroy();
  *
  * 값 칸: 수 · [수, 해] · [수, 해, 범위 글]. 범위 글이 있으면 그 값은 「일부만 잰 값」(주 하나 · 업종 하나 등)이다.
@@ -219,6 +222,7 @@ export function createGlobe(container, options) {
   const linkable = opt.linkable ?? (() => true);
   const format = opt.format ?? ((n) => n.toLocaleString(opt.locale));
   const scopeText = opt.scopeText ?? ((s) => s);
+  const scopeBrief = opt.scopeBrief ?? (() => '');
   let lon0 = opt.center?.[0] ?? 127.8;
   let lat0 = opt.center?.[1] ?? 36;
   let data = null;
@@ -465,6 +469,9 @@ export function createGlobe(container, options) {
     return best;
   }
 
+  /** 값은 없고 까닭만 있는 나라의 글(setData 의 notes) — 없으면 null */
+  const noteOf = (country) => (data && !valueOf(country) && data.notes?.[country.iso3]) || null;
+
   /** 「이름 · 값 단위 (해)」 또는 「이름 · 값 없음」 */
   function lineOf(country) {
     const v = valueOf(country);
@@ -478,7 +485,9 @@ export function createGlobe(container, options) {
           : data.valueLabel
             ? data.valueLabel.replace('{v}', format(v.value))
             : `${format(v.value)}${data.unit ? ` ${data.unit}` : ''}`);
-      text += v ? ` · ${shown}${v.year ? ` (${v.year})` : ''}` : ` · ${labels.noData}`;
+      const none = noteOf(country) ?? { label: labels.noData };
+      const year = v ? v.year : none.year;
+      text += ` · ${v ? shown : none.label}${year ? ` (${year})` : ''}`;
     }
     return text;
   }
@@ -489,7 +498,10 @@ export function createGlobe(container, options) {
       return;
     }
     const v = valueOf(country);
-    tip.textContent = lineOf(country) + (v?.scope ? ` · ${labels.partial}` : '');
+    const brief = v?.scope ? scopeBrief(v.scope) : '';
+    tip.textContent = lineOf(country) + (v?.scope ? ` · ${labels.partial}${brief ? ` · ${brief}` : ''}` : '');
+    const why = noteOf(country)?.text;
+    if (why) tip.append(el('div', 'margin-top:2px;opacity:.9;', why));
     tip.style.display = 'block';
     tip.style.left = `${Math.max(70, Math.min(size - 70, px))}px`;
     tip.style.top = `${py}px`;
@@ -501,12 +513,14 @@ export function createGlobe(container, options) {
     if (!selected) return;
     const v = valueOf(selected);
     info.append(el('strong', 'font-weight:600;', lineOf(selected)));
+    const why = noteOf(selected)?.text;
+    if (why) info.append(el('div', 'margin-top:2px;', why));
     if (v?.scope) {
       const extra = scopeText(v.scope);
       info.append(
         el(
           'div',
-          `margin-top:2px;padding:4px 8px;border-left:3px solid ${COLORS.hover};background:rgba(194,112,61,.1);`,
+          `margin-top:2px;padding:4px 8px;border-left:3px solid ${COLORS.hover};background:rgba(194,112,61,.1);white-space:pre-line;`,
           extra ? `${labels.partial} · ${extra}` : (labels.partialNote ?? labels.partial),
         ),
       );
@@ -664,7 +678,7 @@ export function createGlobe(container, options) {
   drawLegend();
 
   return {
-    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] | [수, 해, 범위 글] }, categories? } · null 이면 칠 없음 */
+    /** 값으로 칠하기 — { title, unit, note, values: { ISO3: 수 | [수, 해] | [수, 해, 범위 글] }, categories?, notes? } · null 이면 칠 없음 */
     setData(next) {
       data = next && next.values ? next : null;
       cats =

@@ -414,9 +414,9 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
     }
   });
 
-  it('그리는 코드 · 나라 모양 · 작은 나라의 점은 정본 그대로다(중독사회 origin/main a6330e3)', () => {
+  it('그리는 코드 · 나라 모양 · 작은 나라의 점은 정본 그대로다(중독사회 origin/main 7f82dbb)', () => {
     expect(sha('assets', 'globe', 'addict-globe.mjs')).toBe(
-      '8174c99f05840e6756a2225d800e7f96d502dcfff6c0092e63852b4035a9c03d',
+      '0e190fce57c5d1a969fe458f05c161a305e0680585ac63b68c84254488f28968',
     );
     expect(sha('assets', 'globe', 'small-countries.json')).toBe(
       '8e414625e4d5c55ea746b9566d5cdcd7c04f0169205cf16eb3a721e2e11a9984',

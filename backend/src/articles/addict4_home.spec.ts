@@ -120,8 +120,8 @@ describe('NEWS-ADDICT-4 ■3 — 분야별 기사', () => {
       ],
       [a(100, '2026-12-26', { clusterId: '9' })], today, 3,
     );
-    expect(r.fields.map((f: any) => f.rows.map((x: any) => x.id))).toEqual([[2, 3, 4], [7, 6, 8]]);
-    expect(H.pickWorld([a(7, '2026-12-23', { isForeign: true }), a(9, '2026-12-22', { isForeign: true }), a(2, '2026-12-25')], [], r.seen, 6).map((x: any) => x.id)).toEqual([9]);
+    expect(r.fields.map((f: any) => f.rows.map((x: any) => x.id))).toEqual([[2, 3, 4], [6, 8]]); // 7(해외 매체)은 오르지 않는다(ADDICT-6 ■5)
+    expect(H.pickWorld([a(7, '2026-12-23', { isForeign: true }), a(9, '2026-12-22', { isForeign: true, source: '다른 매체' }), a(2, '2026-12-25')], [], r.seen, 6).map((x: any) => x.id)).toEqual([7, 9]);
   });
 
   it('최근 7일(오늘 포함)에 새 기사가 없으면 빈 칸 표시 · 주요 뉴스뿐이면 그것을 보인다 · 못 읽었으면 따로', () => {
@@ -136,7 +136,7 @@ describe('NEWS-ADDICT-4 ■3 — 분야별 기사', () => {
   it('대문의 분야 이름 = 설정의 분야 이름 · 없을 때의 글', () => {
     const js = read('assets', 'home', 'home.js');
     for (const c of fieldProfile().categories.list) expect(js).toContain(`'${c}'`);
-    expect(JSON.parse(read('messages', 'ko.json')).fields.quiet).toBe('최근 7일 새 기사 없음');
+    expect(JSON.parse(read('messages', 'ko.json')).fields.quiet).toBe('최근 7일 새 국내 기사 없음');
   });
 });
 

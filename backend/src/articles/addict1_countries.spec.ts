@@ -343,9 +343,9 @@ describe('NEWS-ADDICT-1 ■5 — 접어 둔 통계 화면(NEWS-ADDICT-5 ■3 ㄱ
     };
     expect(pv.nav.countries).toBeUndefined();
     // home.js 를 바꿨으므로 부르는 쪽의 ?v= 도 올렸다(하루 기억)
-    expect(read('index.html')).toContain('/assets/home/home.js?v=addict5');
+    expect(read('index.html')).toContain('/assets/home/home.js?v=addict6');
     expect(read('preview/home/index.html')).toContain(
-      '/assets/home/home.js?v=addict5',
+      '/assets/home/home.js?v=addict6',
     );
   });
 

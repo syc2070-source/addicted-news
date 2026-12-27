@@ -19,7 +19,8 @@ import { fieldProfile, topicTitleWords } from '../crawler/field_profile';
 import { ClusterInfo, clusterDocs, clusterRules, docTs, leadOf, paraOf, pickRepresentative } from '../crawler/event_cluster';
 import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWeighted, repeatedTerms, shownId, visibleSql } from './cluster_view';
 import { isTopSummaryOk } from '../crawler/summary_widget';
-import { scaleOf } from '../crawler/article_scale';
+import { ScaleValue, groupScale, scaleOf } from '../crawler/article_scale';
+import { shownSummary } from './shown_summary';
 import { EpisodeInfo, episodeOf } from '../crawler/episode_key';
 import { COUNTRY_KO } from '../crawler/country_names';
 import { CountryRow, countryCounts, countryPage, countryRows, fieldMatcher, sinceDay } from './country_view';
@@ -41,6 +42,11 @@ export type ArticleKind = 'article' | 'broadcast';
 
 export function parseKind(value?: string): ArticleKind {
   return value === 'broadcast' ? 'broadcast' : 'article';
+}
+
+/** 매체 고르기(NEWS-ADDICT-6): ?foreign=0 국내 매체만 · ?foreign=1 해외 매체만 · 그 밖은 모두. */
+export function parseForeign(value?: string): boolean | undefined {
+  return value === '1' ? true : value === '0' ? false : undefined;
 }
 
 /** 관문 층: 기본 publish, 보관은 ?tier=archive 로만(NEWS-Q2 ■6). */
@@ -114,6 +120,8 @@ type Decorated = Article & {
   publishedTs: Date | null;
   sourceGrade: string | null;
   isFresh: boolean;
+  /** NEWS-ADDICT-6 ■4 ■5: 사안의 크기(값이 없으면 null) — 대문이 고르는 데 쓴다 */
+  scale: ScaleValue | null;
   clusterId?: string | null;
   clusterSize?: number;
   representative?: boolean;
@@ -284,16 +292,17 @@ export class ArticlesService implements OnModuleInit {
   /** 응답에 publishedTs·sourceGrade(열 있을 때)·isFresh 칸을 붙인다. */
   private async decorate<T extends Article>(items: T[]): Promise<Decorated[]> {
     const hours = fieldProfile().freshness_hours;
-    const extra = new Map<number, { ts: Date | null; grade: string | null }>();
-    if ((this.flags.publishedTs || this.flags.sourceGrade) && items.length) {
+    const extra = new Map<number, { ts: Date | null; grade: string | null; scale: ScaleValue | null }>();
+    if ((this.flags.publishedTs || this.flags.sourceGrade || this.flags.urlResolve) && items.length) {
       try {
-        const rows: Array<{ id: number; published_ts: Date | null; source_grade: string | null }> = await this.articleRepo.query(
+        const rows: Array<{ id: number; published_ts: Date | null; source_grade: string | null; scale: string | null }> = await this.articleRepo.query(
           `SELECT id, ${this.flags.publishedTs ? 'published_ts' : 'NULL AS published_ts'},
-                  ${this.flags.sourceGrade ? 'source_grade' : 'NULL AS source_grade'}
+                  ${this.flags.sourceGrade ? 'source_grade' : 'NULL AS source_grade'},
+                  ${this.flags.urlResolve ? `url_resolve->'scale'->>'v' AS scale` : 'NULL AS scale'}
              FROM articles WHERE id = ANY($1::int[])`,
           [items.map((a) => a.id)],
         );
-        for (const r of rows) extra.set(Number(r.id), { ts: r.published_ts, grade: r.source_grade });
+        for (const r of rows) extra.set(Number(r.id), { ts: r.published_ts, grade: r.source_grade, scale: scaleOf(r.scale)?.v ?? null });
       } catch (e) {
         this.logger.warn(`published_ts·source_grade 읽기 실패(날짜로 대신): ${(e as Error).message}`);
       }
@@ -301,7 +310,12 @@ export class ArticlesService implements OnModuleInit {
     return items.map((a) => {
       const x = extra.get(a.id);
       const p = x?.ts ?? null;
-      return Object.assign(a, { publishedTs: p, sourceGrade: x?.grade ?? null, isFresh: isFresh(p, a.publishedAt, hours) });
+      // NEWS-ADDICT-6 ■3: 원문이 잘렸다는 마지막 문장은 보일 때 뺀다(저장된 글은 그대로)
+      const summary = shownSummary(a.summary);
+      return Object.assign(a, {
+        summary, teaser: a.teaser && summary !== a.summary ? summary.replace(/\s+/g, ' ').slice(0, 220) || null : a.teaser,
+        publishedTs: p, sourceGrade: x?.grade ?? null, isFresh: isFresh(p, a.publishedAt, hours), scale: x?.scale ?? null,
+      });
     });
   }
 
@@ -317,6 +331,8 @@ export class ArticlesService implements OnModuleInit {
       const info = st.index.get(a.id);
       a.clusterId = info && info.size > 1 ? info.clusterId : null;
       a.clusterSize = info?.size || 1;
+      // 같은 소식의 둘째 기사부터는 제 값이 없다 → 묶음의 값을 따른다
+      if (info && info.size > 1) a.scale = groupScale(info.memberIds.map((id) => st.light.get(id)?.scale)) ?? a.scale;
       a.representative = !info || info.size < 2 || info.representativeId === a.id;
     }
     return items;
@@ -592,8 +608,8 @@ export class ArticlesService implements OnModuleInit {
   }
 
   // 카테고리별 기사
-  async getByCategory(slug: string, limit: number, kind: ArticleKind = 'article', tier: ArticleTier = 'publish', group: GroupMode = 'cluster') {
-    const where = this.where({ category: categoryKeyFor(slug) }, kind, tier);
+  async getByCategory(slug: string, limit: number, kind: ArticleKind = 'article', tier: ArticleTier = 'publish', group: GroupMode = 'cluster', foreign?: boolean) {
+    const where = this.where({ category: categoryKeyFor(slug), ...(foreign === undefined ? {} : { isForeign: foreign }) }, kind, tier);
     if (this.grouping(kind, tier, group)) return (await this.groupedPage(where, 1, limit)).items;
     return (await this.plainList(where, limit)).items;
   }
@@ -626,8 +642,8 @@ export class ArticlesService implements OnModuleInit {
   }
 
   // 최신 기사 (페이징) — 기본 묶음 단위(group=cluster) · group=none 은 옛 꼴(랩·Statory 입구)
-  async getLatestPaged(page: number, limit: number, kind: ArticleKind = 'article', tier: ArticleTier = 'publish', group: GroupMode = 'cluster') {
-    const where = this.where({}, kind, tier);
+  async getLatestPaged(page: number, limit: number, kind: ArticleKind = 'article', tier: ArticleTier = 'publish', group: GroupMode = 'cluster', foreign?: boolean) {
+    const where = this.where(foreign === undefined ? {} : { isForeign: foreign }, kind, tier);
     const grouped = this.grouping(kind, tier, group);
     const r = grouped ? await this.groupedPage(where, page, limit) : await this.plainList(where, limit, (page - 1) * limit);
     const { items, total } = r;
