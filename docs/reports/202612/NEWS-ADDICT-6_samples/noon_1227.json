@@ -1,0 +1,1256 @@
+[
+ {
+  "id": 9222,
+  "outlet": "shinailbo.co.kr",
+  "source": "신아일보",
+  "title": "영월경찰서·강원랜드 산림힐링재단, 마음건강·청소년 중독 예방 협력 - 신아일보",
+  "tier": "publish",
+  "foreign": false,
+  "scale": "notice",
+  "countries": [
+   "KOR"
+  ]
+ },
+ {
+  "id": 9226,
+  "outlet": "ruralradio.com",
+  "source": "Rural Radio Network",
+  "title": "힐거스 법무장관, 오피오이드 위기 관련 새클러 가문과 합의 최종 확정",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9225,
+  "outlet": "imaeil.com",
+  "source": "매일신문",
+  "title": "담배 끊는게 다가 아닙니다…아토피 아이 피부 뚫고 `니코틴 침투`, 왜? [매일비타민] - 매일신문",
+  "tier": "publish",
+  "foreign": false,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9227,
+  "outlet": "chicagotribune.com",
+  "source": "Chicago Tribune",
+  "title": "오크파크-리버포레스트 고교, 화장실 전자담배 단속 방안 논의",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9229,
+  "outlet": "geneonline.com",
+  "source": "GeneOnline",
+  "title": "레드팜 드러그, 데일리메드에 날록손 염산염 비강 스프레이 공식 제품 정보 갱신",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9228,
+  "outlet": "nltimes.nl",
+  "source": "NL Times",
+  "title": "네덜란드 청소년, 베이핑 끊으려 전문 도움 요청 역대 최다",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "NLD"
+  ]
+ },
+ {
+  "id": 9232,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "헌팅턴 오피오이드 항소, 마지막 유통사 센코라 겨냥: 2026년 12월 20일 모닝 라운드업",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9231,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "실로시빈 재조정, 승인된 제품에만 적용될 수도: 2026년 12월 23일 모닝 라운드업",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9236,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "전직 군인, 크리스마스에 재향군인 지원의 절실한 필요성을 전하다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9235,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "미국 10대 과다복용 사망 2022~2024년 38.8% 감소…FDA, 자일라진 검사 첫 승인(12월 19일 모닝 라운드업)",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA",
+   "AUS"
+  ]
+ },
+ {
+  "id": 9237,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "‘그 어려운 시간’에 처한 사람들을 위한 새 지원",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9238,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "영국 ACMD, 민간 처방 대마 의약품이 불법 대마보다 더 위험할 수 있다고 경고",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9242,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "영국 맨체스터 HMP 교도소 수감자 5명 중 2명, 약물 검사서 양성 반응",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9243,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "VIA, 머턴 서비스 CQC '양호(Good)' 등급 획득",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9245,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "WHO \"대마 연기는 인체에 발암 가능성\"",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": []
+ },
+ {
+  "id": 9248,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "잉글랜드 여성 수형자 3분의 2 “가정폭력이 범죄에 영향”",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9249,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "GSTHR \"담배 위해 감소의 전 세계적 잠재력은 가격 접근성에 달려 있다\"",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": []
+ },
+ {
+  "id": 9247,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "체인지 그로우 라이브 연례보고서, 더 이른 시점의 지원 접근을 조명",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9250,
+  "outlet": "ias",
+  "source": "Institute of Alcohol Studies",
+  "title": "알코올 관련 간질환 사망 여전히 높아… 상당수는 최근 입원 치료 없이 사망",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9251,
+  "outlet": "ias",
+  "source": "Institute of Alcohol Studies",
+  "title": "무알코올·저알코올 음료와 알코올 피해 감소: 인구 전체의 해법이 아닌 표적 도구",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9253,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "획기적 동료 주도 날록손 프로그램, 배린니 교도소에서 5주년",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9254,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "돈을 아끼는 일이 우리의 생명을 대가로 해서는 안 된다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9255,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "에든버러, 안전한 약물 소비 시설 추진 계획",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9256,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "스코틀랜드 첫 약물 검사 서비스 개소",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9257,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "SDF, 안전한 흡입 장비에 대한 견해 제시",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9258,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "RADAR 보고서 – 스코틀랜드 약물포럼 성명",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9259,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "스코틀랜드, 알코올 관련 사망 연례 통계 보고서 발표",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9260,
+  "outlet": "uk_acmd",
+  "source": "Advisory Council on the Misuse of Drugs",
+  "title": "연구: 청소년 대상 예방 개입",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9261,
+  "outlet": "uk_acmd",
+  "source": "Advisory Council on the Misuse of Drugs",
+  "title": "기업 보고서: LGBT+ 커뮤니티의 약물 사용과 켐섹스",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9262,
+  "outlet": "uk_acmd",
+  "source": "Advisory Council on the Misuse of Drugs",
+  "title": "기관 보고서: ACMD 위원 이해관계 등록부",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9263,
+  "outlet": "uk_acmd",
+  "source": "Advisory Council on the Misuse of Drugs",
+  "title": "연구: 소수민족 집단의 약물 사용 — 검토 및 권고",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9265,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "미국 프로스포츠 리그, 대중과 선수들에게 도박중독을 밀어붙이고 있다 | 하워드 브라이언트",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9266,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "전 NBA 선수 말릭 비즐리, 승부조작 사건 유죄 인정 후 실형 위기",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9264,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "영국, 무허가 도박업체의 프리미어리그 구단 후원 금지",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9267,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "MLB 스타 에마누엘 클라세, 도박업자와 공모해 고의 투구 혐의로 유죄",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9268,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "NBA에서 영구 제명된 존테이 포터 \"5억 달러 베팅, 리그도 내 문제 알고 있었다\"",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9269,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "스포츠 영웅과 도박 광고판 사이의 경계가 빠르게 사라지고 있다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9270,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "영국 도박 피해 전문가 프로필, 불법 온라인 카지노 홍보에 도용돼",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9271,
+  "outlet": "theguardian_gambling",
+  "source": "The Guardian",
+  "title": "드래프트킹스 등 베팅 업체들, 부모에 자녀와 도박 논의 촉구하면서 청소년 베팅 증가엔 책임 부인",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9272,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "엘 차포를 무너뜨린 남자: \"마약 문제는 체포로는 절대 해결할 수 없다\"",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA",
+   "MEX"
+  ]
+ },
+ {
+  "id": 9273,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "캘리포니아 도시 관리, 대마 경쟁 관련 소송에서 마약·성 뇌물 의혹 제기돼",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9275,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "치명적인 결합: 코카인과 술을 함께 쓰는 것에 대해 캠페인 활동가들이 경고하는 이유",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9276,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "미국 규제당국, 과다투여 사망 늘자 크라톰에 주목",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9277,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "DEA, 뉴멕시코 잠복수사서 펜타닐 140만 정 유입 허용 의혹",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9278,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "오피오이드 과다복용 사망 감소하는 가운데 자극제 과다복용 증가, 치료는 더 복잡",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9283,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "아일랜드 마약 정책의 밀고 당김",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "IRL"
+  ]
+ },
+ {
+  "id": 9284,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "비닐봉지에서 브랜딩까지: ADE 10년간 마약 포장의 변화",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "NLD"
+  ]
+ },
+ {
+  "id": 9285,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "미국의 약물과 장애: 지원에서 배제되다",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9286,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "두 모델, 같은 질문: 네덜란드와 카탈루냐의 대마 접근 방식",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "NLD",
+   "ESP"
+  ]
+ },
+ {
+  "id": 9287,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "말레이시아에서 NGO를 옥죄는 것이 마약과의 전쟁을 이기게 하지는 못한다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "MYS"
+  ]
+ },
+ {
+  "id": 9288,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "험난한 싸움: 북아일랜드에서 해악감소 정책을 지키기 위한 노력",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9291,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "신앙 기반 중독 회복 시설, 연방 지원 드물어…케네디 주니어, 지원 확대 추진",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9292,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "담배업계의 최신 제품 '향 첨가 니코틴 정제', 공중보건 옹호단체 우려 커져",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": []
+ },
+ {
+  "id": 9293,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "메데토미딘의 극심한 금단에 관한 중독학회 새 지침",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9294,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "크라톰, 대부분의 사람이 들어본 적 없다는데… 무엇이고 누가 쓰나",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9295,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "STAT+: 원격의료, 중독 치료용 오프라벨 GLP-1 처방으로 FDA 승인을 앞지르다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9296,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "청소년·청년의 중독 치료제 접근성은 개선됐지만, 치료 유지율은 오히려 나빠져",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9297,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "전문가들 \"크라톰·7-OH 규제 필요\"…구체적 방식은 이견",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9298,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "미국 중독 치료 클리너, 크라톰·7-OH 금단 사례 증가",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9299,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "레놀즈, FDA 미승인 과일맛 신제품 베이프 판매",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9300,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "약물 과다복용 사망은 왜 줄어드는가",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA",
+   "GBR",
+   "CAN"
+  ]
+ },
+ {
+  "id": 9301,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "한 주가 셰리프에게 오피오이드 합의금의 20%를 배정했다…그 돈의 행방을 추적했다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9304,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "백악관, 헴프 금지 연기 약속 뒤집어… “의회는 12월 11일 시행 지켜야”",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9305,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "SAM, 노스캐롤라이나주 대마초 자문위원회에 발언 기회 요청",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9303,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "미국 연방정부의 취하게 하는 헴 THC 제품 금지 발효",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9306,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "SAM Action 대표 셰이벗, 8번 문항 관련 \"이것은 시작에 불과\"",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9307,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "SAM, 마리화나 우편 발송 금지 유지 촉구한 랭크퍼드·버드 상원의원에 지지 표명",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9308,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "SAM과 3개 주, DEA 행정판사에 GAO 보고서 증거 채택 요청…FDA·DEA에 약물 스케줄 지정 서면 정책 없어",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9309,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "케빈 사벳, 사우스다코타주 의원들에 “의료용 마리화나가 오락용으로 변해선 안 돼”",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9310,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "SAM, 납세자 부담 메디케어의 THC 제품 지급 중단 촉구하며 항소",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9311,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "연방 감시기관 보고서 후 마리화나 재분류 절차 중단",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9312,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "헴프 THC 금지는 여전히 법…SAM, 12월 11일 시행 확실히 하겠다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9314,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "미국 문제도박협의회(NCPG), 이사회에 마이클 시안드라·페드로 로메로 임명",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9315,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "미국립문제도박위원회, 청소년 도박 예방 정상회의에 주요 프로스포츠 리그 소집",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9316,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "미국 문제도박 전국협의회, 문제도박 예방 '애질리티 그랜트' 2026년 가을 수혜 5개 단체 발표",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9317,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "NCPG 'Too Young to Bet' 캠페인, 제6회 앤섬 어워드 사회적 영향력 부문 동상 수상",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9313,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "수상에 빛난 '책임 있게 선물하기' 및 '베팅하기엔 너무 어린' 캠페인, 2026년 참여 신기록",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9318,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "미국 문제도박협의회(NCPG), 찰스 H. 제퍼스 2세를 임시 사무총장으로 선임",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9319,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "집행되지 않은 도박문제 대응 기금, 경고 신호",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9320,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "미국 문제도박 전국위원회, 헤더 마우러 집행이사 사임 발표",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9321,
+  "outlet": "ncpg",
+  "source": "National Council on Problem Gambling",
+  "title": "예측시장: 피해 위험은 실재하며, 이를 줄이려는 의지도 실재한다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9322,
+  "outlet": "cdpc",
+  "source": "Canadian Drug Policy Coalition",
+  "title": "원칙적이고 실용적인 마약 정책이 캐나다를 트럼프의 미국과 차별화할 수 있다 – 카니 예산안은 미흡",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "CAN"
+  ]
+ },
+ {
+  "id": 9323,
+  "outlet": "cdpc",
+  "source": "Canadian Drug Policy Coalition",
+  "title": "캐나다 BC주 대법원, 마약법 조항 위헌 판결…DULF 공동 창립자 석방",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "CAN"
+  ]
+ },
+ {
+  "id": 9324,
+  "outlet": "cdpc",
+  "source": "Canadian Drug Policy Coalition",
+  "title": "독성 약물 위기는 노동 문제다",
+  "tier": "archive",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "CAN"
+  ]
+ },
+ {
+  "id": 9325,
+  "outlet": "뉴시스",
+  "source": "뉴시스",
+  "title": "마약 배달 의뢰자 협박하고 판매상 감금… 4천만원 뜯은 콜배달 일당 검거",
+  "tier": "archive",
+  "foreign": false,
+  "scale": "regional",
+  "countries": [
+   "KOR"
+  ]
+ },
+ {
+  "id": 9326,
+  "outlet": "한겨레",
+  "source": "한겨레",
+  "title": "마약 판매상 협박해 금품·마약 뜯은 콜기사 일당 체포",
+  "tier": "archive",
+  "foreign": false,
+  "scale": "regional",
+  "countries": [
+   "KOR"
+  ]
+ },
+ {
+  "id": 9223,
+  "outlet": "imnews.imbc.com",
+  "source": "MBC 뉴스",
+  "title": "약물 중독 위험 청소년, 불안·우울 더 커‥42%는 식욕억제제 경험 - MBC 뉴스",
+  "tier": "publish",
+  "foreign": false,
+  "scale": "notice",
+  "countries": [
+   "KOR"
+  ]
+ },
+ {
+  "id": 9224,
+  "outlet": "google-kr-drug",
+  "source": "news.sbs.co.kr",
+  "title": "약물 중독위험 청소년, 우울감 호소 많아…42% 식욕억제제 경험 - news.sbs.co.kr",
+  "tier": "publish",
+  "foreign": false,
+  "scale": null,
+  "countries": null
+ },
+ {
+  "id": 9230,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "연구: 알코올 관련 간질환 사망률 2021년 정점…12월 24일 모닝 라운드업",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9233,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "서밋 BHC, 거주형 중독 치료시설 2곳 폐쇄… 모닝 라운드업(2026년 12월 22일)",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9234,
+  "outlet": "the_fix",
+  "source": "The Fix",
+  "title": "미 상원, HHS 정신건강·약물사용 담당 차관보에 티모시 웨스트레이크 인준: 모닝 라운드업(2026년 12월 21일)",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA",
+   "AUS",
+   "CAN"
+  ]
+ },
+ {
+  "id": 9239,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "스코틀랜드 약물 사망 대응 '국가 미션' 최종 평가…예방·비오피오이드·다중 약물 사용에 과제 남아",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9240,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "학계, 스코틀랜드 약물 사망 긴급 대응 촉구",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "regional",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9241,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "기록 시작 이후 약물·알코올 치료 받는 성인 최다",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9244,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "EU 집행위, 신종 합성 오피오이드 '오르핀' 2종 규제 추진",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": []
+ },
+ {
+  "id": 9246,
+  "outlet": "ddn_magazine",
+  "source": "DDN Magazine",
+  "title": "잉글랜드 알코올 관련 입원, 역대 최고치 기록",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR"
+  ]
+ },
+ {
+  "id": 9252,
+  "outlet": "scottish_drugs_forum",
+  "source": "Scottish Drugs Forum",
+  "title": "스코틀랜드 마약포럼, 마약남용법(1971)에 대한 입장 밝혀",
+  "tier": "publish",
+  "foreign": true,
+  "scale": null,
+  "countries": null
+ },
+ {
+  "id": 9274,
+  "outlet": "theguardian_drugs",
+  "source": "The Guardian",
+  "title": "세계보건기구 \"대마초 흡연, 암을 유발할 가능성 있다\"",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": []
+ },
+ {
+  "id": 9279,
+  "outlet": "theguardian_alcohol",
+  "source": "The Guardian",
+  "title": "‘삶을 되찾는 것’: NHS가 시범 도입하는 알코올 중독 관리 프로그램의 성공 사례들",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "GBR",
+   "AUS"
+  ]
+ },
+ {
+  "id": 9280,
+  "outlet": "news_medical_addiction",
+  "source": "News-Medical",
+  "title": "제네바 대학병원, 중증 크랙 중독 환자에 감독하 코카인 투여 시범사업 추진",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "CHE"
+  ]
+ },
+ {
+  "id": 9281,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "스위스 코카인 베이프 시범사업은 어떻게 운영되나",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "notice",
+  "countries": [
+   "CHE"
+  ]
+ },
+ {
+  "id": 9282,
+  "outlet": "talking_drugs",
+  "source": "TalkingDrugs",
+  "title": "모리타니, 새 마약법으로 경찰 감시 권한 확대",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "MRT"
+  ]
+ },
+ {
+  "id": 9289,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "논평: 패트릭 J. 케네디, 정신건강 치료는 '사람이 나아지는지'로 측정해야",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9290,
+  "outlet": "stat_addiction",
+  "source": "STAT",
+  "title": "미국 의료 레지던트 필수 통증·중독 치료 교육 요건 폐지 추진",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ },
+ {
+  "id": 9302,
+  "outlet": "sam",
+  "source": "Smart Approaches to Marijuana",
+  "title": "미국 행정법판사, 대마의 스케줄 I 유지 권고",
+  "tier": "publish",
+  "foreign": true,
+  "scale": "national",
+  "countries": [
+   "USA"
+  ]
+ }
+]

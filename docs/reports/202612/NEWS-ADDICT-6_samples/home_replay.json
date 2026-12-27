@@ -1,0 +1,7852 @@
+[
+ {
+  "day": "2026-12-14",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8784,
+       "title": "사감위-성평등가족부-예방치유원, 청소년 도박 도박문제 대응 협력 논의",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8779,
+       "title": "구로구, 신도림역서 연말연시 금연·절주 캠페인 - 신아일보",
+       "source": "신아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": "8779",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-14"
+        }
+       ]
+      },
+      {
+       "id": 8777,
+       "title": "대입박람회서 청소년 마약 예방교육…수험생·학부모 대상 홍보관 운영 - 대한민국교육신문",
+       "source": "대한민국교육신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8774,
+       "title": "극미량 펜타닐·모르핀 실시간 탐지 반도체 센서 개발 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8743,
+       "title": "알코올 중독 징후가 있는 사람이 발견되면 즉시 해야 할 일 - Laodong.vn",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8709,
+       "title": "강남구중독관리통합지원센터, 청소년 약물 중독 예방 행사 개최 - 서울자치신문",
+       "source": "서울자치신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": "8635",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8773,
+       "title": "인터넷 중독 관련 용어 - oquefazercuritiba.com.br",
+       "source": "Google News (KR)",
+       "isForeign": true,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8783,
+       "title": "경남도박문제예방치유센터, 도박문제 회복을 위한 ‘정신건강 세미나’ 진행",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8782,
+       "title": "경기북부도박문제예방치유센터, 명지병원 한창우 교수 초청 하반기 정신건강세미나 개최",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8775,
+       "title": "마약대응 예산, 97억→119억… 중독자 치료·재활 넘어 사회복귀까지 지원[안전한 食·醫·藥, 국민건강 일군다] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": null,
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8788,
+     "title": "금연: 새로운 치료제가 아르헨티나에 도입돼 선택지 넓혀",
+     "source": "Infobae",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8753,
+     "title": "스마트폰 속 1조원대 불법 도박판, 국경 넘는 범죄 경제로 부상",
+     "source": "Google News (KR)",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8729,
+     "title": "멕시코, 부패 수사 관련 주지사들 계좌 동결 조치",
+     "source": "The Straits Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8719,
+     "title": "대마 유래 THC 금지 시행, 법정 다툼은 끝나지 않아: 2026년 12월 12일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8718,
+     "title": "EU, 최저 담뱃세 인상하고 전자담배·니코틴 파우치까지 과세 대상으로 확대 합의",
+     "source": "La Veu Lliure",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8717,
+     "title": "베트남, 2027년 7월부터 니코틴 파우치 '스누스' 금지",
+     "source": "Scandasia",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8713,
+       "title": "유럽연합(EU)은 담배 제품에 대한 최저세를 두 배 이상 인상했습니다. - Vietnam.vn",
+       "source": "Vietnam.vn",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8712,
+       "title": "EU, 전자담배 액상도 담배 소비세 지침에…2032년 공통 기준 1mL당 0.36유로 - 제민일보",
+       "source": "제민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8655,
+       "title": "'무니코틴' 액상 4개 중 1개꼴로 니코틴류 검출 - 세이프타임즈",
+       "source": "세이프타임즈",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8745,
+       "title": "살해당한 중국인 셰프가 약물 중독? 중국 강력 반발…여파 지속 - 이데일리",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8744,
+       "title": "“자동차계의 펜타닐”…美 하원, 중국車 2042년까지 판매 금지법 가결 - 중앙일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8603,
+       "title": "마약중독 집중치료관찰료 794.50점…시범수가 10종 산정기준 공개 - 고령자주택신문",
+       "source": "고령자주택신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-09",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      },
+      {
+       "id": 8768,
+       "title": "회원 10만명 모아 ‘1조4천억대 도박판’…불법 도박사이트 일당 덜미 - 동아일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      },
+      {
+       "id": 8261,
+       "title": "\"상급학교 가도 마약 절대 금물\"…서울교육청, 초·중·고 예방교육 - 머니투데이",
+       "source": "머니투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-03",
+       "clusterId": "8261",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-03"
+        },
+        {
+         "publishedAt": "2026-12-04"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8631,
+       "title": "관세청, 마약 밀수와 전면전 선포…여행자 불시검사 정례화｜퍼가기 - 동아일보",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-09",
+       "clusterId": "8631",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-09"
+        }
+       ]
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8788,
+     "title": "금연: 새로운 치료제가 아르헨티나에 도입돼 선택지 넓혀",
+     "source": "Infobae",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8753,
+     "title": "스마트폰 속 1조원대 불법 도박판, 국경 넘는 범죄 경제로 부상",
+     "source": "Google News (KR)",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8729,
+     "title": "멕시코, 부패 수사 관련 주지사들 계좌 동결 조치",
+     "source": "The Straits Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8719,
+     "title": "대마 유래 THC 금지 시행, 법정 다툼은 끝나지 않아: 2026년 12월 12일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8718,
+     "title": "EU, 최저 담뱃세 인상하고 전자담배·니코틴 파우치까지 과세 대상으로 확대 합의",
+     "source": "La Veu Lliure",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8717,
+     "title": "베트남, 2027년 7월부터 니코틴 파우치 '스누스' 금지",
+     "source": "Scandasia",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-15",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8810,
+       "title": "전남광주특별시교육청, 전남고서 등굣길 흡연예방 캠페인 - 전남교육통",
+       "source": "전남교육통",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8804,
+       "title": "광진구, ‘2026 서울시 금연사업 우수기관’ 선정…6개월 금연 성공률 3.8%p 상승 - 시정일보",
+       "source": "시정일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8804",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8809,
+       "title": "화순전남대병원 전남금연지원센터, 금연사업 우수기관 지정 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8774,
+       "title": "극미량 펜타닐·모르핀 실시간 탐지 반도체 센서 개발 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": "8774",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-14"
+        },
+        {
+         "publishedAt": "2026-12-14"
+        }
+       ]
+      },
+      {
+       "id": 8743,
+       "title": "알코올 중독 징후가 있는 사람이 발견되면 즉시 해야 할 일 - Laodong.vn",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8709,
+       "title": "강남구중독관리통합지원센터, 청소년 약물 중독 예방 행사 개최 - 서울자치신문",
+       "source": "서울자치신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": "8635",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8773,
+       "title": "인터넷 중독 관련 용어 - oquefazercuritiba.com.br",
+       "source": "Google News (KR)",
+       "isForeign": true,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8783,
+       "title": "경남도박문제예방치유센터, 도박문제 회복을 위한 ‘정신건강 세미나’ 진행",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8782,
+       "title": "경기북부도박문제예방치유센터, 명지병원 한창우 교수 초청 하반기 정신건강세미나 개최",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8775,
+       "title": "마약대응 예산, 97억→119억… 중독자 치료·재활 넘어 사회복귀까지 지원[안전한 食·醫·藥, 국민건강 일군다] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": null,
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8816,
+     "title": "뉴욕주, 고용주 대상 날록손 비치 의무화… '직장 내 아편계 길항제' 법 시행",
+     "source": "Yahoo",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8788,
+     "title": "금연: 새로운 치료제가 아르헨티나에 도입돼 선택지 넓혀",
+     "source": "Infobae",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8753,
+     "title": "스마트폰 속 1조원대 불법 도박판, 국경 넘는 범죄 경제로 부상",
+     "source": "Google News (KR)",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8729,
+     "title": "멕시코, 부패 수사 관련 주지사들 계좌 동결 조치",
+     "source": "The Straits Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8719,
+     "title": "대마 유래 THC 금지 시행, 법정 다툼은 끝나지 않아: 2026년 12월 12일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8718,
+     "title": "EU, 최저 담뱃세 인상하고 전자담배·니코틴 파우치까지 과세 대상으로 확대 합의",
+     "source": "La Veu Lliure",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8800,
+       "title": "[청소년 도박, 방치한 어른들] 4. 청소년 도박 막으려면…전문상담·치료 체계 필요 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8713,
+       "title": "유럽연합(EU)은 담배 제품에 대한 최저세를 두 배 이상 인상했습니다. - Vietnam.vn",
+       "source": "Vietnam.vn",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8712,
+       "title": "EU, 전자담배 액상도 담배 소비세 지침에…2032년 공통 기준 1mL당 0.36유로 - 제민일보",
+       "source": "제민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8745,
+       "title": "살해당한 중국인 셰프가 약물 중독? 중국 강력 반발…여파 지속 - 이데일리",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8744,
+       "title": "“자동차계의 펜타닐”…美 하원, 중국車 2042년까지 판매 금지법 가결 - 중앙일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8603,
+       "title": "마약중독 집중치료관찰료 794.50점…시범수가 10종 산정기준 공개 - 고령자주택신문",
+       "source": "고령자주택신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-09",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      },
+      {
+       "id": 8768,
+       "title": "회원 10만명 모아 ‘1조4천억대 도박판’…불법 도박사이트 일당 덜미 - 동아일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      },
+      {
+       "id": 8261,
+       "title": "\"상급학교 가도 마약 절대 금물\"…서울교육청, 초·중·고 예방교육 - 머니투데이",
+       "source": "머니투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-03",
+       "clusterId": "8261",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-03"
+        },
+        {
+         "publishedAt": "2026-12-04"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8631,
+       "title": "관세청, 마약 밀수와 전면전 선포…여행자 불시검사 정례화｜퍼가기 - 동아일보",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-09",
+       "clusterId": "8631",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-09"
+        }
+       ]
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8816,
+     "title": "뉴욕주, 고용주 대상 날록손 비치 의무화… '직장 내 아편계 길항제' 법 시행",
+     "source": "Yahoo",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8788,
+     "title": "금연: 새로운 치료제가 아르헨티나에 도입돼 선택지 넓혀",
+     "source": "Infobae",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8753,
+     "title": "스마트폰 속 1조원대 불법 도박판, 국경 넘는 범죄 경제로 부상",
+     "source": "Google News (KR)",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8729,
+     "title": "멕시코, 부패 수사 관련 주지사들 계좌 동결 조치",
+     "source": "The Straits Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-13",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8719,
+     "title": "대마 유래 THC 금지 시행, 법정 다툼은 끝나지 않아: 2026년 12월 12일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8718,
+     "title": "EU, 최저 담뱃세 인상하고 전자담배·니코틴 파우치까지 과세 대상으로 확대 합의",
+     "source": "La Veu Lliure",
+     "isForeign": true,
+     "publishedAt": "2026-12-12",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-16",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8847,
+       "title": "하동군 '경남 금연사업 우수기관상' - 하동신문",
+       "source": "하동신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8855,
+       "title": "이쑤시개·필름으로 진화하는 니코틴 제품…이성규 센터장 물질 중심 규제 필요 - 아주경제",
+       "source": "아주경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8804,
+       "title": "광진구, ‘2026 서울시 금연사업 우수기관’ 선정…6개월 금연 성공률 3.8%p 상승 - 시정일보",
+       "source": "시정일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8804",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        },
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8774,
+       "title": "극미량 펜타닐·모르핀 실시간 탐지 반도체 센서 개발 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": "8774",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-14"
+        },
+        {
+         "publishedAt": "2026-12-14"
+        },
+        {
+         "publishedAt": "2026-12-14"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8773,
+       "title": "인터넷 중독 관련 용어 - oquefazercuritiba.com.br",
+       "source": "Google News (KR)",
+       "isForeign": true,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8840,
+       "title": "경기함께한걸음센터·안양소년원, 마약류 중독 청소년 재활 협력 강화 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8783,
+       "title": "경남도박문제예방치유센터, 도박문제 회복을 위한 ‘정신건강 세미나’ 진행",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8868,
+     "title": "미네소타 위노나 루이사가에 무료 날록손 보관함 설치",
+     "source": "news8000.com",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8866,
+     "title": "톨레도-루커스카운티 보건국, 날록손 무료 배포 행사 개최",
+     "source": "WTVG",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8861,
+     "title": "노스다코타주, 펜타닐 관련 과다복용 사망 감소",
+     "source": "KFYR-TV",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8860,
+     "title": "퀘스넬, 여전히 브리티시컬럼비아주 오피오이드 위기의 중심에 자리해",
+     "source": "My Cariboo Now",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8859,
+     "title": "논평 | 크라톰은 위험하다, 오피오이드 위기의 교훈을 새겨야 한다",
+     "source": "The Washington Post",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8858,
+     "title": "'남자다움'에 대한 압박감, 문제도박 위험 높여…호주 연구",
+     "source": "UQ News",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8800,
+       "title": "[청소년 도박, 방치한 어른들] 4. 청소년 도박 막으려면…전문상담·치료 체계 필요 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8713,
+       "title": "유럽연합(EU)은 담배 제품에 대한 최저세를 두 배 이상 인상했습니다. - Vietnam.vn",
+       "source": "Vietnam.vn",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8712,
+       "title": "EU, 전자담배 액상도 담배 소비세 지침에…2032년 공통 기준 1mL당 0.36유로 - 제민일보",
+       "source": "제민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8746,
+       "title": "세계 마약공장으로 변해가는 아프리카 - 조선일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8740,
+       "title": "가수 박보람 사망원인 ‘급성알코올중독 추정’ 부검 결과 나와 - JTBC",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8745,
+       "title": "살해당한 중국인 셰프가 약물 중독? 중국 강력 반발…여파 지속 - 이데일리",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      },
+      {
+       "id": 8768,
+       "title": "회원 10만명 모아 ‘1조4천억대 도박판’…불법 도박사이트 일당 덜미 - 동아일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      },
+      {
+       "id": 8261,
+       "title": "\"상급학교 가도 마약 절대 금물\"…서울교육청, 초·중·고 예방교육 - 머니투데이",
+       "source": "머니투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-03",
+       "clusterId": "8261",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-03"
+        },
+        {
+         "publishedAt": "2026-12-04"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8861,
+     "title": "노스다코타주, 펜타닐 관련 과다복용 사망 감소",
+     "source": "KFYR-TV",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8860,
+     "title": "퀘스넬, 여전히 브리티시컬럼비아주 오피오이드 위기의 중심에 자리해",
+     "source": "My Cariboo Now",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8859,
+     "title": "논평 | 크라톰은 위험하다, 오피오이드 위기의 교훈을 새겨야 한다",
+     "source": "The Washington Post",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8863,
+     "title": "미 연방 법안, LA 사망 사례 계기로 응급실 펜타닐 검사 지침 추진",
+     "source": "Action News Now",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8816,
+     "title": "뉴욕주, 고용주 대상 날록손 비치 의무화… '직장 내 아편계 길항제' 법 시행",
+     "source": "Yahoo",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8788,
+     "title": "금연: 새로운 치료제가 아르헨티나에 도입돼 선택지 넓혀",
+     "source": "Infobae",
+     "isForeign": true,
+     "publishedAt": "2026-12-14",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-17",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8895,
+       "title": "[전자담배의 위험 ①] 필립모리스가 연 가열담배 시장, 검사 제품 104개 모두서 발암물질 - ABC뉴스",
+       "source": "ABC뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8877,
+       "title": "경기도, 청소년 마약류 중독 예방에 힘 모은다…관계기관 협력 강화 - 경기도뉴스포털",
+       "source": "경기도뉴스포털",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": "8877",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-16"
+        }
+       ]
+      },
+      {
+       "id": 8879,
+       "title": "남양주시, 청소년 중독예방을 위한 ‘도전 골든벨’ 운영 - 팩트저널",
+       "source": "팩트저널",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8774,
+       "title": "극미량 펜타닐·모르핀 실시간 탐지 반도체 센서 개발 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": "8774",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-14"
+        },
+        {
+         "publishedAt": "2026-12-14"
+        },
+        {
+         "publishedAt": "2026-12-14"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8773,
+       "title": "인터넷 중독 관련 용어 - oquefazercuritiba.com.br",
+       "source": "Google News (KR)",
+       "isForeign": true,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8840,
+       "title": "경기함께한걸음센터·안양소년원, 마약류 중독 청소년 재활 협력 강화 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8783,
+       "title": "경남도박문제예방치유센터, 도박문제 회복을 위한 ‘정신건강 세미나’ 진행",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8912,
+     "title": "칠레 상원, 온라인 베팅 업체 스포츠 분야 영업·광고 금지 승인",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8903,
+     "title": "미국대학체육협회 CSMAS, 예방·피해완화 권고안 지지",
+     "source": "NCAA.org",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8902,
+     "title": "영등포구, 서울시 금연지원서비스 평가 최우수 기관 선정",
+     "source": "아시아경제",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8900,
+     "title": "파이크뷰 고등학교, 새 전자담배 예방 프로그램에 1,000달러 지원금 받아",
+     "source": "WVVA",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8895,
+       "title": "[전자담배의 위험 ①] 필립모리스가 연 가열담배 시장, 검사 제품 104개 모두서 발암물질 - ABC뉴스",
+       "source": "ABC뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8878,
+       "title": "몽골 정부, 음주·약물·온라인 도박 중독 예방 나선다 - 얼리어답터뉴스",
+       "source": "얼리어답터뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8854,
+       "title": "이쑤시개·캔디형 유사니코틴 담배 등장…유해성 관리 시급(종합) - 뉴스1",
+       "source": "뉴스1",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8746,
+       "title": "세계 마약공장으로 변해가는 아프리카 - 조선일보",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8740,
+       "title": "가수 박보람 사망원인 ‘급성알코올중독 추정’ 부검 결과 나와 - JTBC",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8752,
+       "title": "해외서 3천억 원대 불법 도박사이트 운영…조직원 6명 실형 - KBS 뉴스",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8767,
+       "title": "1조 4천억 원대 불법 도박사이트 운영한 베트남 조직 적발 - 채널A",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8767",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-11"
+        }
+       ]
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      },
+      {
+       "id": 8261,
+       "title": "\"상급학교 가도 마약 절대 금물\"…서울교육청, 초·중·고 예방교육 - 머니투데이",
+       "source": "머니투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-03",
+       "clusterId": "8261",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-03"
+        },
+        {
+         "publishedAt": "2026-12-04"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8912,
+     "title": "칠레 상원, 온라인 베팅 업체 스포츠 분야 영업·광고 금지 승인",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8903,
+     "title": "미국대학체육협회 CSMAS, 예방·피해완화 권고안 지지",
+     "source": "NCAA.org",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8861,
+     "title": "노스다코타주, 펜타닐 관련 과다복용 사망 감소",
+     "source": "KFYR-TV",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 8860,
+     "title": "퀘스넬, 여전히 브리티시컬럼비아주 오피오이드 위기의 중심에 자리해",
+     "source": "My Cariboo Now",
+     "isForeign": true,
+     "publishedAt": "2026-12-15",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-18",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8938,
+       "title": "남양주풍양보건소, 고교 3곳서 청소년 마약·약물 오남용 예방 - 팔당유역신문",
+       "source": "팔당유역신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8919,
+       "title": "계양구학교밖청소년지원센터, 마약중독 예방교육 운영 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8951,
+       "title": "세종시 흡연율 전국 최저...영양표시 활용률은 1위 - 뉴스핌",
+       "source": "뉴스핌",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": "8951",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8957,
+       "title": "인도 농촌 학생 3분의 1이 스마트폰 중독 징후…AIIMS 연구 결과",
+       "source": "Deccan Chronicle",
+       "isForeign": true,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8773,
+       "title": "인터넷 중독 관련 용어 - oquefazercuritiba.com.br",
+       "source": "Google News (KR)",
+       "isForeign": true,
+       "publishedAt": "2026-12-12",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8921,
+       "title": "전주시, 4대 중독 예방…마음사랑병원에 지원센터 위탁 - 매일경제 마켓",
+       "source": "매일경제 마켓",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8961,
+     "title": "마카오 보건국, 청소년 전자담배 사용 증가 경고",
+     "source": "macau daily times 澳門每日時報",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8962,
+     "title": "미시간주 잭슨 카운티에서 유해감소 단체, 오염된 마약 공급 경고",
+     "source": "WILX",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8912,
+     "title": "칠레 상원, 온라인 베팅 업체 스포츠 분야 영업·광고 금지 승인",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8970,
+       "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8895,
+       "title": "[전자담배의 위험 ①] 필립모리스가 연 가열담배 시장, 검사 제품 104개 모두서 발암물질 - ABC뉴스",
+       "source": "ABC뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8878,
+       "title": "몽골 정부, 음주·약물·온라인 도박 중독 예방 나선다 - 얼리어답터뉴스",
+       "source": "얼리어답터뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8638,
+       "title": "영덕군 아동청소년분과, 초등학생 대상 중독 예방 골든벨 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-10",
+       "clusterId": "8638",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8928",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8912,
+     "title": "칠레 상원, 온라인 베팅 업체 스포츠 분야 영업·광고 금지 승인",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8903,
+     "title": "미국대학체육협회 CSMAS, 예방·피해완화 권고안 지지",
+     "source": "NCAA.org",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-19",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8983,
+       "title": "강원랜드, 춘천서 찾아가는 청소년 도박 예방교육 - 뉴시스",
+       "source": "뉴시스",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "9002",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 8919,
+       "title": "계양구학교밖청소년지원센터, 마약중독 예방교육 운영 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8919",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": 8951,
+       "title": "세종시 흡연율 전국 최저...영양표시 활용률은 1위 - 뉴스핌",
+       "source": "뉴스핌",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": "8951",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8957,
+       "title": "인도 농촌 학생 3분의 1이 스마트폰 중독 징후…AIIMS 연구 결과",
+       "source": "Deccan Chronicle",
+       "isForeign": true,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8921,
+       "title": "전주시, 4대 중독 예방…마음사랑병원에 지원센터 위탁 - 매일경제 마켓",
+       "source": "매일경제 마켓",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8996,
+     "title": "홀리데이 희망: 형제의 과다복용 사망이 이끌어낸 사이크스빌의 HOFFA 재단",
+     "source": "Baltimore Sun",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8993,
+     "title": "네스트, 회원 총회 권고 후 니코틴 투자 배제 확대",
+     "source": "Professional Pensions",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8990,
+     "title": "돈 이상의 것이 걸린 문제: 문제성 도박과 자살 위험 — 샌버나디노 카운티 행동건강국 웹사이트",
+     "source": "San Bernardino County (.gov)",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8961,
+     "title": "마카오 보건국, 청소년 전자담배 사용 증가 경고",
+     "source": "macau daily times 澳門每日時報",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8991,
+     "title": "미 하원 보건소위원회 현장 청문회: \"오피오이드 위기 대응 — 5년 후의 SUPPORT법 점검\"",
+     "source": "House.gov",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8970,
+       "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8895,
+       "title": "[전자담배의 위험 ①] 필립모리스가 연 가열담배 시장, 검사 제품 104개 모두서 발암물질 - ABC뉴스",
+       "source": "ABC뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8878,
+       "title": "몽골 정부, 음주·약물·온라인 도박 중독 예방 나선다 - 얼리어답터뉴스",
+       "source": "얼리어답터뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8726,
+       "title": "이 대통령 “진영에 매달려 허위사실 퍼트려 선동…중대 사회악”",
+       "source": "한겨레",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8928",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8727,
+       "title": "광주 북구 고시원서 불…15명 대피, 인명피해 없어",
+       "source": "동아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-13",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 8991,
+     "title": "미 하원 보건소위원회 현장 청문회: \"오피오이드 위기 대응 — 5년 후의 SUPPORT법 점검\"",
+     "source": "House.gov",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8912,
+     "title": "칠레 상원, 온라인 베팅 업체 스포츠 분야 영업·광고 금지 승인",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-20",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9011,
+       "title": "강서구, 마곡역 일대 보도‧녹지 등 4.1km 금연구역 지정 - 시정일보",
+       "source": "시정일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-19",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8983,
+       "title": "강원랜드, 춘천서 찾아가는 청소년 도박 예방교육 - 뉴시스",
+       "source": "뉴시스",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "9002",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 8924,
+       "title": "성동구의회 박함윗 의원, 청소년 중독 예방·공동주택 지원 조례 2건 본회의 통과 - 산경일보",
+       "source": "산경일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": "8924",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-17"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8957,
+       "title": "인도 농촌 학생 3분의 1이 스마트폰 중독 징후…AIIMS 연구 결과",
+       "source": "Deccan Chronicle",
+       "isForeign": true,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8921,
+       "title": "전주시, 4대 중독 예방…마음사랑병원에 지원센터 위탁 - 매일경제 마켓",
+       "source": "매일경제 마켓",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9021,
+     "title": "영국 NHS, 알코올 의존증에 '판도를 바꿀' 치료법 임상시험 추진",
+     "source": "The Guardian (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-19",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8996,
+     "title": "홀리데이 희망: 형제의 과다복용 사망이 이끌어낸 사이크스빌의 HOFFA 재단",
+     "source": "Baltimore Sun",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8993,
+     "title": "네스트, 회원 총회 권고 후 니코틴 투자 배제 확대",
+     "source": "Professional Pensions",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8990,
+     "title": "돈 이상의 것이 걸린 문제: 문제성 도박과 자살 위험 — 샌버나디노 카운티 행동건강국 웹사이트",
+     "source": "San Bernardino County (.gov)",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8961,
+     "title": "마카오 보건국, 청소년 전자담배 사용 증가 경고",
+     "source": "macau daily times 澳門每日時報",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8970,
+       "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8895,
+       "title": "[전자담배의 위험 ①] 필립모리스가 연 가열담배 시장, 검사 제품 104개 모두서 발암물질 - ABC뉴스",
+       "source": "ABC뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8878,
+       "title": "몽골 정부, 음주·약물·온라인 도박 중독 예방 나선다 - 얼리어답터뉴스",
+       "source": "얼리어답터뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8832,
+       "title": "마약 중독 치료제 처방 4배…메디캘 수혜자 10년 새 급증 - 미주중앙일보",
+       "source": "미주중앙일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8829,
+       "title": "경기도약 ‘한걸음약국’, 약물중독 조기 발견·연계 거점으로 - 약사공론",
+       "source": "약사공론",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8829",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8928",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8991,
+     "title": "미 하원 보건소위원회 현장 청문회: \"오피오이드 위기 대응 — 5년 후의 SUPPORT법 점검\"",
+     "source": "House.gov",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-21",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9044,
+       "title": "‘유사 니코틴’ 투여한 쥐, 경련·발작… 국내선 무분별 유통[법망 비웃는 ‘유사 니코틴’] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9041,
+       "title": "음주 속설 깨졌다...7년 만에 바뀐 지침 [자막뉴스] - YTN",
+       "source": "YTN",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9029,
+       "title": "강원랜드, 남춘천중 찾아 청소년 277명 대상 중독예방 교육 - 신아일보",
+       "source": "신아일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-19",
+       "clusterId": "9029",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-21"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9033,
+       "title": "경찰에 붙잡힌 ‘촉법 마약’, 그가 다시 필로폰에 손댄 이유 - 국민일보",
+       "source": "국민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8858,
+       "title": "'남자다움'에 대한 압박감, 문제도박 위험 높여…호주 연구",
+       "source": "UQ News",
+       "isForeign": true,
+       "publishedAt": "2026-12-15",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8957,
+       "title": "인도 농촌 학생 3분의 1이 스마트폰 중독 징후…AIIMS 연구 결과",
+       "source": "Deccan Chronicle",
+       "isForeign": true,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9021,
+     "title": "영국 NHS, 알코올 의존증에 '판도를 바꿀' 치료법 임상시험 추진",
+     "source": "The Guardian (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-19",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9052,
+     "title": "퍼스트네이션스 보건청, 연휴 기간 피해감소 용품·날록손 주문 일정 안내",
+     "source": "First Nations Health Authority",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8996,
+     "title": "홀리데이 희망: 형제의 과다복용 사망이 이끌어낸 사이크스빌의 HOFFA 재단",
+     "source": "Baltimore Sun",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8993,
+     "title": "네스트, 회원 총회 권고 후 니코틴 투자 배제 확대",
+     "source": "Professional Pensions",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8990,
+     "title": "돈 이상의 것이 걸린 문제: 문제성 도박과 자살 위험 — 샌버나디노 카운티 행동건강국 웹사이트",
+     "source": "San Bernardino County (.gov)",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9044,
+       "title": "‘유사 니코틴’ 투여한 쥐, 경련·발작… 국내선 무분별 유통[법망 비웃는 ‘유사 니코틴’] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8970,
+       "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8896,
+       "title": "유사니코틴 수입 28배↑…담배 '범위' 넓혀야 규제 회피 막는다 - 뉴스1",
+       "source": "뉴스1",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9033,
+       "title": "경찰에 붙잡힌 ‘촉법 마약’, 그가 다시 필로폰에 손댄 이유 - 국민일보",
+       "source": "국민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8771,
+       "title": "8년간 게임 중독→타일공 된 아내, C대 약대 출신‥반전 학력(이숙캠) - 뉴스엔",
+       "source": "Google News (KR)",
+       "isForeign": false,
+       "publishedAt": "2026-12-11",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8825,
+       "title": "청소년 중독·복지분야 위법행위 대응 연구…대구시의회 ‘리셋랩’ 착수보고 - 서울경제TV",
+       "source": "서울경제TV",
+       "isForeign": false,
+       "publishedAt": "2026-12-15",
+       "clusterId": "8928",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-15"
+        }
+       ]
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8991,
+     "title": "미 하원 보건소위원회 현장 청문회: \"오피오이드 위기 대응 — 5년 후의 SUPPORT법 점검\"",
+     "source": "House.gov",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8899,
+     "title": "트리니다드토바고 정부, 밀폐된 공공장소 내 베이핑 금지 추진",
+     "source": "The St Kitts Nevis Observer",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8907,
+     "title": "DEA, 대마 THC 금지에 별도 단속 체계 없다고 밝혀: 2026년 12월 16일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-16",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-22",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9084,
+       "title": "한국도박문제예방치유원, 2026년 도박예방 실천학교 성과 공유회 개최",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9078,
+       "title": "원광대병원 전북금연지원센터, 전문치료형 금연캠프 4주 성공률 93.5% - 투데이안",
+       "source": "투데이안",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9073,
+       "title": "강원랜드 산림힐링재단, 경찰관 마음건강부터 청소년 중독 예방까지 챙긴다 - 리드경제",
+       "source": "리드경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9076,
+       "title": "김문영 원주세브란스기독병원장, 청소년 마약 예방 챌린지 동참 - 원주신문",
+       "source": "원주신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9076",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-21"
+        },
+        {
+         "publishedAt": "2026-12-21"
+        },
+        {
+         "publishedAt": "2026-12-21"
+        }
+       ]
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9033,
+       "title": "경찰에 붙잡힌 ‘촉법 마약’, 그가 다시 필로폰에 손댄 이유 - 국민일보",
+       "source": "국민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9081,
+     "title": "클레이 카운츠 연합, 학부모에 청소년 베이핑 관련 무료 자료 제공",
+     "source": "KCLY Radio",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9087,
+     "title": "미 의회, 전쟁·테러 예측시장 베팅 금지법 통과",
+     "source": "The Independent (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9021,
+     "title": "영국 NHS, 알코올 의존증에 '판도를 바꿀' 치료법 임상시험 추진",
+     "source": "The Guardian (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-19",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9052,
+     "title": "퍼스트네이션스 보건청, 연휴 기간 피해감소 용품·날록손 주문 일정 안내",
+     "source": "First Nations Health Authority",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 8996,
+     "title": "홀리데이 희망: 형제의 과다복용 사망이 이끌어낸 사이크스빌의 HOFFA 재단",
+     "source": "Baltimore Sun",
+     "isForeign": true,
+     "publishedAt": "2026-12-18",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9044,
+       "title": "‘유사 니코틴’ 투여한 쥐, 경련·발작… 국내선 무분별 유통[법망 비웃는 ‘유사 니코틴’] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8970,
+       "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8896,
+       "title": "유사니코틴 수입 28배↑…담배 '범위' 넓혀야 규제 회피 막는다 - 뉴스1",
+       "source": "뉴스1",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9033,
+       "title": "경찰에 붙잡힌 ‘촉법 마약’, 그가 다시 필로폰에 손댄 이유 - 국민일보",
+       "source": "국민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8785,
+       "title": "\"도박, 입대 전에 막는다\"…경북도박문제예방치유센터·해병대, 입영문화제서 예방 캠페인",
+       "source": "한국도박문제예방치유원",
+       "isForeign": false,
+       "publishedAt": "2026-12-14",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9087,
+     "title": "미 의회, 전쟁·테러 예측시장 베팅 금지법 통과",
+     "source": "The Independent (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9079,
+     "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+     "source": "CDC Gaming",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "regional",
+     "clusterMembers": []
+    },
+    {
+     "id": 9020,
+     "title": "호르헤 우아우: “베팅 업체의 전격 퇴출은 클럽들이 맺은 약속을 이행하지 못하게 할 것”",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-20",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8991,
+     "title": "미 하원 보건소위원회 현장 청문회: \"오피오이드 위기 대응 — 5년 후의 SUPPORT법 점검\"",
+     "source": "House.gov",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8968,
+     "title": "영국, 11세 미만 아동 스마트폰 지급 자제 권고 검토",
+     "source": "CNA",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 8958,
+     "title": "아일랜드, 어린이 대상 니코틴 파우치 판매 즉시 금지",
+     "source": "The Irish Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-17",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-23",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9091,
+       "title": "성남 야탑유스센터, 청소년 중독 예방 실무협의체 구성 - 뉴시스",
+       "source": "뉴시스",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9093",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9109,
+       "title": "경주교육지원청, 등굣길서 마약·유해환경 예방 캠페인 펼쳐 - CNB뉴스",
+       "source": "CNB뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9076,
+       "title": "김문영 원주세브란스기독병원장, 청소년 마약 예방 챌린지 동참 - 원주신문",
+       "source": "원주신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9076",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-21"
+        },
+        {
+         "publishedAt": "2026-12-21"
+        },
+        {
+         "publishedAt": "2026-12-21"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9081,
+     "title": "클레이 카운츠 연합, 학부모에 청소년 베이핑 관련 무료 자료 제공",
+     "source": "KCLY Radio",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9126,
+     "title": "미 상원 청문회, 7-OH 금지 이후 '통잎 크라톰'까지 겨냥",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9044,
+       "title": "‘유사 니코틴’ 투여한 쥐, 경련·발작… 국내선 무분별 유통[법망 비웃는 ‘유사 니코틴’] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9033,
+       "title": "경찰에 붙잡힌 ‘촉법 마약’, 그가 다시 필로폰에 손댄 이유 - 국민일보",
+       "source": "국민일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 8931,
+       "title": "펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어",
+       "source": "뉴스더보이스헬스케어",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9126,
+     "title": "미 상원 청문회, 7-OH 금지 이후 '통잎 크라톰'까지 겨냥",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9087,
+     "title": "미 의회, 전쟁·테러 예측시장 베팅 금지법 통과",
+     "source": "The Independent (World)",
+     "isForeign": true,
+     "publishedAt": "2026-12-21",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-24",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9162,
+       "title": "횡성군, 중학교 축제 연계 금연·절주·구강건강 교육 - 뉴스티앤티",
+       "source": "뉴스티앤티",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9141,
+       "title": "영월군청소년문화의집, 청소년 도박 중독 예방 교육 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9163,
+       "title": "강남구, 지역 내 금연 문화 확산 속도…“주요 사업장 약 50% 금연 성공” - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9163",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        },
+        {
+         "publishedAt": "2026-12-24"
+        },
+        {
+         "publishedAt": "2026-12-24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9161,
+       "title": "금주도 좋지만 '알코올 금단증상' 조심하세요 - 헬스경향",
+       "source": "헬스경향",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9159,
+       "title": "동대문구, 해외 연수 대학생 대상 마약 예방교육 실시 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9194",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9052,
+       "title": "퍼스트네이션스 보건청, 연휴 기간 피해감소 용품·날록손 주문 일정 안내",
+       "source": "First Nations Health Authority",
+       "isForeign": true,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9180,
+     "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+     "source": "The Conversation (AU)",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9044,
+       "title": "‘유사 니코틴’ 투여한 쥐, 경련·발작… 국내선 무분별 유통[법망 비웃는 ‘유사 니코틴’] - 문화일보",
+       "source": "문화일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9151,
+       "title": "생활 하수서 필로폰 등 마약류 56종 검출 - KBS 뉴스",
+       "source": "KBS 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 8893,
+       "title": "플랜티넷, 성착취물·불법도박 사이트 추적 나선다…주소 변경에도 AI로 지속 추적 - 경기신문",
+       "source": "경기신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8839,
+       "title": "안양만안경찰서, 「청소년 도박·마약 범죄 예방 콘텐츠 공모전」 개최 - 경기헤럴드",
+       "source": "경기헤럴드",
+       "isForeign": false,
+       "publishedAt": "2026-12-16",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8923,
+       "title": "군산시, 군산의료원과 중독관리통합지원센터 위·수탁 운영 협약 체결 - 한국방송뉴스",
+       "source": "한국방송뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-17",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9180,
+     "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+     "source": "The Conversation (AU)",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-25",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9197,
+       "title": "경기남부금연지원센터, “담배 끊고 싶은 평택시민 모여라”…한 장에 담은 맞춤형 금연지원 - 글로벌이코노믹",
+       "source": "글로벌이코노믹",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9196,
+       "title": "원광대병원 전북금연지원센터, 금연캠프 105명 수료…1월 2회 운영 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9193,
+       "title": "구급차 보험 의무화·마약수사 보완 입법 추진 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9195,
+       "title": "관세청, 제5회 국제치안산업대전 참가해「마약예방특별관」 운영한다 - 서울Pn",
+       "source": "서울Pn",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9194,
+       "title": "동대문구, 해외 연수 앞둔 대학생에 마약 예방교육…안전한 해외 활동 돕는다 - 프레스뉴스",
+       "source": "프레스뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9194",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9202,
+       "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+       "source": "O Estado de S. Paulo",
+       "isForeign": true,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9180,
+       "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+       "source": "The Conversation (AU)",
+       "isForeign": true,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9198,
+     "title": "후베이 민신제약, 21mg 니코틴 경피패치 문서 갱신",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-24",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9193,
+       "title": "구급차 보험 의무화·마약수사 보완 입법 추진 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9151,
+       "title": "생활 하수서 필로폰 등 마약류 56종 검출 - KBS 뉴스",
+       "source": "KBS 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": true,
+     "rows": []
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9202,
+     "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+     "source": "O Estado de S. Paulo",
+     "isForeign": true,
+     "publishedAt": "2026-12-24",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9180,
+     "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+     "source": "The Conversation (AU)",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-26",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9214,
+       "title": "강남구 사업장 금연펀드 성공률 47.4%…1월 25일부터 신규 모집 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-25",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9210,
+       "title": "화성특례시의회 권영학 의원, '화성시 청소년 중독 예방 및 치유 지원 조례 일부개정조례안'본회의 통과:경인투데이뉴스 - 경인투데이뉴스",
+       "source": "경인투데이뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": "9210",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-24"
+        },
+        {
+         "publishedAt": "2026-12-24"
+        }
+       ]
+      },
+      {
+       "id": 9141,
+       "title": "영월군청소년문화의집, 청소년 도박 중독 예방 교육 진행 - 웹이코노미",
+       "source": "웹이코노미",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": "9209",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-24"
+        },
+        {
+         "publishedAt": "2026-12-24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9212,
+       "title": "“약주는 없다”…간뿐만 아니라 ‘심장 건강’ 위해 금주해야 - 농민신문",
+       "source": "농민신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-25",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9195,
+       "title": "관세청, 제5회 국제치안산업대전 참가해「마약예방특별관」 운영한다 - 서울Pn",
+       "source": "서울Pn",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9194,
+       "title": "동대문구, 해외 연수 앞둔 대학생에 마약 예방교육…안전한 해외 활동 돕는다 - 프레스뉴스",
+       "source": "프레스뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9194",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9202,
+       "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+       "source": "O Estado de S. Paulo",
+       "isForeign": true,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9180,
+       "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+       "source": "The Conversation (AU)",
+       "isForeign": true,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9198,
+     "title": "후베이 민신제약, 21mg 니코틴 경피패치 문서 갱신",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-24",
+     "clusterId": null,
+     "scale": "notice",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9121,
+     "title": "세계보건기구, 알코올 정책 사업 축소",
+     "source": "Vinetur",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9193,
+       "title": "구급차 보험 의무화·마약수사 보완 입법 추진 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9151,
+       "title": "생활 하수서 필로폰 등 마약류 56종 검출 - KBS 뉴스",
+       "source": "KBS 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9035,
+       "title": "김명진 충주시의원 “생활 속 마약·약물 예방망 짜야” - 충청매일",
+       "source": "충청매일",
+       "isForeign": false,
+       "publishedAt": "2026-12-20",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": true,
+     "rows": []
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9202,
+     "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+     "source": "O Estado de S. Paulo",
+     "isForeign": true,
+     "publishedAt": "2026-12-24",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9180,
+     "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+     "source": "The Conversation (AU)",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9178,
+     "title": "\"문제를 해결되지 않은 채 남겨둔다\": 칠레 프로축구연맹 회장단, 온라인 베팅 금지 중단 촉구",
+     "source": "La Tercera",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9138,
+     "title": "인도-미얀마 국경 마약 거래, 양방향 유통 구조와 공동 대응 필요성",
+     "source": "The Hindu",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9135,
+     "title": "프랑스, 코카인 압수량 최다 기록 속 \"위기\" 직면",
+     "source": "France 24 (English)",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9123,
+     "title": "고효능 합성 오피오이드, 날록손 투여량 증량과 임상 관찰 연장 필요",
+     "source": "GeneOnline",
+     "isForeign": true,
+     "publishedAt": "2026-12-22",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ },
+ {
+  "day": "2026-12-27",
+  "before": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9225,
+       "title": "담배 끊는게 다가 아닙니다…아토피 아이 피부 뚫고 `니코틴 침투`, 왜? [매일비타민] - 매일신문",
+       "source": "매일신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-26",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9214,
+       "title": "강남구 사업장 금연펀드 성공률 47.4%…1월 25일부터 신규 모집 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-25",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9210,
+       "title": "화성특례시의회 권영학 의원, '화성시 청소년 중독 예방 및 치유 지원 조례 일부개정조례안'본회의 통과:경인투데이뉴스 - 경인투데이뉴스",
+       "source": "경인투데이뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": "9210",
+       "scale": "regional",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-24"
+        },
+        {
+         "publishedAt": "2026-12-24"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9223,
+       "title": "약물 중독 위험 청소년, 불안·우울 더 커‥42%는 식욕억제제 경험 - MBC 뉴스",
+       "source": "MBC 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-27",
+       "clusterId": "9223",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-27"
+        }
+       ]
+      },
+      {
+       "id": 9212,
+       "title": "“약주는 없다”…간뿐만 아니라 ‘심장 건강’ 위해 금주해야 - 농민신문",
+       "source": "농민신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-25",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 9195,
+       "title": "관세청, 제5회 국제치안산업대전 참가해「마약예방특별관」 운영한다 - 서울Pn",
+       "source": "서울Pn",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9202,
+       "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+       "source": "O Estado de S. Paulo",
+       "isForeign": true,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9079,
+       "title": "온타리오주, 미공개 문제도박 보고서에 이의 제기",
+       "source": "CDC Gaming",
+       "isForeign": true,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      },
+      {
+       "id": 9107,
+       "title": "임원규 성남시의원 “청소년 도박 예방과 회복 지원, 성남시가 앞장서야” - 투데이경제",
+       "source": "투데이경제",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "regional",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9180,
+       "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+       "source": "The Conversation (AU)",
+       "isForeign": true,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9264,
+       "title": "영국, 무허가 도박업체의 프리미어리그 구단 후원 금지",
+       "source": "The Guardian",
+       "isForeign": true,
+       "publishedAt": "2026-12-26",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9228,
+     "title": "네덜란드 청소년, 베이핑 끊으려 전문 도움 요청 역대 최다",
+     "source": "NL Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-26",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9235,
+     "title": "미국 10대 과다복용 사망 2022~2024년 38.8% 감소…FDA, 자일라진 검사 첫 승인(12월 19일 모닝 라운드업)",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9234,
+     "title": "미 상원, HHS 정신건강·약물사용 담당 차관보에 티모시 웨스트레이크 인준: 모닝 라운드업(2026년 12월 21일)",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9233,
+     "title": "서밋 BHC, 거주형 중독 치료시설 2곳 폐쇄… 모닝 라운드업(2026년 12월 22일)",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9231,
+     "title": "실로시빈 재조정, 승인된 제품에만 적용될 수도: 2026년 12월 23일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9230,
+     "title": "연구: 알코올 관련 간질환 사망률 2021년 정점…12월 24일 모닝 라운드업",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  },
+  "after": {
+   "fields": [
+    {
+     "key": "중독정책",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9193,
+       "title": "구급차 보험 의무화·마약수사 보완 입법 추진 - 간호사신문",
+       "source": "간호사신문",
+       "isForeign": false,
+       "publishedAt": "2026-12-24",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9114,
+       "title": "담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/",
+       "source": "https://www.thedailyeconomy.kr/",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": "9114",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 9116,
+       "title": "제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스",
+       "source": "메디포뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": "9116",
+       "scale": "national",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "알코올·약물중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9181,
+       "title": "의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원",
+       "source": "청년의사",
+       "isForeign": false,
+       "publishedAt": "2026-12-23",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9151,
+       "title": "생활 하수서 필로폰 등 마약류 56종 검출 - KBS 뉴스",
+       "source": "KBS 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": null,
+       "scale": "national",
+       "clusterMembers": []
+      },
+      {
+       "id": 9223,
+       "title": "약물 중독 위험 청소년, 불안·우울 더 커‥42%는 식욕억제제 경험 - MBC 뉴스",
+       "source": "MBC 뉴스",
+       "isForeign": false,
+       "publishedAt": "2026-12-27",
+       "clusterId": "9223",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-27"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "도박중독",
+     "failed": false,
+     "quiet": true,
+     "rows": []
+    },
+    {
+     "key": "게임·디지털중독",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9072,
+       "title": "김포교육지원청·게임중독예방 시민연대…건강한 디지털 교육환경 조성 맞손 - 인천일보",
+       "source": "인천일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-21",
+       "clusterId": "9072",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-22"
+        },
+        {
+         "publishedAt": "2026-12-23"
+        }
+       ]
+      },
+      {
+       "id": 8977,
+       "title": "한가협 김지연 대표, 군부대·교회 넘나들며 실천적 중독 예방교육 확산 - 기독일보",
+       "source": "기독일보",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8920,
+       "title": "‘교회 넘어 군부대까지’ 중독 예방 실천 교육 이어져 : 교육 - 크리스천투데이",
+       "source": "크리스천투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    },
+    {
+     "key": "중독사회와 회복",
+     "failed": false,
+     "quiet": false,
+     "rows": [
+      {
+       "id": 9186,
+       "title": "계양구-인천참사랑병원, 중독관리통합지원센터 위탁운영 업무협약 - 미디어생활",
+       "source": "미디어생활",
+       "isForeign": false,
+       "publishedAt": "2026-12-22",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      },
+      {
+       "id": 8954,
+       "title": "식약처, 마약류 중독 회복 여정 담은 웹드라마 ‘오늘 하루만’ 공개 - 푸드투데이",
+       "source": "푸드투데이",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": "8954",
+       "scale": "notice",
+       "clusterMembers": [
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-18"
+        },
+        {
+         "publishedAt": "2026-12-19"
+        }
+       ]
+      },
+      {
+       "id": 9046,
+       "title": "부산가톨릭대학교 중독회복이음센터 광주교도소 마약 사범 수용자들의 정서적 안정과 성공적인 사회복귀 지원을 위해 도서 141권 기증 - 베리타스알파",
+       "source": "베리타스알파",
+       "isForeign": false,
+       "publishedAt": "2026-12-18",
+       "clusterId": null,
+       "scale": "notice",
+       "clusterMembers": []
+      }
+     ]
+    }
+   ],
+   "world": [
+    {
+     "id": 9264,
+     "title": "영국, 무허가 도박업체의 프리미어리그 구단 후원 금지",
+     "source": "The Guardian",
+     "isForeign": true,
+     "publishedAt": "2026-12-26",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9228,
+     "title": "네덜란드 청소년, 베이핑 끊으려 전문 도움 요청 역대 최다",
+     "source": "NL Times",
+     "isForeign": true,
+     "publishedAt": "2026-12-26",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9235,
+     "title": "미국 10대 과다복용 사망 2022~2024년 38.8% 감소…FDA, 자일라진 검사 첫 승인(12월 19일 모닝 라운드업)",
+     "source": "The Fix",
+     "isForeign": true,
+     "publishedAt": "2026-12-25",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9202,
+     "title": "가짜 프로필·텔레그램·수상한 앱…불법 베팅, 차단을 뚫고 브라질인 유혹",
+     "source": "O Estado de S. Paulo",
+     "isForeign": true,
+     "publishedAt": "2026-12-24",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9282,
+     "title": "모리타니, 새 마약법으로 경찰 감시 권한 확대",
+     "source": "TalkingDrugs",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    },
+    {
+     "id": 9180,
+     "title": "문제적 게임 이용: 어떤 비디오 게임은 하루 쉬는 것을 더 어렵게 만든다",
+     "source": "The Conversation (AU)",
+     "isForeign": true,
+     "publishedAt": "2026-12-23",
+     "clusterId": null,
+     "scale": "national",
+     "clusterMembers": []
+    }
+   ]
+  }
+ }
+]
