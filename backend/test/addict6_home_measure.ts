@@ -36,7 +36,7 @@ const out = DAYS.map((day) => {
     groupIds(had.filter(pick).map((r: any) => r.id), st.index).slice(0, limit).map((g) => {
       const r = byId.get(shownId(g));
       const members = (g.info?.memberIds || [r.id]).filter((id) => byId.has(id));
-      return { id: r.id, title: r.title, source: r.source, isForeign: r.is_foreign, publishedAt: r.day, clusterId: g.info?.clusterId ?? null, scale: groupScale(members.map(valueOf)) };
+      return { id: r.id, title: r.title, source: r.source, isForeign: r.is_foreign, publishedAt: r.day, clusterId: g.info?.clusterId ?? null, scale: groupScale(members.map(valueOf)), clusterMembers: members.filter((id) => id !== r.id).map((id) => ({ publishedAt: byId.get(id).day })) };
     });
   const top = rankTopWeighted(st.light, st.index, now, rule, 3).map((k) => {
     const i = st.index.get(k.id);

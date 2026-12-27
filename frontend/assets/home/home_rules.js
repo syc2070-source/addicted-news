@@ -34,6 +34,10 @@
     return ymd(b).localeCompare(ymd(a));
   }
 
+  /** 그 소식의 가장 새 날: 보이는 기사와 같은 소식 기사들 가운데 가장 늦은 보도일 */
+  function newest(a) {
+    return (a.clusterMembers || []).reduce(function (d, m) { return ymd(m) > d ? ymd(m) : d; }, ymd(a));
+  }
   /** 사안의 차례: 전국 → 지역 → 기관 알림. 값이 없는 것은 앞세우지 않는다(기관 알림과 같은 차례). */
   var RANK = { national: 0, regional: 1 };
   function rankOf(a) {
@@ -45,7 +49,7 @@
 
   /**
    * 분야마다 take 건 — 국내 매체 기사만(NEWS-ADDICT-6 ■5). lists = [{ key, items(null = 못 읽음) }] · top = 주요 뉴스 · today = 'YYYY-MM-DD'.
-   *  · 최근 days 날(오늘 포함 · 기본 7)에 새 국내 기사가 없는 분야는 rows 가 비고 quiet = true.
+   *  · 최근 days 날(오늘 포함 · 기본 7)에 새 국내 기사가 없는 분야는 rows 가 비고 quiet = true. 새 기사인지는 그 소식의 가장 새 날로 본다.
    *  · 차례: 전국 사안 → 지역 사안 → 기관 알림(값 없는 것도 여기), 그 안에서 새 것부터. 그 기간의 것이 모자라면 그 앞의 것으로 채운다.
    *  · 주요 뉴스에 나온 것은 빼되, 그것뿐인 분야는 그것을 보인다. 같은 사안은 분야끼리도 한 번만.
    * 돌려주는 seen = 보인 것(해외 칸이 뺀다).
@@ -58,7 +62,7 @@
     var fields = lists.map(function (f) {
       if (!f.items) return { key: f.key, failed: true, quiet: false, rows: [] };
       var home = f.items.filter(function (a) { return !a.isForeign; });
-      var fresh = home.filter(function (a) { return ymd(a) >= from; }).sort(byScale);
+      var fresh = home.filter(function (a) { return newest(a) >= from; }).sort(byScale);
       if (!fresh.length) return { key: f.key, failed: false, quiet: true, rows: [] };
       var rows = [];
       var add = function (list) {
@@ -71,7 +75,7 @@
       var rest = function (list) { return list.filter(function (a) { return !has(topSeen, a); }); };
       add(rest(fresh));
       if (!rows.length) add(fresh);
-      if (rows.length) add(rest(home.filter(function (a) { return ymd(a) < from; }).sort(byDay)));
+      if (rows.length) add(rest(home.filter(function (a) { return newest(a) < from; }).sort(byDay)));
       return { key: f.key, failed: false, quiet: false, rows: rows.sort(byScale) };
     });
     return { fields: fields, seen: seen };
