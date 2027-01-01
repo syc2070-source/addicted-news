@@ -293,6 +293,6 @@ describe('NEWS-ADDICT-1 ■4 — 내보내기 문 v0 에 칸 일곱(늘리기만
       },
     );
     expect(sql).toMatch(/keywords, region, lang/);
-    expect(sql).not.toMatch(/raw_body|summary|teaser/);
+    expect(sql.split(' FROM ')[0]).not.toMatch(/raw_body|summary|teaser/);
   });
 });

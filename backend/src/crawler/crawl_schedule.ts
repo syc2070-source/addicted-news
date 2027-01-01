@@ -301,6 +301,8 @@ export interface RunProgress {
   /** NEWS-Q18 ■2: 관문 앞 주제 거름 — 이번 실행 거부 수(규칙 id 별) · 실행 시작에 이미 실린 기사를 보관으로 옮긴 기록 */
   /** NEWS-Q19 ■4: broadcastSweep = 이미 실린 방송 쓸기 · rejected 의 'broadcast:<id>' = 방송 관문 앞 거름 수 */
   topicExcluded?: { rejected: Record<string, number>; sweep?: TopicExcludeSweep; broadcastSweep?: TopicExcludeSweep };
+  /** NEWS-ADDICT-7 ■1: 수집을 거치지 않고 들어온 줄의 판정(실림 · 보관 id) */
+  secondIntake?: { checked: number; passed: number[]; archived: number[]; waiting: number; error?: boolean };
   /** NEWS-Q18 ■4: 같은 호스트 503 이 잇달아 나서 이번 실행에서 건너뛴 피드 수(호스트별) */
   hostBreaker503?: { tripped: string[]; skipped: Record<string, number> };
   /** NEWS-Q21 ■1: 실행 시작 위젯 요약 쓸기(읽은 행 · 고친 id) · 이번 실행 저장 직전 고친 수 */

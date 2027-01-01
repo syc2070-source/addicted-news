@@ -63,6 +63,12 @@ export class ArticlesController {
     return c;
   }
 
+  // 대문 「분야별 기사」의 재료(NEWS-ADDICT-7 ■2) — { policy, alcohol, gambling, game, issue } 마다 국내 기사 목록
+  @Get('home-fields')
+  getHomeFields() {
+    return this.articlesService.getHomeFields();
+  }
+
   // 카테고리별 기사 (최신 페이지)
   @Get('category/:key')
   getByCategory(

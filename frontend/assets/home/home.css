@@ -144,6 +144,8 @@ a { color: inherit; }
 .topImage { position: relative; min-height: 320px; background: var(--blue-deep); }
 .topImage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .topText { padding: var(--space-4) var(--space-4) var(--space-4) 0; min-width: 0; }
+.topCard.noImage { grid-template-columns: minmax(0, 1fr); }
+.topCard.noImage .topText { padding-left: var(--space-4); }
 .topTitle { margin-top: var(--space-1); font-family: var(--serif); font-size: var(--fs-title); font-weight: 500; line-height: 1.35; }
 .topTitle a { text-decoration: none; }
 .topTitle a:hover { text-decoration: underline; }
@@ -237,7 +239,7 @@ a { color: inherit; }
 @media (max-width: 899px) {
   .topCard { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .topImage { min-height: 0; aspect-ratio: 16 / 9; }
-  .topText { padding: var(--space-3); }
+  .topText, .topCard.noImage .topText { padding: var(--space-3); }
   .rows { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); }
 }

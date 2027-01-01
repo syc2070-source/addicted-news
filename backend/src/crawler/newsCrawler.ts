@@ -13,6 +13,7 @@ import { buildSources, SourceConfig, CategoryName, adPenaltyKeywords, SourceType
 import {
   summarizeKoreanDeepSeek, deepseekAvailable, deepseekStats, Confidence, DEEPSEEK_MODEL,
   deepseekDown, DEEPSEEK_DOWN_AFTER, DEEPSEEK_TIMEOUT_MS, askDeepSeekJson,
+  judgeArticleFields,
 } from './deepseek_summary';
 import { extractArticleData, httpGetText, resolveFinalUrl } from './article_extractor';
 import { isValidArticleImageUrl } from './image_validation';
@@ -49,7 +50,7 @@ import { probeSchema, SchemaFlags } from './schema_probe';
 import { fieldProfile, SourceGrade } from './field_profile';
 import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
-import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
+import { CALLS_PER_ARTICLE, DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
 import { decideTier, effectiveTier, oldDatedTier, Tier } from './tier';
 import { keywordArchiveHit } from './keyword_archive';
 import { statoryPublishedAt } from './statory_date';
@@ -60,6 +61,8 @@ import { alignAiredDates } from './broadcast_aired';
 import { TopicExcludeRule, sweepTopicExcluded, sweepTopicExcludedBroadcasts, topicExcludeHit } from './topic_exclude';
 import { fixWidgetSummary, sweepWidgetSummaries } from './summary_widget';
 import { columnExists } from './schema_probe';
+import { sweepSecondIntake } from './second_intake';
+import { FOREIGN_PER_RUN, foreignAllowance } from './foreign_share';
 import { rejudgeBroadcasts, rejudgeStateFromRuns } from './broadcast_rejudge';
 import { breakerSummaryOf } from './breaker_summary';
 import {
@@ -163,7 +166,8 @@ function httpStatusOf(err: any): number | null {
 // NEWS-Q2 ■4: 피드 읽기 = feed_fetch.fetchFeed(브라우저 헤더 · 403/406/429 1회 재시도 · 깨진 XML 고쳐 1회 더 · html 목록).
 
 // ---------- 설정값 ----------
-const MAX_FOREIGN_ARTICLES = Number(process.env.MAX_FOREIGN_ARTICLES ?? 100);  // 50→100 증가
+// NEWS-ADDICT-7 ■3: 100 → 200 · 출처마다 몫을 떼어 둔다(foreign_share.ts). 옛 이름 MAX_FOREIGN_ARTICLES(100)는 더 읽지 않는다.
+const FOREIGN_CAP = Number(process.env.FOREIGN_PER_RUN ?? FOREIGN_PER_RUN);
 const ENABLE_IMAGE_EXTRACT = process.env.ENABLE_IMAGE_EXTRACT !== 'false';
 const MIN_FIELD_SCORE = 2;  // 카테고리 분류용 참고(채택 게이트는 field_filter)
 // 하루 1회 제한 해제: SKIP_DAILY_CHECK=true, 또는 Render 환경(RENDER=true)에서 자동 해제.
@@ -178,6 +182,8 @@ const CRAWL_TIMEOUT_MS = crawlTimeoutMs(process.env, (m) => console.log(m));
 let crawlDeadline = Number.POSITIVE_INFINITY;  // main()에서 startTime 기준 설정
 
 let foreignArticleCount = 0;
+/** 이 출처 뒤에 아직 판정 안 한 해외 출처 수(몫을 떼어 둘 수) */
+let foreignSourcesLater = 0;
 let crawlStats = {
   itemsSeen: 0,
   filterPass: 0,
@@ -1413,6 +1419,13 @@ async function judgeSource(
   }
   if (!maybe) return [];
   const src = maybe;
+  // NEWS-ADDICT-7 ■3: 이 출처가 쓸 수 있는 해외 자리. 하루 호출 상한이 먼저 닿는 날도 뒤 출처 몫이 남게, 남은 호출로 살 수 있는 수를 함께 본다.
+  const foreignLeft = Math.min(
+    FOREIGN_CAP - foreignArticleCount,
+    Math.floor((RUN.budget.cap - RUN.budget.usedBefore - deepseekStats.calls) / CALLS_PER_ARTICLE),
+  );
+  const foreignLimit = foreignAllowance(foreignLeft, foreignSourcesLater);
+  let foreignTaken = 0;
   // NEWS-Q18 ■4: 503 단락기로 읽지 않은 피드 — 실패 피드 목록 · 경보에 넣지 않고 실행 기록에만
   if (src.breakerSkipped) {
     stat.failed = `breaker:${FEED_BREAKER_STATUS}`;
@@ -1637,8 +1650,7 @@ async function judgeSource(
       }
 
       if (isForeign) {
-        if (MAX_FOREIGN_ARTICLES === 0) continue;
-        if (foreignArticleCount >= MAX_FOREIGN_ARTICLES) continue;
+        if (foreignTaken >= foreignLimit) continue;
         if (!deepseekAvailable) continue;
       }
       // ■2: 하루 DeepSeek 상한
@@ -1704,7 +1716,7 @@ async function judgeSource(
       }
       if (isForeign && (!pack.titleKo.trim() || !pack.summary.trim())) { stat.calls += deepseekStats.calls - callsBefore; continue; }
 
-      if (isForeign) foreignArticleCount++;
+      if (isForeign) { foreignArticleCount++; foreignTaken++; }
 
       const titleKo = isForeign ? pack.titleKo.trim() : rawTitle;
       const teaserKo = pack.teaser || null;
@@ -1888,8 +1900,7 @@ async function finalizeStatoryCandidate(
   const isForeign = partial.isForeign;
 
   if (isForeign) {
-    if (MAX_FOREIGN_ARTICLES === 0) return null;
-    if (foreignArticleCount >= MAX_FOREIGN_ARTICLES) return null;
+    if (foreignArticleCount >= FOREIGN_CAP) return null;
     if (!deepseekAvailable) return null;
   }
 
@@ -2512,6 +2523,7 @@ async function main() {
         progress.lastId = conf.id;
         return Date.now() <= crawlDeadline;
       }
+      foreignSourcesLater = order.slice(i + 1).filter((s) => s.lang !== 'ko').length;
       const retry = retryIds.has(conf.id);
       const restRetry = rest.retrying.has(conf.id);
       const got = await judgeSource(conf, outcome, {
@@ -2599,6 +2611,12 @@ async function main() {
     }
   } else {
     console.log('[url-backfill] url_resolve 열 없음 — 기존 행 해석은 묶음 SQL 2 적용 뒤부터');
+  }
+  // NEWS-ADDICT-7 ■1: 이 수집을 거치지 않고 표에 바로 들어온 줄에도 같은 판정(그 전에는 공개 화면에 안 실림 · 지움 0 · 901건은 안 봄)
+  if (RUN.flags.tier && RUN.query && deepseekAvailable) {
+    const si = await sweepSecondIntake(RUN.query, judgeArticleFields, { deletedAt: RUN.flags.deletedAt, room: deepseekRoomLeft });
+    progress.secondIntake = si;
+    console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음 회차로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
   }
   // NEWS-Q3 ■1: 최근 30일 다시 묶어 cluster_id·cluster_size 두 열만(묶음 SQL 3 있을 때만).
   let clusterBackfill: { rows: number; clusters: number; updated: number } | null = null;

@@ -49,7 +49,7 @@
 
   /**
    * 분야마다 take 건 — 국내 매체 기사만(NEWS-ADDICT-6 ■5). lists = [{ key, items(null = 못 읽음) }] · top = 주요 뉴스 · today = 'YYYY-MM-DD'.
-   *  · 최근 days 날(오늘 포함 · 기본 7)에 새 국내 기사가 없는 분야는 rows 가 비고 quiet = true. 새 기사인지는 그 소식의 가장 새 날로 본다.
+   *  · 최근 days 날(오늘 포함 · 기본 7)에 새 국내 기사가 없으면 14일로 넓히고(NEWS-ADDICT-7 ■2), 그래도 없으면 rows 가 비고 quiet = true. 새 기사인지는 그 소식의 가장 새 날로 본다.
    *  · 차례: 전국 사안 → 지역 사안 → 기관 알림(값 없는 것도 여기), 그 안에서 새 것부터. 그 기간의 것이 모자라면 그 앞의 것으로 채운다.
    *  · 주요 뉴스에 나온 것은 빼되, 그것뿐인 분야는 그것을 보인다. 같은 사안은 분야끼리도 한 번만.
    * 돌려주는 seen = 보인 것(해외 칸이 뺀다).
@@ -59,10 +59,12 @@
     var from = new Date(Date.parse(today + 'T00:00:00Z') - ((days || 7) - 1) * DAY).toISOString().slice(0, 10);
     var topSeen = keysOf(top);
     var seen = {};
-    var fields = lists.map(function (f) {
+    var wide = new Date(Date.parse(today + 'T00:00:00Z') - 13 * DAY).toISOString().slice(0, 10);
+    var pick = function (f) {
       if (!f.items) return { key: f.key, failed: true, quiet: false, rows: [] };
       var home = f.items.filter(function (a) { return !a.isForeign; });
       var fresh = home.filter(function (a) { return newest(a) >= from; }).sort(byScale);
+      if (!fresh.length) fresh = home.filter(function (a) { return newest(a) >= wide; }).sort(byScale);
       if (!fresh.length) return { key: f.key, failed: false, quiet: true, rows: [] };
       var rows = [];
       var add = function (list) {
@@ -77,6 +79,11 @@
       if (!rows.length) add(fresh);
       if (rows.length) add(rest(home.filter(function (a) { return newest(a) < from; }).sort(byDay)));
       return { key: f.key, failed: false, quiet: false, rows: rows.sort(byScale) };
+    };
+    // after = 다른 칸을 다 고른 뒤에 고르는 칸(중독정책 — 다른 칸에 오르지 않은 것만). 돌려주는 차례는 lists 그대로.
+    var fields = [];
+    [false, true].forEach(function (after) {
+      lists.forEach(function (f, i) { if (!!f.after === after) fields[i] = pick(f); });
     });
     return { fields: fields, seen: seen };
   }

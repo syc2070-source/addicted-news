@@ -89,15 +89,20 @@ function fakeRepo(data: {
       : where.isForeign === true
         ? 'world'
         : 'articles';
+  // NEWS-ADDICT-7: 국내 · 해외 조건은 「또는」 목록으로 온다(첫 조건이 그 칸의 본디 조건)
+  type Where = Record<string, unknown> | Array<Record<string, unknown>>;
+  const one = (w: Where) => (Array.isArray(w) ? w[0] : w);
   const repo = {
     calls,
     findOne: jest.fn(() => Promise.resolve({ id: 1, createdAt: data.newest })),
-    count: jest.fn((o: { where: Record<string, unknown> }) => {
+    count: jest.fn((q: { where: Where }) => {
+      const o = { where: one(q.where) };
       calls.push({ fn: 'count', where: o.where });
       if (!('createdAt' in o.where)) return Promise.resolve(51); // 방송 모두
       return Promise.resolve(data[bucketOf(o.where)].length);
     }),
-    find: jest.fn((o: { where: Record<string, unknown>; take?: number }) => {
+    find: jest.fn((q: { where: Where; take?: number }) => {
+      const o = { ...q, where: one(q.where) };
       calls.push({ fn: 'find', where: o.where, take: o.take });
       const b = bucketOf(o.where);
       if ('createdAt' in o.where) return Promise.resolve(data[b]);

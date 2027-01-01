@@ -7,6 +7,7 @@
 // ============================================================
 import { countriesOf } from '../crawler/article_country';
 import { COUNTRY_KO } from '../crawler/country_names';
+import { shownOutlet } from './outlet_name';
 
 export interface NewsFieldRule {
   key: string;
@@ -16,6 +17,7 @@ export interface NewsFieldRule {
 export interface CountryRaw {
   id: number | string;
   title: string | null;
+  original_title?: string | null;
   summary: string | null;
   source: string | null;
   source_url: string | null;
@@ -75,7 +77,7 @@ export function countryRows(raw: CountryRaw[], fieldsOf: (title: string, summary
     if (!countries.length) return;
     const title = r.title || '';
     out.push({
-      id: Number(r.id), title, source: r.source || '', sourceUrl: r.source_url || '', publishedAt: r.day || '',
+      id: Number(r.id), title, source: shownOutlet(r.source, r.original_title || title, r.source_url), sourceUrl: r.source_url || '', publishedAt: r.day || '',
       fields: fieldsOf(title, r.summary || ''), countries,
     });
   });

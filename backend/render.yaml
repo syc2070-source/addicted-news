@@ -42,8 +42,8 @@ services:
         sync: false
       - key: SKIP_DAILY_CHECK
         value: "false"
-      - key: MAX_FOREIGN_ARTICLES
-        value: "100"
+      - key: FOREIGN_PER_RUN
+        value: "200"
       - key: ENABLE_IMAGE_EXTRACT
         value: "true"
       - key: ENABLE_AI_IMAGE
@@ -86,8 +86,8 @@ services:
         sync: false
       - key: DEEPSEEK_MODEL
         value: deepseek-v4-flash
-      - key: MAX_FOREIGN_ARTICLES
-        value: "100"
+      - key: FOREIGN_PER_RUN
+        value: "200"
       - key: ENABLE_IMAGE_EXTRACT
         value: "true"
       # v5.4: 자동 블랙리스트/알림용 Discord 웹훅(선택, 없으면 콘솔 로그로 no-op)

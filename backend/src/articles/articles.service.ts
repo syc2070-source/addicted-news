@@ -2,15 +2,20 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  And,
   Between,
+  Equal,
+  FindOperator,
   FindOptionsOrder,
   FindOptionsWhere,
   In,
   IsNull,
   LessThan,
+  MoreThanOrEqual,
   Like,
   Not,
   Or,
+  Raw,
   Repository,
 } from 'typeorm';
 import { Article } from './article.entity';
@@ -21,6 +26,9 @@ import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWei
 import { isTopSummaryOk } from '../crawler/summary_widget';
 import { ScaleValue, groupScale, scaleOf } from '../crawler/article_scale';
 import { shownSummary } from './shown_summary';
+import { shownOutlet } from './outlet_name';
+import { HOME_FIELD_DAYS, HOME_FIELD_TAKE, homeFieldLists } from './home_fields';
+import { pendingSql } from '../crawler/second_intake';
 import { EpisodeInfo, episodeOf } from '../crawler/episode_key';
 import { COUNTRY_KO } from '../crawler/country_names';
 import { CountryRow, countryCounts, countryPage, countryRows, fieldMatcher, sinceDay } from './country_view';
@@ -70,6 +78,9 @@ export interface VisibleOpts {
  *  · deleted_at 열이 있으면 deleted_at IS NULL 만(soft 삭제 숨김, NEWS-Q1 ■1ⓑ)
  *  · tier 열이 있으면 요청한 층만(기본 publish). 열이 없으면 publish 만 있는 셈 → archive 요청은 빈 결과.
  */
+/** 판정을 기다리는 줄을 뺀다(second_intake.pendingSql) */
+const notPending = () => Raw((id) => `${id} NOT IN (SELECT w.id FROM articles w WHERE ${pendingSql('w')})`) as FindOperator<number>;
+
 export function visibleWhere(extra: FindOptionsWhere<Article>, opts: VisibleOpts): FindOptionsWhere<Article> {
   const where: FindOptionsWhere<Article> = {
     ...extra,
@@ -78,7 +89,11 @@ export function visibleWhere(extra: FindOptionsWhere<Article>, opts: VisibleOpts
   };
   if (opts.deletedAtAvailable) where.deletedAt = IsNull();
   const tier = opts.tier || 'publish';
-  if (opts.tierAvailable) where.tier = tier;
+  if (opts.tierAvailable) {
+    where.tier = tier;
+    // NEWS-ADDICT-7 ■1: 수집을 거치지 않고 들어와 아직 판정이 없는 줄은 싣지 않는다
+    if (tier === 'publish') where.id = where.id === undefined ? notPending() : And(typeof where.id === 'number' ? Equal(where.id) : (where.id as FindOperator<number>), notPending());
+  }
   else if (tier === 'archive') where.id = LessThan(0);
   return where;
 }
@@ -94,6 +109,9 @@ export function isFresh(publishedTs: Date | null | undefined, publishedAt: strin
   if (Number.isNaN(t)) return false;
   return now.getTime() - t <= hours * 3600 * 1000 && t <= now.getTime() + 3600 * 1000;
 }
+
+/** 원제가 한국어인가(수집기도 같은 뜻으로 국내 · 해외를 가른다) */
+const isKoreanTitle = (t: string | null | undefined) => /[가-힣]/.test(t || '');
 
 /**
  * NEWS-ADDICT-1 ■2: 목록 차례 = 보도일 새 것부터 · 보도일이 빈 행은 맨 뒤에 들어온 차례(id)로.
@@ -183,6 +201,7 @@ export class ArticlesService implements OnModuleInit {
       title: r.title,
       source: r.source,
       sourceUrl: r.source_url,
+      outlet: shownOutlet(r.source, r.original_title || r.title, r.source_url),
       publishedAt,
       publishedTs,
       sourceGrade: r.source_grade ?? null,
@@ -225,7 +244,7 @@ export class ArticlesService implements OnModuleInit {
       // 저장된 묶음(수집기가 최근 30일을 채움). 아직 비어 있으면 계산 길로.
       const f = this.flags;
       const stored: any[] = await this.q(
-        `SELECT id, title, summary, source, source_url, published_at, category, cluster_id, cluster_size,
+        `SELECT id, title, original_title, summary, source, source_url, published_at, category, cluster_id, cluster_size,
                 ${f.publishedTs ? 'published_ts' : 'NULL AS published_ts'}, ${f.sourceGrade ? 'source_grade' : 'NULL AS source_grade'},
                 ${f.urlResolve ? `url_resolve->'scale'->>'v' AS scale` : 'NULL AS scale'}
            FROM articles WHERE ${visibleSql(f)} AND cluster_id IS NOT NULL AND cluster_size > 1
@@ -313,6 +332,8 @@ export class ArticlesService implements OnModuleInit {
       // NEWS-ADDICT-6 ■3: 원문이 잘렸다는 마지막 문장은 보일 때 뺀다(저장된 글은 그대로)
       const summary = shownSummary(a.summary);
       return Object.assign(a, {
+        // NEWS-ADDICT-7 ■4: 매체 이름 자리의 주소 · 모음 사이트 이름은 보일 때 바꾼다 · 한국어로 쓴 기사는 국내 매체로 읽는다
+        source: shownOutlet(a.source, a.originalTitle || a.title, a.sourceUrl), isForeign: a.isForeign && !isKoreanTitle(a.originalTitle),
         summary, teaser: a.teaser && summary !== a.summary ? summary.replace(/\s+/g, ' ').slice(0, 220) || null : a.teaser,
         publishedTs: p, sourceGrade: x?.grade ?? null, isFresh: isFresh(p, a.publishedAt, hours), scale: x?.scale ?? null,
       });
@@ -481,11 +502,18 @@ export class ArticlesService implements OnModuleInit {
   }
 
   /** NEWS-ADDICT-2 ■4: 「오늘 들어온 소식」 세 칸의 조건 — 수(today-counts)와 목록(today-list)이 같은 조건을 쓴다. */
+  /** 국내 · 해외(NEWS-ADDICT-7): 해외로 표시됐어도 원제가 한국어면 국내로 센다 — 수집을 거치지 않고 들어온 줄의 표시가 틀려 있다. 표시 값은 고치지 않는다. */
+  private byLang(extra: FindOptionsWhere<Article>, foreign: boolean): FindOptionsWhere<Article>[] {
+    const title = (not: string) => Raw((a) => `COALESCE(${a}, '') ${not}~ '[가-힣]'`) as FindOperator<string>;
+    if (foreign) return [this.where({ ...extra, isForeign: true, originalTitle: title('!') })];
+    return [this.where({ ...extra, isForeign: false }), this.where({ ...extra, isForeign: true, originalTitle: title('') })];
+  }
+
   private todayScope(from: Date, to: Date) {
     const createdAt = Between(from, to);
     return {
-      articles: this.where({ createdAt, isForeign: false }),
-      world: this.where({ createdAt, isForeign: true }),
+      articles: this.byLang({ createdAt }, false),
+      world: this.byLang({ createdAt }, true),
       broadcasts: this.where({ createdAt }, 'broadcast'),
     };
   }
@@ -513,6 +541,7 @@ export class ArticlesService implements OnModuleInit {
     const select = {
       id: true,
       title: true,
+      originalTitle: true,
       source: true,
       sourceUrl: true,
       publishedAt: true,
@@ -521,7 +550,7 @@ export class ArticlesService implements OnModuleInit {
     const rowOf = (a: Article) => ({
       id: Number(a.id),
       title: a.title,
-      source: a.source,
+      source: shownOutlet(a.source, a.originalTitle || a.title, a.sourceUrl),
       sourceUrl: a.sourceUrl,
       publishedAt: a.publishedAt ?? null,
       collectedDay: a.createdAt ? kstDayRange(a.createdAt.getTime()).day : null,
@@ -561,9 +590,9 @@ export class ArticlesService implements OnModuleInit {
       to,
     );
     const [articles, broadcasts, world, wa, wb, ww] = await Promise.all([
-      bucket(scope.articles, this.where({ isForeign: false })),
+      bucket(scope.articles, this.byLang({}, false)),
       bucket(scope.broadcasts, this.where({}, 'broadcast'), (r) => this.foldBroadcasts(r)),
-      bucket(scope.world, this.where({ isForeign: true })),
+      bucket(scope.world, this.byLang({}, true)),
       this.articleRepo.count({ where: weekScope.articles }),
       this.countEpisodes(weekScope.broadcasts),
       this.articleRepo.count({ where: weekScope.world }),
@@ -700,7 +729,7 @@ export class ArticlesService implements OnModuleInit {
       const f = this.flags;
       const conf = fieldProfile().news_fields;
       this.countryLoading = this.q(
-        `SELECT id, title, summary, source, source_url, left(published_at::text, 10) AS day,
+        `SELECT id, title, original_title, summary, source, source_url, left(published_at::text, 10) AS day,
                 ${f.clusterId ? 'cluster_id' : 'NULL AS cluster_id'}, url_resolve->'countries' AS countries
            FROM articles WHERE ${visibleSql(f)}
             AND (url_resolve->'countries' IS NOT NULL${f.clusterId ? ' OR cluster_id IS NOT NULL' : ''})`,
@@ -720,6 +749,18 @@ export class ArticlesService implements OnModuleInit {
   private countryPick(days: number, field?: string) {
     const known = (fieldProfile().news_fields?.rules || []).some((r) => r.key === field);
     return { since: sinceDay(kstDayRange(Date.now()).day, days), field: known ? field : undefined };
+  }
+
+  /**
+   * NEWS-ADDICT-7 ■2: 대문 「분야별 기사」의 재료 — 최근 HOME_FIELD_DAYS 날의 국내 기사를 칸마다 나눈다(묶음 단위 · 새 것부터).
+   * 칸 = 기사의 분야(나라별 화면과 같은 낱말) · 「중독정책」과 「중독사회와 회복」은 기사의 분류. 분류 값은 고치지 않는다.
+   */
+  async getHomeFields() {
+    const since = sinceDay(kstDayRange(Date.now()).day, HOME_FIELD_DAYS);
+    const where = this.where({ publishedAt: MoreThanOrEqual(since) as any });
+    const { items } = await this.groupedPage(where, 1, HOME_FIELD_TAKE);
+    const conf = fieldProfile().news_fields;
+    return homeFieldLists(items.filter((a) => !a.isForeign), fieldMatcher(conf?.rules || [], conf?.ignore), categoryKeyFor);
   }
 
   /** 나라마다 기사 수(많은 순) */

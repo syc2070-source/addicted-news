@@ -136,6 +136,8 @@ export interface FieldProfile {
      * figurative_only = 홑 낱말(word)이 빗댄 꼴(바로 뒤 figurative_after)로만 나오고 다른 분야 낱말이 없음 ·
      * body_once = 센 낱말이 제목에 없고 본문에 한 자리만 · body_chars = 본문을 읽는 길이(기본 6000 = raw_body 길이).
      */
+    /** NEWS-ADDICT-7 ■1: 정오 수집을 거치지 않고 들어온 줄을 판정할 때 판정 글 뒤에 붙이는 말(second_intake.ts) */
+    second_intake_note?: string;
     keyword_archive?: {
       body_chars?: number;
       figurative_only?: { enabled?: boolean; word?: string; figurative_after?: string[]; field_words_extra?: string[] };

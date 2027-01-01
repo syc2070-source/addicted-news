@@ -16,6 +16,7 @@ import {
   OTHER_GROUP,
   subtypeIdsOfGroups,
 } from '../crawler/keyword_groups';
+import { pendingSql } from '../crawler/second_intake';
 import { outletCountryOf, regionOf } from './place';
 
 export const EXPORT_PAGE = 200;
@@ -170,6 +171,7 @@ export function buildExportSql(
   if (q.kind === 'article')
     where.push(`(source_type IS NULL OR source_type <> 'broadcast')`);
   if (cols.tier) {
+    where.push(`NOT (${pendingSql()})`); // NEWS-ADDICT-7 ■1: 판정 전인 줄은 내보내지 않는다
     if (q.tier === 'all')
       where.push(`COALESCE(tier, 'publish') IN ('publish', 'archive')`);
     else where.push(`COALESCE(tier, 'publish') = ${p(q.tier)}`);

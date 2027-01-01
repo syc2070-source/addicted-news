@@ -400,14 +400,16 @@ export function judgeComplete(j: JudgeFields): boolean {
   return j.categoryFit !== undefined && j.isIncident !== undefined && j.confidence !== undefined;
 }
 
-/** 판정 3필드만 요청. 누락 시 1회 재요청. 최종 미완성이면 부분(또는 빈) 결과 반환. */
+/** 판정 3필드만 요청. 누락 시 1회 재요청. 최종 미완성이면 부분(또는 빈) 결과 반환. note = 지시 글 뒤에 붙이는 말(NEWS-ADDICT-7 ■1 · 정오 수집은 비워 둠). */
 export async function judgeArticleFields(
   title: string,
   body: string,
   category: string,
+  note = '',
 ): Promise<JudgeFields> {
   if (!deepseekAvailable || !deepseek) return {};
   let out: JudgeFields = {};
+  const system = judgeSystem() + (note ? `\n${note}` : '');
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     const strict = attempt === 2;
@@ -416,7 +418,7 @@ export async function judgeArticleFields(
       const params: Record<string, unknown> = {
         model: DEEPSEEK_MODEL,
         messages: [
-          { role: 'system', content: ensureJsonWord(strict ? `${JUDGE_RETRY_SYSTEM}\n\n${judgeSystem()}` : judgeSystem()) },
+          { role: 'system', content: ensureJsonWord(strict ? `${JUDGE_RETRY_SYSTEM}\n\n${system}` : system) },
           {
             role: 'user',
             content: ensureJsonWord(

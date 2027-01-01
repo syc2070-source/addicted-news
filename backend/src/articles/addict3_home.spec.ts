@@ -215,13 +215,15 @@ describe('NEWS-ADDICT-3 ■5 — 오늘 수와 최근 7일 수', () => {
     const repo = {
       query: () => Promise.resolve([{ exists: true }]),
       findOne: () => Promise.resolve({ createdAt: latest }),
-      find: (o: any) => {
+      find: (q: any) => {
+        const o = { ...q, where: [q.where].flat()[0] };
         calls.push({ fn: 'find', where: o.where });
         const v = o.where.createdAt?.value;
         const n = v && o.where.sourceType === 'broadcast' && v[1].getTime() - v[0].getTime() > 2 * 86400000 ? 23 : 0;
         return Promise.resolve(Array.from({ length: n }, (_, i) => ({ id: i + 1 })));
       },
-      count: (o: any) => {
+      count: (q: any) => {
+        const o = { ...q, where: [q.where].flat()[0] };
         calls.push({ fn: 'count', where: o.where });
         const w = o.where;
         if (!w.createdAt) return Promise.resolve(51);

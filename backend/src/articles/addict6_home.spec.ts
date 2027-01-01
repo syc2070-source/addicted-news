@@ -80,11 +80,11 @@ describe('■5 분야별 기사 칸', () => {
   it('대표 기사가 이레보다 앞서도 같은 소식의 새 기사가 있으면 빈 칸이 아니다', () => {
     const m = (day: string) => ({ clusterMembers: [{ publishedAt: day }] });
     expect(ids(pick([a(1, '2026-12-20', 'notice', m('2026-12-21'))]).rows)).toEqual([1]);
-    expect(pick([a(1, '2026-12-19', 'notice', m('2026-12-20'))]).quiet).toBe(true);
+    expect(pick([a(1, '2026-12-12', 'notice', m('2026-12-13'))]).quiet).toBe(true);
   });
 
-  it('최근 7일에 국내 기사가 없으면 빈 칸 · 모자라면 그 앞의 국내 기사로 채운다', () => {
-    expect(pick([a(1, '2026-12-27', 'national', { isForeign: true }), a(2, '2026-12-20', 'national')])).toMatchObject({ quiet: true, rows: [] });
+  it('최근 14일(NEWS-ADDICT-7)에 국내 기사가 없으면 빈 칸 · 모자라면 그 앞의 국내 기사로 채운다', () => {
+    expect(pick([a(1, '2026-12-27', 'national', { isForeign: true }), a(2, '2026-12-13', 'national')])).toMatchObject({ quiet: true, rows: [] });
     expect(ids(pick([a(1, '2026-12-21', 'notice'), a(2, '2026-12-20', 'regional'), a(3, '2026-12-01', 'national'), a(4, '2026-12-19', 'notice')]).rows)).toEqual([2, 1, 4]);
   });
 });

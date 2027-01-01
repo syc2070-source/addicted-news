@@ -32,7 +32,7 @@ Render Web Service → Environment 에 아래 키를 설정하세요.
 | 키 | 값 |
 |----|-----|
 | `SKIP_DAILY_CHECK` | `<설정필요>` |
-| `MAX_FOREIGN_ARTICLES` | `<설정필요>` |
+| `FOREIGN_PER_RUN` | `<설정필요>` |
 | `ENABLE_IMAGE_EXTRACT` | `<설정필요>` |
 | `ENABLE_AI_IMAGE` | `<설정필요>` |
 | `CRAWL_SOURCE_TYPES` | `<설정필요>` (선택) |

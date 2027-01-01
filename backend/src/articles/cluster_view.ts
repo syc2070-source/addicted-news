@@ -5,6 +5,7 @@
 // ============================================================
 import { ClusterInfo, gradeRank } from '../crawler/event_cluster';
 import { isSameArticle } from '../crawler/dedup';
+import { pendingSql } from '../crawler/second_intake';
 import { ScaleValue, groupScale } from '../crawler/article_scale';
 
 export type GroupMode = 'cluster' | 'none';
@@ -30,6 +31,8 @@ export interface LightRow {
   scale?: ScaleValue | null;
   /** NEWS-ADDICT-4 ■2: 이 글이 되풀이해 쓰는 긴 낱말(repeatedTerms) — 묶이지 않은 같은 사안을 알아보는 데 쓴다 */
   terms?: string[];
+  /** NEWS-ADDICT-7 ■4: 화면에 보일 매체 이름(source 는 저장된 값 그대로 · 묶음 셈에 쓴다) */
+  outlet?: string;
 }
 
 export interface Group {
@@ -81,7 +84,7 @@ export function membersOf(info: ClusterInfo | null, shown: number, light: Map<nu
     kept.push(r);
     if (kept.length >= max) break;
   }
-  return kept;
+  return kept.map((r) => (r.outlet === undefined || r.outlet === r.source ? r : { ...r, source: r.outlet }));
 }
 
 export interface TopPick {
@@ -504,6 +507,6 @@ export function visibleSql(flags: { deletedAt: boolean; tier: boolean }, alias =
   const a = alias ? `${alias}.` : '';
   const parts = [`${a}blocked = false`, `(${a}source_type IS NULL OR ${a}source_type <> 'broadcast')`];
   if (flags.deletedAt) parts.push(`${a}deleted_at IS NULL`);
-  if (flags.tier) parts.push(`${a}tier = 'publish'`);
+  if (flags.tier) parts.push(`${a}tier = 'publish'`, `NOT (${pendingSql(alias)})`);
   return parts.join(' AND ');
 }

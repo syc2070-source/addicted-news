@@ -110,6 +110,7 @@ export interface BackfillResult {
   failed: number;
 }
 
+// NEWS-ADDICT-7: 수집을 거치지 않고 들어온 줄(901건 포함)은 고치지 않는다(source_grade 가 차면 그 줄을 가를 수 없다) · 값을 채우면 updated_at 도 바꾼다
 export async function backfillGoogleUrls(opts: {
   query: QueryFn;
   decode: (url: string) => Promise<string | null>;
@@ -123,6 +124,7 @@ export async function backfillGoogleUrls(opts: {
     `SELECT id, source_url, google_url, source, outlet_id, title, original_title, url_resolve FROM articles
       WHERE source_url LIKE 'https://news.google.com/%'
         AND COALESCE(url_resolve->>'status', '') <> 'failed'
+        AND NOT (raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL)
       ORDER BY id ASC LIMIT $1`,
     [opts.limit ?? BACKFILL_LIMIT],
   );
@@ -138,7 +140,7 @@ export async function backfillGoogleUrls(opts: {
     const plan = planResolution(row, decoded);
     if (plan.ok) {
       await opts.query(
-        `UPDATE articles SET source_url = $2, google_url = $3, source = $4, outlet_id = $5, url_resolve = $6::jsonb
+        `UPDATE articles SET source_url = $2, google_url = $3, source = $4, outlet_id = $5, url_resolve = $6::jsonb, updated_at = now()
            ${opts.gradeColumn ? `, source_grade = 'press'` : ''}
          WHERE id = $1`,
         [plan.id, plan.sourceUrl, plan.googleUrl, (plan.source || '').slice(0, 100), (plan.outletId || '').slice(0, 100) || null,

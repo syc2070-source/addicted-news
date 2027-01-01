@@ -113,8 +113,10 @@
     if (!top.length) return ''; // ADDICT-4 ■2: 전국 사안이 없는 날은 칸을 두지 않는다
     var first = top[0];
     var win = first.topWindow === '7d' ? M.top.window7d : M.top.window72h;
-    var card = '<article class="topCard">' +
-      '<div class="topImage">' + img(first.imageUrl) + '</div>' +
+    // NEWS-ADDICT-7 ■7: 그림이 없으면 그림 칸을 두지 않는다(글이 칸 너비를 다 쓴다)
+    var pic = img(first.imageUrl);
+    var card = '<article class="topCard' + (pic ? '' : ' noImage') + '">' +
+      (pic ? '<div class="topImage">' + pic + '</div>' : '') +
       '<div class="topText">' + metaLine(first) +
         '<h3 class="topTitle"><a href="' + href(first.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(first.title)) + '</a></h3>' +
         '<p class="summary3">' + esc(first.summary || first.teaser || '') + '</p>' +
@@ -346,7 +348,11 @@
       api('/articles/top'),
       api('/articles/today-counts'),
       api('/articles/latest-paged?kind=broadcast&limit=100&page=1&group=none'),
-      Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=40&foreign=0'); })),
+      // NEWS-ADDICT-7 ■2: 칸마다의 기사(기사의 분야로 나눈 것). 못 읽으면 옛 길(분류)로.
+      api('/articles/home-fields').then(function (by) {
+        return by ? FIELDS.map(function (f) { return by[f[0]] || null; })
+          : Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=40&foreign=0'); }));
+      }),
       api('/articles/latest-paged?limit=60&page=1&foreign=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
       api('/articles/today-list'),
@@ -355,7 +361,7 @@
   }).then(function (r) {
     var top = r[0], counts = r[1], casts = r[2], byField = r[3], grouped = r[4], version = r[5], todayList = r[6], countries = r[7];
     var picked = window.HomeRules.pickFields(
-      FIELDS.map(function (f, i) { return { key: f[0], items: byField[i] }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
+      FIELDS.map(function (f, i) { return { key: f[0], items: byField[i], after: f[0] === 'policy' }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
     app.innerHTML = headHtml() + '<main>' +
       topSection(top) + todaySection(todayList, counts) + fieldsSection(picked) +
       countrySection(grouped, (top || []).slice(0, 3), picked.seen, countries) + broadcastSection(casts) + (M.enc ? '<div id="encSlot"></div>' : '') +
@@ -380,7 +386,11 @@
     // 그림이 깨지면 빈 파랑 칸으로(외부 그림 · 대체 글 없음)
     var imgs = app.querySelectorAll('img');
     for (var i = 0; i < imgs.length; i++) {
-      imgs[i].addEventListener('error', function () { this.remove(); });
+      imgs[i].addEventListener('error', function () {
+        var box = this.parentNode;
+        this.remove();
+        if (box && box.className === 'topImage') { box.parentNode.classList.add('noImage'); box.remove(); }
+      });
     }
   }).catch(function (e) {
     // 글 파일을 못 읽었거나 그리다 깨짐 — 빈 화면 대신 한 줄(글 파일이 없으면 영어 한 줄)

@@ -67,8 +67,10 @@
 ```sql
 -- 둘째 수집기의 줄(2026-12-28 에 표 전체에서 901줄 · 날짜와 시각으로 가린 901줄과 하나도 다르지 않음)
 raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL
+  AND created_at < '2026-12-28T00:00:00+09:00'   -- 2027-01-01 에 더함(아래)
 ```
 
+- 2026-12-31 과 2027-01-01 에 같은 수집기가 175줄을 더 넣었다. 이 줄들은 901건이 아니다. `judge_status` 로 가른다: `intake_passed`(판정을 통과 · 실림) · `intake_archived`(보관). 비어 있으면 판정을 기다리는 줄이고 사이트에는 나오지 않는다.
 - `origin = 'statory'` 로 가르면 안 된다. 901건 가운데 570건만 그렇고, 이 값이 있는 줄은 표 전체에 1,074건이다.
 - 이 줄들에는 아무 값도 쓰지 않는다. 셀 때는 빼는 것을 권한다.
 
@@ -82,7 +84,8 @@ SELECT id, title, source, is_foreign, category, published_at,
   FROM articles
  WHERE tier = 'publish' AND blocked = false AND deleted_at IS NULL
    AND (source_type IS NULL OR source_type <> 'broadcast')
-   AND NOT (raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL)
+   AND NOT (raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL
+            AND judge_status IS DISTINCT FROM 'intake_passed')
  ORDER BY published_at DESC, id DESC;
 
 -- 필리핀 일을 다룬 기사

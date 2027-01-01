@@ -65,7 +65,7 @@ addictionnews.net 에 새 기사가 흐르게 한다.
 | `DB_NAME` | `<설정필요>` | Supabase |
 | `DEEPSEEK_API_KEY` | `<설정필요>` | 요약용 |
 | `DEEPSEEK_MODEL` | `deepseek-v4-flash` | |
-| `MAX_FOREIGN_ARTICLES` | `100` | |
+| `FOREIGN_PER_RUN` | `200` | |
 | `ENABLE_IMAGE_EXTRACT` | `true` | og:image 추출 |
 | `STATORY_API_URL` | `<설정필요, 안 쓰면 생략>` | 선택 |
 | `STATORY_NEWS_QUERY` | `<선택>` | |
@@ -104,4 +104,4 @@ addictionnews.net 에 새 기사가 흐르게 한다.
 
 ## 조정하고 싶을 때
 - 실행 시각: `schedule` (UTC). 상한 시간: `CRAWL_TIMEOUT_MS`(ms).
-- RSS 타임아웃: `RSS_TIMEOUT_MS`(ms). 외국기사 상한: `MAX_FOREIGN_ARTICLES`.
+- RSS 타임아웃: `RSS_TIMEOUT_MS`(ms). 외국기사 상한: `FOREIGN_PER_RUN`.
