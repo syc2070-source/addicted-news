@@ -27,8 +27,8 @@ describe('■1 회복 과정 기사', () => {
   it('recovery 만 싣는다 · 답이 없거나 몫이 없으면 그대로', async () => {
     const t = '중독 회복 시설 문 열어';
     expect(await isRecoveryStory(t, '', ask('recovery'))).toBe(true);
-    for (const k of ['incident', 'other']) expect(await isRecoveryStory(t, '', ask(k))).toBe(false);
-    for (const k of ['x', null]) expect(await isRecoveryStory(t, '', ask(k))).toBeNull();
+    for (const k of ['incident', 'other', 'x']) expect(await isRecoveryStory(t, '', ask(k))).toBe(false);
+    expect(await isRecoveryStory(t, '', ask(null))).toBeNull();
     const a = ask('recovery');
     expect(await isRecoveryStory(t, '', a, () => false)).toBeNull();
     expect(a).not.toHaveBeenCalled();
@@ -57,6 +57,7 @@ describe('■1 회복 과정 기사', () => {
     const [drug, rec] = ['알코올·약물중독', recoveryCategory()];
     expect(judgeApart({ tier: 'archive', category: drug }, '마약 투약 혐의 딛고 회복 중인 근황')).toBe(true);
     expect(judgeApart({ tier: 'archive', category: drug }, '마약 투약 혐의 항소심 선고')).toBe(false);
+    for (const t of ['대구지법 서부지원, 필로폰 투약 30대 징역형', '마약 투약 20대 징역 2년·치료감호 선고']) expect(judgeApart({ tier: 'archive', category: drug }, t)).toBe(false);
     expect(judgeApart({ tier: 'publish', category: rec }, '필로폰 투약 혐의로 구속')).toBe(true);
     expect(judgeApart({ tier: 'publish', category: rec }, '중독 회복 시설 문 열어')).toBe(false);
     expect(judgeApart({ tier: 'publish', category: drug }, '필로폰 투약 혐의로 구속')).toBe(false);
@@ -126,6 +127,7 @@ describe('■4 ~ ■9 화면', () => {
     expect(cut('건강경고 강화 - 아시아경제', '아시아경제')).toBe('건강경고 강화');
     expect(cut('건강경고 강화 - 뉴스1 - 뉴스1')).toBe('건강경고 강화');
     expect(cut('경고문구 강해졌다 - https://www.thedailyeconomy.kr/')).toBe('경고문구 강해졌다');
+    expect(cut('호외 - 울산매일 - 울산최초, 최고의 조간신문', '울산매일 - 울산최초, 최고의 조간신문')).toBe('호외');
     expect(cut('난제들 - 61. 스마트폰 중독 - kmkj.kr', 'kmkj.kr')).toBe('난제들 - 61. 스마트폰 중독');
     expect(cut("빚, 그리고 이혼 - 도박 중독자의 '바닥'과 '회복' 이야기", '오마이뉴스')).toBe("빚, 그리고 이혼 - 도박 중독자의 '바닥'과 '회복' 이야기");
   });

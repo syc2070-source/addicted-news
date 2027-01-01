@@ -147,6 +147,8 @@ type Candidate = {
   sourceId?: string;
   /** NEWS-Q3 ■1: 묶음 둘째 기사(관문 건너뛰고 대표 판정 상속) — 저장 때 제목 닮음 중복으로 버리지 않는다 */
   clusterMember?: boolean;
+  /** NEWS-ADDICT-8: 이름이 닮아도 다른 글인 출처(같은 법의 다른 법안) — 주소와 같은 제목만 중복으로 본다 */
+  judgeEach?: boolean;
   /** NEWS-Q11 ■3: 핵심어 묶음(저장 때 묶음별 저장·보관 수) */
   kwGroups?: string[];
   /** NEWS-Q13 ■4: 방송 관문 partial 기록(runs broadcastPartials) — 저장되면 id 를 채운다 */
@@ -565,12 +567,14 @@ async function sweepIntake(maxCalls = Infinity, maxMs = Infinity): Promise<Intak
   return si;
 }
 
-/** NEWS-ADDICT-8 ■1: 싣지 않기로 한 기사 가운데 회복 과정 기사는 싣는다(recovery.ts). 못 물으면 관문의 결정 그대로. */
+/** NEWS-ADDICT-8 ■1: 싣지 않기로 한 기사 가운데 회복 과정 기사는 싣는다(recovery.ts). 못 물으면 판정 없음으로 두어 다음 실행이 다시 본다. */
 const RECOVERED = 'recovery_story';
 const recoveryRoom = () => !deepseekDown() && RUN.budget.canStart(deepseekStats.calls);
 async function keepRecovery(d: TierDecision, title: string, text: string): Promise<TierDecision> {
   if (d.tier === 'publish' || d.reason === 'judgment_missing') return d;
-  if (!(await isRecoveryStory(title, text, askDeepSeekJson, recoveryRoom))) return d;
+  const story = await isRecoveryStory(title, text, askDeepSeekJson, recoveryRoom);
+  if (story === null) return { tier: 'reject', reason: 'judgment_missing' };
+  if (!story) return d;
   console.log(`  │   🌱 회복 과정 기사(${d.reason} → 실림): ${title.slice(0, 40)}`);
   return { tier: 'publish', reason: RECOVERED };
 }
@@ -1820,7 +1824,7 @@ async function judgeSource(
         sourceUrl, googleUrl, imageUrl, origin: 'crawler', isTop: false, isFeature: false,
         publishedAt, lang, isForeign, blocked: false, blockedReason: null,
         sourceType: conf.sourceType, outletId,
-        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, countries: pack.countries ?? null, sourceId: conf.id, kwGroups,
+        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, countries: pack.countries ?? null, sourceId: conf.id, judgeEach: conf.judgeEach, kwGroups,
       });
     }
 
@@ -2125,7 +2129,8 @@ async function isDuplicateInDb(repo: any, c: Candidate): Promise<boolean> {
   if (c.googleUrl && await repo.findOne({ where: { googleUrl: c.googleUrl } })) return true;
   if (await repo.findOne({ where: { title: c.title, publishedAt: c.publishedAt, source: c.source } })) return true;
   // NEWS-Q3 ■1: 묶음 기사는 "같은 사건 다른 매체"라서 싣는다(제목 닮음 중복 검사 건너뜀 · 같은 URL·같은 제목만 막음).
-  if (c.clusterMember) return false;
+  // NEWS-ADDICT-8: 같은 법의 다른 법안(judge_each)도 이름이 닮았을 뿐 다른 글이다
+  if (c.clusterMember || c.judgeEach) return false;
   // v5.2 #4: 같은 날짜만 → 최근 3일 창으로 확장(매체별 게재일 차이 흡수)
   const window = recentYmdWindow(c.publishedAt, 3);
   const nearbyArticles = await repo.find({ where: window.map((d) => ({ publishedAt: d })) });
@@ -2178,7 +2183,7 @@ async function saveCandidates(list: Candidate[]) {
     const isBroadcast = c.sourceType === BROADCAST_SOURCE_TYPE;
     const sameHit = RUN.known.sameArticle({
       url: c.sourceUrl, googleUrl: c.googleUrl, title: c.title, originalTitle: c.originalTitle,
-      source: isBroadcast ? null : c.source, ts: isBroadcast ? null : c.publishedTs?.getTime() ?? null,
+      source: isBroadcast || c.judgeEach ? null : c.source, ts: isBroadcast ? null : c.publishedTs?.getTime() ?? null,
     });
     if (sameHit || await isDuplicateInDb(repo, c)) {
       dup++;
@@ -2210,7 +2215,7 @@ async function saveCandidates(list: Candidate[]) {
     const afterInsert = async (id: number | null) => {
       RUN.known.addSaved({
         url: c.sourceUrl, googleUrl: c.googleUrl, title: c.title, originalTitle: c.originalTitle,
-        source: isBroadcast ? null : c.source, ts: isBroadcast ? null : c.publishedTs?.getTime() ?? null,
+        source: isBroadcast || c.judgeEach ? null : c.source, ts: isBroadcast ? null : c.publishedTs?.getTime() ?? null,
       });
       await writeRowExtras(q, id, extras, RUN.flags, console.warn, c.sourceUrl);
       if (c.sourceId) {

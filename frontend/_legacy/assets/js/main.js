@@ -647,6 +647,8 @@ function cutOutlet(title, source) {
   var t = String(title || '');
   var flat = function (s) { return String(s || '').toLowerCase().replace(/[^가-힣a-z0-9]/g, ''); };
   var before = '';
+  var full = ' - ' + source;
+  if (source && t.length > full.length && t.slice(-full.length) === full) { before = flat(source); t = t.slice(0, -full.length); }
   for (var n = 0; n < 2; n++) {
     var i = t.lastIndexOf(' - ');
     var tail = t.slice(i + 3);
