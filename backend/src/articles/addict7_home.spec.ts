@@ -102,6 +102,19 @@ describe('■5 요약을 지은 쪽의 사정을 말하는 문장', () => {
       '기사에는 벌금 액수도 함께 실렸다.',
     ]) expect([s, machineTalk(s)]).toEqual([s, null]);
   });
+  it('기사 내용인 문장은 빼지 않는다(검토에서 나온 줄)', () => {
+    for (const t of [
+      '기사에 따르면 그동안 행정기관이 제출 서류에 의존해 해지 여부를 제때 파악하기 어려웠고, 형평성 문제가 제기돼 왔다.',
+      '택시기사의 마약 투약 여부는 확인되지 않았다.',
+      '공개된 영상에는 피해자의 얼굴이 담겨 있지 않다.',
+      '복용 전 의사에게 추가 정보를 확인해야 한다.',
+    ]) expect(shownSummary(`${fact} ${t}`)).toBe(`${fact} ${t}`);
+    expect(shownSummary('기사 제목과 일부 내용만 확인된 상태로, 게임 중독을 벗어난 사연을 다룬다.')).toBe('게임 중독을 벗어난 사연을 다룬다.');
+  });
+  it('기사 내용이 섞인 문장은 그 마디를 남긴다', () => {
+    expect(shownSummary('이들은 부당이득을 취한 것으로 전해졌으며, 구체적인 수법은 확인된 범위에서만 알려졌다.')).toBe('이들은 부당이득을 취한 것으로 전해졌다.');
+    expect(shownSummary('어떤 활동으로 상을 받았는지는 기사에 드러나지 않지만, 학생들이 직접 예방 활동에 나섰다는 점에서 의미가 있다.')).toBe('학생들이 직접 예방 활동에 나섰다는 점에서 의미가 있다.');
+  });
   it('문장 머리의 「확인된 범위에서」는 그 말만 뗀다', () => {
     expect(shownSummary(`${fact} 확인된 범위에서 이 소식은 첫 사례다.`)).toBe(`${fact} 이 소식은 첫 사례다.`);
   });
@@ -124,5 +137,13 @@ describe('■1 판정을 기다리는 줄은 공개 쪽 어디에도 안 나간�
     expect(visibleSql({ deletedAt: true, tier: true })).toContain('judge_status IS NULL');
     const e = buildExportSql({ since: null, kind: 'all', tier: 'publish', cursor: null }, { tier: true, sourceGrade: true, clusterId: true, deletedAt: true, publishedTs: true });
     expect(e.sql).toContain('judge_status IS NULL');
+  });
+});
+
+describe('NEWS-ADDICT-7 ■4 점이 든 매체 이름과 차림표 꼬리', () => {
+  it('Law.com 은 이름 그대로 · 소문자 주소는 이름으로 · 차림표 이름은 매체로 쓰지 않는다', () => {
+    expect(shownOutlet('Law.com', 'x', 'https://www.law.com/1')).toBe('Law.com');
+    expect(shownOutlet('GOV.UK', 'x', 'https://www.gov.uk/1')).toBe('GOV.UK');
+    expect(shownOutlet('네이버뉴스', '중독 예방 - 분야별정보', 'https://zz-none.go.kr/1')).toBe('zz-none.go.kr');
   });
 });

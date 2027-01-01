@@ -11,6 +11,10 @@ import { titleTail } from '../crawler/spam_publisher';
 const ADDRESS = /^https?:\/\/|^www\.|^[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/?$/i;
 const COLLECTOR = /^(google ?news|구글 ?뉴스|네이버 ?뉴스|naver ?news|다음 ?뉴스|daum|네이트|nate|gdelt|mediacloud)(\s*\(.*\))?$/i;
 const COLLECTOR_HOST = /(^|\.)(google|naver|daum|nate|gdeltproject)\.(com|net|org)$/i;
+/** 주소처럼 생겼지만 그것이 이름인 매체(Law.com · GOV.UK · Phys.org): 큰 글자가 든 점 이름 */
+const DOTTED_NAME = /^(?=.*[A-Z])[\w-]+(\.[\w-]+)+$/;
+/** 제목 꼬리에 오지만 매체가 아닌 말(기관 누리집의 차림표 이름) */
+const NOT_TAIL = /^(분야별 ?정보|보도자료|공지사항|알림마당|자료실|새 ?소식|뉴스|홈)$/;
 const MAX_TAIL = 60;
 
 let table: Record<string, string> | null = null;
@@ -45,7 +49,7 @@ function nameOfHost(host: string): string {
 /** 매체 이름이 아니라 주소나 모음 사이트 이름인가 */
 export function isNotOutlet(name: string): boolean {
   const s = name.trim();
-  return !s || ADDRESS.test(s) || COLLECTOR.test(s);
+  return !s || (ADDRESS.test(s) && !(DOTTED_NAME.test(s) && !/^www\./i.test(s))) || COLLECTOR.test(s);
 }
 
 export function shownOutlet(source: string | null | undefined, title: string | null | undefined, url: string | null | undefined): string {
@@ -57,7 +61,7 @@ export function shownOutlet(source: string | null | undefined, title: string | n
     if (own && !COLLECTOR_HOST.test(own)) return nameOfHost(own) || own;
   }
   const tail = titleTail(String(title ?? ''));
-  const named = tail && tail.length <= MAX_TAIL && !isNotOutlet(tail) ? tail : '';
+  const named = tail && tail.length <= MAX_TAIL && !isNotOutlet(tail) && !NOT_TAIL.test(tail) ? tail : '';
   const host = hostOf(String(url ?? ''));
   const original = host && !COLLECTOR_HOST.test(host) ? host : '';
   const byHost = original ? nameOfHost(original) : '';

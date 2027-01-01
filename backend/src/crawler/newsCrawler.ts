@@ -50,7 +50,7 @@ import { probeSchema, SchemaFlags } from './schema_probe';
 import { fieldProfile, SourceGrade } from './field_profile';
 import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
-import { CALLS_PER_ARTICLE, DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
+import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
 import { decideTier, effectiveTier, oldDatedTier, Tier } from './tier';
 import { keywordArchiveHit } from './keyword_archive';
 import { statoryPublishedAt } from './statory_date';
@@ -61,8 +61,8 @@ import { alignAiredDates } from './broadcast_aired';
 import { TopicExcludeRule, sweepTopicExcluded, sweepTopicExcludedBroadcasts, topicExcludeHit } from './topic_exclude';
 import { fixWidgetSummary, sweepWidgetSummaries } from './summary_widget';
 import { columnExists } from './schema_probe';
-import { sweepSecondIntake } from './second_intake';
-import { FOREIGN_PER_RUN, foreignAllowance } from './foreign_share';
+import { INTAKE_FIRST_CALLS, IntakeSweep, sweepSecondIntake } from './second_intake';
+import { FOREIGN_PER_RUN, foreignLimits } from './foreign_share';
 import { rejudgeBroadcasts, rejudgeStateFromRuns } from './broadcast_rejudge';
 import { breakerSummaryOf } from './breaker_summary';
 import {
@@ -549,6 +549,17 @@ function deepseekRoomLeft(): boolean {
   }
   crawlStats.capSkip++;
   return false;
+}
+
+/** NEWS-ADDICT-7 ■1: 수집을 거치지 않고 들어온 줄의 판정 한 번. maxCalls = 이번에 쓸 가장 많은 호출 */
+async function sweepIntake(maxCalls = Infinity): Promise<IntakeSweep | null> {
+  if (!RUN.flags.tier || !RUN.query || !deepseekAvailable) return null;
+  const from = deepseekStats.calls;
+  const si = await sweepSecondIntake(RUN.query, judgeArticleFields, {
+    deletedAt: RUN.flags.deletedAt, room: () => deepseekStats.calls - from < maxCalls && deepseekRoomLeft(),
+  });
+  console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음으로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
+  return si;
 }
 
 /** 게이트 거부 사유 → 기존 통계 칸. */
@@ -1419,12 +1430,11 @@ async function judgeSource(
   }
   if (!maybe) return [];
   const src = maybe;
-  // NEWS-ADDICT-7 ■3: 이 출처가 쓸 수 있는 해외 자리. 하루 호출 상한이 먼저 닿는 날도 뒤 출처 몫이 남게, 남은 호출로 살 수 있는 수를 함께 본다.
-  const foreignLeft = Math.min(
-    FOREIGN_CAP - foreignArticleCount,
-    Math.floor((RUN.budget.cap - RUN.budget.usedBefore - deepseekStats.calls) / CALLS_PER_ARTICLE),
+  // NEWS-ADDICT-7 ■3: 이 출처가 쓸 수 있는 해외 자리. 자리와 판정 호출을 따로 나눈다(거부만 나오는 출처가 뒤 출처의 호출까지 쓰지 못하게).
+  const foreignLimit = foreignLimits(
+    FOREIGN_CAP - foreignArticleCount, RUN.budget.cap - RUN.budget.usedBefore - deepseekStats.calls, foreignSourcesLater,
   );
-  const foreignLimit = foreignAllowance(foreignLeft, foreignSourcesLater);
+  const callsAtSource = deepseekStats.calls;
   let foreignTaken = 0;
   // NEWS-Q18 ■4: 503 단락기로 읽지 않은 피드 — 실패 피드 목록 · 경보에 넣지 않고 실행 기록에만
   if (src.breakerSkipped) {
@@ -1650,7 +1660,7 @@ async function judgeSource(
       }
 
       if (isForeign) {
-        if (foreignTaken >= foreignLimit) continue;
+        if (foreignTaken >= foreignLimit.slots || deepseekStats.calls - callsAtSource >= foreignLimit.calls) continue;
         if (!deepseekAvailable) continue;
       }
       // ■2: 하루 DeepSeek 상한
@@ -2310,6 +2320,10 @@ async function main() {
   RUN.flags = await probeSchema(q);
   console.log(`[schema] ${Object.entries(RUN.flags).map(([k, v]) => `${k}=${v ? '있음' : '없음'}`).join(' · ')}`);
   RUN.known = await loadKnownIndex(q, 30);
+  const usedBefore = RUN.flags.crawlRuns ? await usedTodayFromRuns(q) : 0;
+  RUN.budget = new DeepseekBudget(dailyCap(process.env, PROFILE.gate.deepseek_daily_cap), usedBefore);
+  // NEWS-ADDICT-7 ■1: 바로 들어온 줄을 맨 앞에서 한 번 판정한다 — 판정 없는 줄이 새 기사의 층을 정하지 않고, 수집이 호출을 다 쓴 날에도 밀리지 않게.
+  const intakeFirst = await sweepIntake(INTAKE_FIRST_CALLS);
   // NEWS-Q3 ■1: 사건 묶음 기억(최근 108시간 저장분). 실패하면 묶음 없이 옛 동작.
   try {
     RUN.pool = await loadClusterPool(q, RUN.flags, CLUSTER_TEXT);
@@ -2319,8 +2333,6 @@ async function main() {
     RUN.pool = null;
     console.warn('[cluster] 묶음 기억 읽기 실패(묶지 않고 진행):', (e as Error).message);
   }
-  const usedBefore = RUN.flags.crawlRuns ? await usedTodayFromRuns(q) : 0;
-  RUN.budget = new DeepseekBudget(dailyCap(process.env, PROFILE.gate.deepseek_daily_cap), usedBefore);
   console.log(`[deepseek] 하루 상한 ${RUN.budget.cap}회 · 오늘 앞 실행 ${usedBefore}회 · 모델 ${DEEPSEEK_MODEL}`);
 
   // v5.4.1 작업2: rejected_articles 집계로 자동 블랙리스트 재평가(실행 시작 시).
@@ -2613,11 +2625,8 @@ async function main() {
     console.log('[url-backfill] url_resolve 열 없음 — 기존 행 해석은 묶음 SQL 2 적용 뒤부터');
   }
   // NEWS-ADDICT-7 ■1: 이 수집을 거치지 않고 표에 바로 들어온 줄에도 같은 판정(그 전에는 공개 화면에 안 실림 · 지움 0 · 901건은 안 봄)
-  if (RUN.flags.tier && RUN.query && deepseekAvailable) {
-    const si = await sweepSecondIntake(RUN.query, judgeArticleFields, { deletedAt: RUN.flags.deletedAt, room: deepseekRoomLeft });
-    progress.secondIntake = si;
-    console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음 회차로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
-  }
+  // 수집이 도는 사이 들어온 줄과 맨 앞에서 남은 줄을 남은 호출로
+  progress.secondIntake = { first: intakeFirst, last: await sweepIntake() };
   // NEWS-Q3 ■1: 최근 30일 다시 묶어 cluster_id·cluster_size 두 열만(묶음 SQL 3 있을 때만).
   let clusterBackfill: { rows: number; clusters: number; updated: number } | null = null;
   if (RUN.flags.cluster) {

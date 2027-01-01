@@ -8,6 +8,7 @@
 //  · 막힌 피드(blocked): Render 망에서만 막힘(blocked_from_host) = 주 1회(KST 월요일) · 어디서나 403 = 월 1회(KST 1일)만
 //    원 피드를 다시 해 본다. 그 밖의 날은 건너뛰고 대체 피드(구글뉴스 site: 검색)가 읽는다.
 // ============================================================
+import type { IntakeSweep } from './second_intake';
 import type { BackfillRecord, BroadcastApiRecord } from './youtube_api';
 import type { BroadcastFeedStatus } from './broadcast_feeds';
 import type { BroadcastGateStats, RejectNote } from './broadcast_gate';
@@ -302,7 +303,7 @@ export interface RunProgress {
   /** NEWS-Q19 ■4: broadcastSweep = 이미 실린 방송 쓸기 · rejected 의 'broadcast:<id>' = 방송 관문 앞 거름 수 */
   topicExcluded?: { rejected: Record<string, number>; sweep?: TopicExcludeSweep; broadcastSweep?: TopicExcludeSweep };
   /** NEWS-ADDICT-7 ■1: 수집을 거치지 않고 들어온 줄의 판정(실림 · 보관 id) */
-  secondIntake?: { checked: number; passed: number[]; archived: number[]; waiting: number; error?: boolean };
+  secondIntake?: { first: IntakeSweep | null; last: IntakeSweep | null };
   /** NEWS-Q18 ■4: 같은 호스트 503 이 잇달아 나서 이번 실행에서 건너뛴 피드 수(호스트별) */
   hostBreaker503?: { tripped: string[]; skipped: Record<string, number> };
   /** NEWS-Q21 ■1: 실행 시작 위젯 요약 쓸기(읽은 행 · 고친 id) · 이번 실행 저장 직전 고친 수 */

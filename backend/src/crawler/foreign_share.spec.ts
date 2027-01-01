@@ -1,4 +1,4 @@
-import { FOREIGN_PER_RUN, foreignAllowance } from './foreign_share';
+import { CALLS_KEPT, FOREIGN_PER_RUN, foreignAllowance, foreignLimits } from './foreign_share';
 
 /** 출처를 차례대로 돌며 후보를 뽑는다(수집기와 같은 셈) */
 function draw(cands: number[], cap: number): number[] {
@@ -26,4 +26,21 @@ describe('NEWS-ADDICT-7 ■3 해외 기사 자리 나누기', () => {
     expect(foreignAllowance(0, 4)).toBe(0);
   });
   it('한 회차 상한은 200', () => expect(FOREIGN_PER_RUN).toBe(200));
+  it('첫 출처의 후보가 모두 거부돼도 뒤 출처 넷이 모두 판정을 받는다', () => {
+    const cands = [150, 90, 40, 3, 20];
+    let calls = 100 + CALLS_KEPT;
+    let slots = FOREIGN_PER_RUN;
+    const judged = cands.map((n, i) => {
+      const lim = foreignLimits(slots, calls, cands.length - i - 1);
+      let took = 0;
+      let asked = 0;
+      let spent = 0;
+      while (asked < n && took < lim.slots && spent < lim.calls) { asked++; spent += 2; if (i > 0) took++; }
+      calls -= spent;
+      slots -= took;
+      return asked;
+    });
+    expect(judged.every((n) => n >= 1)).toBe(true);
+    expect(calls).toBeGreaterThanOrEqual(CALLS_KEPT - 2 * cands.length);
+  });
 });

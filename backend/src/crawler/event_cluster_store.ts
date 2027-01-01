@@ -7,6 +7,7 @@
 // ============================================================
 import { ClusterPool, clusterDocs, docTs, leadOf, paraOf } from './event_cluster';
 import { foldSameArticles } from './dedup';
+import { keptAsIsSql, pendingSql } from './second_intake';
 import type { SchemaFlags } from './schema_probe';
 
 export type QueryFn = (sql: string, params?: unknown[]) => Promise<any[]>;
@@ -48,7 +49,7 @@ export async function loadClusterPool(
             ${flags.tier ? 'tier' : `'publish' AS tier`}
        FROM articles
       WHERE ${baseCond(flags)} AND created_at >= $1
-        ${flags.tier ? `AND tier IN ('publish', 'archive')` : ''}
+        ${flags.tier ? `AND tier IN ('publish', 'archive') AND id NOT IN (SELECT id FROM articles WHERE ${pendingSql()})` : ''}
       ORDER BY id ASC LIMIT 2000`,
     [since],
   );
@@ -87,6 +88,7 @@ export async function backfillClusters(
     : `published_at::text >= $2`;
   const rows = await query(
     `SELECT id, title, original_title, summary, teaser, published_at, cluster_id, cluster_size, source, source_url,
+            ${flags.tier && flags.publishedTs && flags.sourceGrade ? `(${keptAsIsSql()})` : 'false'} AS kept_as_is,
             ${flags.publishedTs ? 'published_ts' : 'NULL AS published_ts'},
             ${flags.sourceGrade ? 'source_grade' : 'NULL AS source_grade'}
        FROM articles
@@ -117,6 +119,7 @@ export async function backfillClusters(
     const info = index.get(Number(r.id));
     if (!info) continue;
     if (info.size > 1) seen.add(info.clusterId);
+    if (r.kept_as_is) continue; // 901건: 함께 세되 값은 쓰지 않는다
     const cid = info.size > 1 ? info.clusterId : String(r.id);
     if (String(r.cluster_id ?? '') === cid && Number(r.cluster_size ?? 0) === info.size) continue;
     ids.push(Number(r.id));

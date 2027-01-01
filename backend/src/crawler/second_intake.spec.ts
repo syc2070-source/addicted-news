@@ -1,3 +1,4 @@
+import { backfillClusters, loadClusterPool } from './event_cluster_store';
 import { INTAKE_ARCHIVED, IntakeRow, decideIntake, pendingSql, preDecision, sweepSecondIntake, titleOnTopic } from './second_intake';
 import type { Judgment } from './judge_article';
 
@@ -60,5 +61,27 @@ describe('NEWS-ADDICT-7 ■1 수집을 거치지 않고 들어온 줄', () => {
 
   it('DB 오류여도 수집은 이어진다', async () => {
     expect(await sweepSecondIntake(() => Promise.reject(new Error('x')), () => Promise.resolve(ok), { deletedAt: false })).toMatchObject({ error: true });
+  });
+});
+
+describe('NEWS-ADDICT-7 ■1 묶음과 바로 들어온 줄', () => {
+  const flags = { deletedAt: true, tier: true, publishedTs: true, sourceGrade: true, cluster: true };
+  const text = { fieldStopwords: [], ignoreLeads: [] };
+  it('판정 없는 줄은 새 기사가 층을 물려받는 기억에 넣지 않는다', async () => {
+    const sqls: string[] = [];
+    await loadClusterPool(async (s) => (sqls.push(s), []), flags, text);
+    expect(sqls[0]).toContain(`NOT IN (SELECT id FROM articles WHERE ${pendingSql()})`);
+  });
+  it('묶음 다시 세기는 901건의 줄에 쓰지 않는다 · 같은 묶음의 새 기사에는 쓴다', async () => {
+    const at = '2026-12-31T03:00:00Z';
+    const row = (id: number, kept: boolean) => ({
+      id, title: '강원랜드 도박중독 예방센터 새로 문 열어', original_title: null, summary: '강원랜드가 도박중독 예방센터를 새로 열었다.', published_at: '2026-12-31',
+      published_ts: at, cluster_id: null, cluster_size: null, source: `매체${id}`, source_url: `https://a${id}.kr/1`, source_grade: null, kept_as_is: kept,
+    });
+    const writes: unknown[][] = [];
+    await backfillClusters(async (s, p) => (/^\s*UPDATE/.test(s) ? (writes.push(p ?? []), []) : [row(1, true), row(2, false)]), flags, text, 30, Date.parse(at));
+    expect(writes).toHaveLength(1);
+    expect(writes[0][0]).toEqual([2]);
+    expect(writes[0][2]).toEqual([2]);
   });
 });

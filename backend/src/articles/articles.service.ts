@@ -791,7 +791,7 @@ export class ArticlesService implements OnModuleInit {
       : [];
     // NEWS-Q4 ■3: 기사마다 같은 사건으로 본 근거(jaccard·noun·entity · 가장 이른 기사 = seed). 화면은 쓰지 않음.
     const rules = await this.memberRules(light.map((m) => m.id)).catch(() => new Map<number, string>());
-    const members = light.map((m) => ({ ...m, rule: rules.get(m.id) ?? null }));
+    const members = light.map((m) => ({ ...m, source: m.outlet || m.source, rule: rules.get(m.id) ?? null }));
     return {
       clusterId: info && info.size > 1 ? info.clusterId : null,
       clusterSize: info?.size || 1,
@@ -825,6 +825,8 @@ export class ArticlesService implements OnModuleInit {
   async getOne(id: number) {
     const where: FindOptionsWhere<Article> = { id, blocked: false };
     if (this.flags.deletedAt) where.deletedAt = IsNull();
+    // NEWS-ADDICT-7 ■1: 판정을 기다리는 줄은 번호로 바로 열어도 보이지 않는다
+    if (this.flags.tier) where.id = And(Equal(id), notPending());
     return this.decorateOne(await this.articleRepo.findOne({ where }));
   }
 }

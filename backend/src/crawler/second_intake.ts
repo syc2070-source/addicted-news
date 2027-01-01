@@ -29,6 +29,11 @@ export function secondIntakeSql(alias = ''): string {
     `AND ${a}source_type IS DISTINCT FROM 'broadcast'`;
 }
 
+/** 2026-12-28 앞에 그 길로 들어온 901건 — 어떤 값도 쓰지 않는다 */
+export function keptAsIsSql(): string {
+  return `raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL AND created_at < '${SECOND_INTAKE_SINCE}'`;
+}
+
 /** 아직 판정이 없는 줄 — 공개 화면이 뺀다 */
 export function pendingSql(alias = ''): string {
   const a = alias ? `${alias}.` : '';
@@ -113,6 +118,8 @@ export interface IntakeSweep {
 /** 한 회차에 판정하는 가장 많은 수 · 한꺼번에 묻는 수 */
 export const INTAKE_MAX = 200;
 const INTAKE_LANES = 6;
+/** 수집 맨 앞에서 쓰는 가장 많은 호출(하루 상한 400 가운데 · 보통 날 수집이 쓰는 수는 50~120) */
+export const INTAKE_FIRST_CALLS = 120;
 
 /**
  * 판정 없는 줄을 읽어 판정하고 층과 표시를 적는다. 적을 때도 같은 조건을 다시 댄다(901건 · 그 사이 바뀐 줄은 안 건드림).
@@ -128,7 +135,7 @@ export async function sweepSecondIntake(
     const rows = (await query(
       `SELECT id, title, original_title, summary, source, category FROM articles
         WHERE ${pendingSql()} AND COALESCE(tier, 'publish') = 'publish' AND blocked = false${opts.deletedAt ? ' AND deleted_at IS NULL' : ''}
-        ORDER BY id DESC LIMIT $1`,
+        ORDER BY id ASC LIMIT $1`,
       [opts.max ?? INTAKE_MAX],
     )) as Array<Record<string, any>>;
     out.checked = rows.length;
