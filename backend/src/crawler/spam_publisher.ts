@@ -6,6 +6,7 @@
 // 이미 실린 글은 sources.spam_publishers.archive_ids 로 다음 실행 시작에 보관층으로(행 지움 0 · 출처가 맞는 행만).
 // ============================================================
 import { QueryFn, returnedRows } from './broadcast_episode';
+import { keptAsIsSql } from './kept_rows';
 
 /** 소문자 · 글자·숫자만(「calgaryroughnecks.com」 과 「Calgary Roughnecks」 가 같은 머리로 읽히게). */
 function squash(s: string): string {
@@ -108,6 +109,7 @@ export async function archiveSpamArticles(
       const res = await query(
         `UPDATE articles SET tier = 'archive', updated_at = now()
           WHERE id = ANY($1::int[]) AND source_type IS DISTINCT FROM 'broadcast' AND COALESCE(tier, 'publish') = 'publish'${live}
+            AND NOT (${keptAsIsSql()})
           RETURNING id`,
         [match],
       );

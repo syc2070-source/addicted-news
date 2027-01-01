@@ -7,7 +7,8 @@
 // ============================================================
 import { ClusterPool, clusterDocs, docTs, leadOf, paraOf } from './event_cluster';
 import { foldSameArticles } from './dedup';
-import { keptAsIsSql, pendingSql } from './second_intake';
+import { keptAsIsSql } from './kept_rows';
+import { INTAKE_ARCHIVED, pendingSql } from './second_intake';
 import type { SchemaFlags } from './schema_probe';
 
 export type QueryFn = (sql: string, params?: unknown[]) => Promise<any[]>;
@@ -49,7 +50,8 @@ export async function loadClusterPool(
             ${flags.tier ? 'tier' : `'publish' AS tier`}
        FROM articles
       WHERE ${baseCond(flags)} AND created_at >= $1
-        ${flags.tier ? `AND tier IN ('publish', 'archive') AND id NOT IN (SELECT id FROM articles WHERE ${pendingSql()})` : ''}
+        ${flags.tier ? `AND tier IN ('publish', 'archive') AND id NOT IN (SELECT id FROM articles WHERE ${pendingSql()})
+          AND judge_status IS DISTINCT FROM '${INTAKE_ARCHIVED}'` : ''}
       ORDER BY id ASC LIMIT 2000`,
     [since],
   );

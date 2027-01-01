@@ -14,10 +14,9 @@ import { fieldMatcher } from '../articles/country_view';
 import { hasFieldKeyword, isIncidentReport, negativeHit } from './field_filter';
 import { spamPublisherOf } from './spam_publisher';
 import { topicExcludeHit } from './topic_exclude';
+import { SECOND_INTAKE_SINCE } from './kept_rows';
 import type { Judgment } from './judge_article';
 
-/** 이 때부터 들어온 줄만 다룬다. 그 앞의 901건(마지막 2026-12-13)은 건드리지 않는다. */
-export const SECOND_INTAKE_SINCE = '2026-12-28T00:00:00+09:00';
 /** judge_status 에 적는 값 */
 export const INTAKE_PASSED = 'intake_passed';
 export const INTAKE_ARCHIVED = 'intake_archived';
@@ -27,11 +26,6 @@ export function secondIntakeSql(alias = ''): string {
   const a = alias ? `${alias}.` : '';
   return `${a}raw_body IS NULL AND ${a}published_ts IS NULL AND ${a}source_grade IS NULL AND ${a}created_at >= '${SECOND_INTAKE_SINCE}' ` +
     `AND ${a}source_type IS DISTINCT FROM 'broadcast'`;
-}
-
-/** 2026-12-28 앞에 그 길로 들어온 901건 — 어떤 값도 쓰지 않는다 */
-export function keptAsIsSql(): string {
-  return `raw_body IS NULL AND published_ts IS NULL AND source_grade IS NULL AND created_at < '${SECOND_INTAKE_SINCE}'`;
 }
 
 /** 아직 판정이 없는 줄 — 공개 화면이 뺀다 */
@@ -120,6 +114,8 @@ export const INTAKE_MAX = 200;
 const INTAKE_LANES = 6;
 /** 수집 맨 앞에서 쓰는 가장 많은 호출(하루 상한 400 가운데 · 보통 날 수집이 쓰는 수는 50~120) */
 export const INTAKE_FIRST_CALLS = 120;
+/** 수집 맨 앞 판정의 시간 한도 — 넘으면 나머지는 끝에서 */
+export const INTAKE_FIRST_MS = 8 * 60 * 1000;
 
 /**
  * 판정 없는 줄을 읽어 판정하고 층과 표시를 적는다. 적을 때도 같은 조건을 다시 댄다(901건 · 그 사이 바뀐 줄은 안 건드림).
@@ -131,6 +127,7 @@ export async function sweepSecondIntake(
   opts: { deletedAt: boolean; room?: () => boolean; max?: number; profile?: FieldProfile },
 ): Promise<IntakeSweep> {
   const out: IntakeSweep = { checked: 0, passed: [], archived: [], waiting: 0 };
+  let stop = false;
   try {
     const rows = (await query(
       `SELECT id, title, original_title, summary, source, category FROM articles
@@ -141,7 +138,7 @@ export async function sweepSecondIntake(
     out.checked = rows.length;
     const queue = rows.slice();
     const lane = async () => {
-      for (let r = queue.shift(); r; r = queue.shift()) {
+      for (let r = queue.shift(); r && !stop; r = queue.shift()) {
         const row: IntakeRow = {
           id: Number(r.id), title: r.title || '', originalTitle: r.original_title, summary: r.summary, source: r.source, category: r.category,
         };
@@ -155,7 +152,8 @@ export async function sweepSecondIntake(
         if (done.length) (d.tier === 'publish' ? out.passed : out.archived).push(row.id);
       }
     };
-    await Promise.all(Array.from({ length: INTAKE_LANES }, lane));
+    // 한 줄기가 표에 쓰다 실패하면 나머지도 새로 묻지 않는다
+    await Promise.all(Array.from({ length: INTAKE_LANES }, () => lane().catch((e) => { stop = true; throw e; })));
   } catch {
     out.error = true;
   }

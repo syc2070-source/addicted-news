@@ -1,6 +1,8 @@
 {
  "_comment": "NEWS-ADDICT-7 ■4(2027-01-01): 원문 주소의 호스트 → 매체 이름(국내 매체). 저장된 기사에서 같은 호스트에 이름이 두 번 이상 나온 것 + 손으로 채운 것. 매체 이름 자리에 주소나 모음 사이트 이름이 든 줄을 보일 때만 쓴다(outlet_name.ts · 저장된 값은 그대로). 열쇠 = www · m · news · view · biz 를 뗀 호스트(없으면 앞 마디를 하나씩 떼며 찾는다).",
  "hosts": {
+  "famtimes.co.kr": "팸타임스",
+  "oquefazercuritiba.com.br": "O Que Fazer Curitiba",
   "100ssd.co.kr": "백세시대",
   "1conomynews.co.kr": "1코노미뉴스",
   "1gan.co.kr": "일간경기",

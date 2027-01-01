@@ -8,6 +8,7 @@
 // NEWS-Q19 ■4: 방송도 같은 규칙(관문 앞 = 제목 + 설명 · 이미 실린 방송 = sweepTopicExcludedBroadcasts).
 // ============================================================
 import { QueryFn, returnedRows } from './broadcast_episode';
+import { keptAsIsSql } from './kept_rows';
 import { parseBroadcastRawBody } from './broadcast_aired';
 
 export interface TopicExcludeRule {
@@ -91,7 +92,7 @@ export async function sweepTopicExcluded(
       if (keep.has(id)) {
         if (r.tier === 'archive') {
           const res = await query(
-            `UPDATE articles SET tier = 'publish', updated_at = now() WHERE id = $1 AND tier = 'archive' RETURNING id`,
+            `UPDATE articles SET tier = 'publish', updated_at = now() WHERE id = $1 AND tier = 'archive' AND NOT (${keptAsIsSql()}) RETURNING id`,
             [id],
           );
           if (returnedRows(res).length) out.restored.push(id);
@@ -101,7 +102,7 @@ export async function sweepTopicExcluded(
       if (r.tier !== 'publish') continue;
       const res = await query(
         `UPDATE articles SET tier = 'archive', updated_at = now()
-          WHERE id = $1 AND COALESCE(tier, 'publish') = 'publish' AND (source_type IS NULL OR source_type <> 'broadcast') RETURNING id`,
+          WHERE id = $1 AND COALESCE(tier, 'publish') = 'publish' AND (source_type IS NULL OR source_type <> 'broadcast') AND NOT (${keptAsIsSql()}) RETURNING id`,
         [id],
       );
       if (returnedRows(res).length) out.archived.push({ id, rule: hit, title: title.slice(0, 120) });

@@ -10,6 +10,7 @@
 // 이 파일은 순수 함수 + 쓸기만(공개 API 의 TOP 자격도 씀 · DB 연결 · env 0).
 // ============================================================
 import type { QueryFn } from './broadcast_episode';
+import { keptAsIsSql } from './kept_rows';
 
 /** 문장 어디에 있어도 위젯 · 안내 글(사이트별 흔한 꼴) */
 export const WIDGET_STRONG: RegExp[] = [
@@ -193,7 +194,7 @@ export async function sweepWidgetSummaries(
       if (!fix.changed) continue;
       if (apply) {
         // 운영 DB 의 summary 열은 NOT NULL(10-29 실측 · 엔티티 표기와 다름) → 비움은 빈 글(TOP 자격 0 은 같음 · LIKE 앞거름에 다시 안 걸림)
-        await query(`UPDATE articles SET summary = $1, teaser = $2, updated_at = now() WHERE id = $3`, [fix.summary ?? '', fix.teaser, id]);
+        await query(`UPDATE articles SET summary = $1, teaser = $2, updated_at = now() WHERE id = $3 AND NOT (${keptAsIsSql()})`, [fix.summary ?? '', fix.teaser, id]);
       }
       out.fixed.push({ id, tier: String(r.tier || 'publish'), before: String(summary || '').slice(0, 120), after: fix.summary });
     }

@@ -61,7 +61,7 @@ import { alignAiredDates } from './broadcast_aired';
 import { TopicExcludeRule, sweepTopicExcluded, sweepTopicExcludedBroadcasts, topicExcludeHit } from './topic_exclude';
 import { fixWidgetSummary, sweepWidgetSummaries } from './summary_widget';
 import { columnExists } from './schema_probe';
-import { INTAKE_FIRST_CALLS, IntakeSweep, sweepSecondIntake } from './second_intake';
+import { INTAKE_FIRST_CALLS, INTAKE_FIRST_MS, IntakeSweep, sweepSecondIntake } from './second_intake';
 import { FOREIGN_PER_RUN, foreignLimits } from './foreign_share';
 import { rejudgeBroadcasts, rejudgeStateFromRuns } from './broadcast_rejudge';
 import { breakerSummaryOf } from './breaker_summary';
@@ -552,11 +552,12 @@ function deepseekRoomLeft(): boolean {
 }
 
 /** NEWS-ADDICT-7 ■1: 수집을 거치지 않고 들어온 줄의 판정 한 번. maxCalls = 이번에 쓸 가장 많은 호출 */
-async function sweepIntake(maxCalls = Infinity): Promise<IntakeSweep | null> {
+async function sweepIntake(maxCalls = Infinity, maxMs = Infinity): Promise<IntakeSweep | null> {
   if (!RUN.flags.tier || !RUN.query || !deepseekAvailable) return null;
   const from = deepseekStats.calls;
+  const began = Date.now();
   const si = await sweepSecondIntake(RUN.query, judgeArticleFields, {
-    deletedAt: RUN.flags.deletedAt, room: () => deepseekStats.calls - from < maxCalls && deepseekRoomLeft(),
+    deletedAt: RUN.flags.deletedAt, room: () => deepseekStats.calls - from < maxCalls && Date.now() - began < maxMs && deepseekRoomLeft(),
   });
   console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음으로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
   return si;
@@ -2323,7 +2324,7 @@ async function main() {
   const usedBefore = RUN.flags.crawlRuns ? await usedTodayFromRuns(q) : 0;
   RUN.budget = new DeepseekBudget(dailyCap(process.env, PROFILE.gate.deepseek_daily_cap), usedBefore);
   // NEWS-ADDICT-7 ■1: 바로 들어온 줄을 맨 앞에서 한 번 판정한다 — 판정 없는 줄이 새 기사의 층을 정하지 않고, 수집이 호출을 다 쓴 날에도 밀리지 않게.
-  const intakeFirst = await sweepIntake(INTAKE_FIRST_CALLS);
+  const intakeFirst = await sweepIntake(INTAKE_FIRST_CALLS, INTAKE_FIRST_MS);
   // NEWS-Q3 ■1: 사건 묶음 기억(최근 108시간 저장분). 실패하면 묶음 없이 옛 동작.
   try {
     RUN.pool = await loadClusterPool(q, RUN.flags, CLUSTER_TEXT);
