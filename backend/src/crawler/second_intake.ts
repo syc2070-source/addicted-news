@@ -4,7 +4,7 @@
 //  · SINCE 앞의 901건은 읽지도 고치지도 않는다.
 //  · 판정이 나기 전(judge_status 가 빈 줄)에는 공개 화면에 싣지 않는다(pendingSql — 읽는 쪽이 쓴다).
 //  · 판정: 제외어 · 주제 거름 → 판정 호출(정오 수집과 같은 글 · 같은 층 결정) → 제목에 분야 낱말이 있는지.
-//    이 길의 줄은 본문이 없고 짧은 요약뿐이라, 본문 한 자리에 「중독」이 스친 글을 요약이 중독 기사처럼 적어 놓는다 → 제목도 본다.
+//    이 길의 줄은 본문이 없고 짧은 요약뿐이라, 본문 한 자리에 분야 낱말이 스친 글을 요약이 분야 기사처럼 적어 놓는다 → 제목도 본다.
 //  · 통과 = 실림 그대로 · 그 밖 = 보관(지움 0). 판정을 못 받으면 그대로 두고 다음 회차가 다시 묻는다.
 // ============================================================
 import { QueryFn, returnedRows } from './broadcast_episode';
@@ -52,18 +52,20 @@ export interface IntakeDecision {
 
 /** 제목에 분야 낱말이 있나 — 나라별 화면의 분야 낱말(news_fields)이나 핵심 낱말(keywords.core). */
 export function titleOnTopic(title: string, p: FieldProfile = fieldProfile()): boolean {
-  // 「디지털 안전망」 「디지털 전환」의 디지털은 분야 낱말이 아니다
-  const t = (title || '').toLowerCase().replace(/디지털(?!\s*(?:중독|디톡스|과의존|과몰입|기기))/g, ' ');
+  // 분야 낱말이 아닌 쓰임은 먼저 지운다(설정 — 「디지털 안전망」 「디지털 전환」의 디지털)
+  const ignore = p.gate.second_intake_title_ignore;
+  const t = (title || '').toLowerCase().replace(ignore ? new RegExp(ignore, 'g') : /$^/, ' ');
   const rules = p.news_fields?.rules ?? [];
   if (fieldMatcher(rules, p.news_fields?.ignore)(t, '').length) return true;
   return (p.keywords.core ?? []).some((w) => t.includes(w.toLowerCase()));
 }
 
-/** 제목과 요약의 제외어: 제목은 모두 · 요약은 「… 중독」 꼴(일산화탄소 · 식중독 …)만 — 요약에 「다이어트」가 스친 약물 기사를 떨어뜨리지 않게. */
-function poisoningOnly(title: string, body: string): boolean {
+/** 제목과 요약의 제외어: 제목은 모두 · 요약은 설정이 고른 꼴(일산화탄소 · 식품으로 탈이 난 일 …)만 — 요약에 「다이어트」가 스친 약물 기사를 떨어뜨리지 않게. */
+function excludedWord(title: string, body: string, p: FieldProfile): boolean {
   if (negativeHit(title, '') !== null) return true;
   const hit = negativeHit('', body);
-  return hit !== null && hit.replace(/\s/g, '').endsWith('중독');
+  const only = p.gate.second_intake_body_negatives;
+  return hit !== null && !!only && new RegExp(only).test(hit.replace(/\s/g, ''));
 }
 
 /** 호출 없이 정해지는 것(스팸 출처 · 제외어 · 주제 거름). 정해지지 않으면 null. */
@@ -71,7 +73,7 @@ export function preDecision(r: IntakeRow, p: FieldProfile = fieldProfile()): Int
   const title = r.originalTitle || r.title;
   const body = r.summary || '';
   if (spamPublisherOf(title, r.source, p.sources.spam_publishers?.names ?? [])) return { tier: 'archive', reason: 'spam_publisher' };
-  if (!hasFieldKeyword(`${r.title} ${title}`, body) || poisoningOnly(r.title, body)) return { tier: 'archive', reason: 'field_keywords' };
+  if (!hasFieldKeyword(`${r.title} ${title}`, body) || excludedWord(r.title, body, p)) return { tier: 'archive', reason: 'field_keywords' };
   const ex = topicExcludeHit(r.title, body.slice(0, 600), p.gate.topic_exclude ?? []);
   return ex ? { tier: 'archive', reason: ex } : null;
 }

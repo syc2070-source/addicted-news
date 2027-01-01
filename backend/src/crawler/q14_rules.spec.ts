@@ -123,11 +123,11 @@ describe('NEWS-Q14 ■1 — 집계기 스팸 출처', () => {
     expect(spamPublisherOf('가 - ab', null, ['ab'])).toBeNull();
   });
 
-  it('설정: archive_ids 160 · 중복 0 · names 6', () => {
+  it('설정: archive_ids 179(160 + NEWS-ADDICT-7 에서 19) · 중복 0 · names 6', () => {
     const sp = profileJson().sources.spam_publishers;
     expect(sp.names).toHaveLength(6);
-    expect(sp.archive_ids).toHaveLength(160);
-    expect(new Set(sp.archive_ids).size).toBe(160);
+    expect(sp.archive_ids).toHaveLength(179);
+    expect(new Set(sp.archive_ids).size).toBe(179);
     expect(sp.archive_ids).toEqual(expect.arrayContaining([6054, 6130, 5998, 4860, 866]));
   });
 

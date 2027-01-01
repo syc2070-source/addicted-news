@@ -753,7 +753,7 @@ export class ArticlesService implements OnModuleInit {
 
   /**
    * NEWS-ADDICT-7 ■2: 대문 「분야별 기사」의 재료 — 최근 HOME_FIELD_DAYS 날의 국내 기사를 칸마다 나눈다(묶음 단위 · 새 것부터).
-   * 칸 = 기사의 분야(나라별 화면과 같은 낱말) · 「중독정책」과 「중독사회와 회복」은 기사의 분류. 분류 값은 고치지 않는다.
+   * 칸 = 기사의 분야(나라별 화면과 같은 낱말) · policy 와 issue 칸은 기사의 분류. 분류 값은 고치지 않는다.
    */
   async getHomeFields() {
     const since = sinceDay(kstDayRange(Date.now()).day, HOME_FIELD_DAYS);

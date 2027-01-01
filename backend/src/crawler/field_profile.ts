@@ -138,6 +138,9 @@ export interface FieldProfile {
      */
     /** NEWS-ADDICT-7 ■1: 정오 수집을 거치지 않고 들어온 줄을 판정할 때 판정 글 뒤에 붙이는 말(second_intake.ts) */
     second_intake_note?: string;
+    /** NEWS-ADDICT-7 ■1: 그 길의 제목에서 먼저 지울 쓰임 · 요약에서도 볼 제외어의 꼴(정규식) */
+    second_intake_title_ignore?: string;
+    second_intake_body_negatives?: string;
     keyword_archive?: {
       body_chars?: number;
       figurative_only?: { enabled?: boolean; word?: string; figurative_after?: string[]; field_words_extra?: string[] };
