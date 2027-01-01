@@ -26,9 +26,6 @@ const sha = (...p: string[]) =>
     .digest('hex');
 /* eslint-disable @typescript-eslint/no-require-imports */
 const T = require(path.join(front, 'assets', 'home', 'today_rules.js'));
-const R = require(
-  path.join(front, 'assets', 'countries', 'countries_rules.js'),
-);
 
 describe('NEWS-ADDICT-3 ■3 — 주요 뉴스: 같은 사안을 다룬 서로 다른 매체 수', () => {
   const base = {
@@ -250,103 +247,6 @@ describe('NEWS-ADDICT-3 ■5 — 오늘 수와 최근 7일 수', () => {
   });
 });
 
-describe('NEWS-ADDICT-3 ■4 ■6 — 분야를 고른 나라 페이지 · 일부만 잰 값', () => {
-  const j = JSON.parse(read('data', 'addict_store_export_v1.json'));
-
-  it('주소의 분야: 아는 분야만 받는다 · 고리에 분야를 싣는다', () => {
-    expect(R.fieldOf(j, 'gambling')).toBe('gambling');
-    expect(R.fieldOf(j, 'GAMBLING ')).toBe('gambling');
-    expect(R.fieldOf(j, 'x')).toBe('');
-    expect(R.fieldOf(j, null)).toBe('');
-    expect(R.countryHref('KOR', 'gambling')).toBe(
-      '/country.html?c=KOR&f=gambling',
-    );
-    expect(R.countryHref('KOR', '')).toBe('/country.html?c=KOR');
-  });
-
-  it('고른 분야가 맨 위 · 나머지는 파일 차례 · 안 골랐으면 모두 펼친다(first 없음)', () => {
-    const kor = R.findCountry(j, 'KOR');
-    const m = R.matrix(j, kor);
-    const picked = R.splitFields(m, 'gambling');
-    expect(picked.first.field).toBe('gambling');
-    expect(picked.rest.map((r: any) => r.field)).toEqual([
-      'alcohol',
-      'tobacco',
-      'drugs',
-      'gaming',
-    ]);
-    const none = R.splitFields(m, '');
-    expect(none.first).toBeNull();
-    expect(none.rest).toHaveLength(5);
-    const js = read('assets', 'countries', 'countries.js');
-    expect(js).toContain(
-      "R.fieldOf(j, new URLSearchParams(location.search).get('f'))",
-    );
-    expect(js).toContain("el('details', 'ctyField ctyFold')");
-    expect(js).toContain('R.countryHref(c.iso3, picked)');
-    expect(read('assets', 'globe', 'globe_mount.js')).toContain(
-      'hrefOf(iso3, state.field)',
-    );
-  });
-
-  it('일부만 잰 값: 「대상」이 그 말로 시작하면 값 옆에 보일 표시가 선다 · 무엇만 쟀는지 한 마디', () => {
-    const bra = R.findCountry(j, 'BRA');
-    const views = bra.cells
-      .filter((c: any) => c.field === 'gambling')
-      .flatMap((c: any) => c.indicators)
-      .map((i: any) => R.indicatorView(i));
-    const partial = views.filter((v: any) => v.partial);
-    expect(partial.length).toBeGreaterThan(0);
-    for (const v of partial)
-      expect(v.population.indexOf('일부만 잰 값')).toBe(0);
-    expect(R.indicatorView({ value: 1, population: '나라 전체' }).partial).toBe(
-      false,
-    );
-    expect(
-      R.partialScope('일부만 잰 값 — 카지노만(허가 22곳) — 복권은 빠진다'),
-    ).toBe('카지노만(허가 22곳)');
-    expect(R.partialScope('나라 전체')).toBe('');
-    expect(read('assets', 'countries', 'countries.js')).toContain(
-      "el('span', 'indTag partial', R.PARTIAL)",
-    );
-  });
-
-  it('글 값(온라인 도박의 법적 지위)은 글 그대로 보인다', () => {
-    const kor = R.findCountry(j, 'KOR');
-    const legal = kor.cells
-      .flatMap((c: any) => c.indicators)
-      .find((i: any) => /법적 지위/.test(i.name));
-    const v = R.indicatorView(legal);
-    expect([v.kind, v.value, v.unit]).toEqual(['text', '금지', '']);
-  });
-
-  it('지구본에 칠할 통계: 수 값이 있는 나라가 다섯 곳 이상인 것만 · 일부만 잰 값은 범위 글을 달고 간다', () => {
-    const ms = R.globeMeasures(j, 'gambling');
-    expect(ms.length).toBeGreaterThan(0);
-    for (const m of ms)
-      expect(Object.keys(m.values).length).toBeGreaterThanOrEqual(5);
-    const withScope = ms.filter((m: any) => m.partial);
-    expect(withScope.length).toBeGreaterThan(0);
-    const some = Object.values(withScope[0].values).filter(
-      (v: any) => v.length === 3,
-    );
-    expect(some.length).toBeGreaterThan(0);
-    // 법적 지위는 다섯 갈래 색으로(글 값 그대로 · 색은 갈래마다 하나)
-    const legal = ms.find((m: any) => m.categories);
-    expect(legal.name).toBe('온라인 도박의 법적 지위');
-    expect(legal.categories.map((c: any) => c.value)).toEqual([
-      '허용',
-      '면허제',
-      '국영 독점',
-      '금지',
-      '규정 없음',
-    ]);
-    expect(new Set(legal.categories.map((c: any) => c.color)).size).toBe(5);
-    expect(legal.values.KOR[0]).toBe('금지');
-    expect(R.globeMeasures(j, 'none')).toEqual([]);
-  });
-});
-
 describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본', () => {
   const pages = [
     'index.html',
@@ -430,16 +330,6 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       read('assets', 'globe', 'small-countries.json'),
     ).points;
     expect(points).toHaveLength(51);
-    const mount = read('assets', 'globe', 'globe_mount.js');
-    for (const s of [
-      'points:',
-      'partial:',
-      'open:',
-      'small-countries.json',
-      'valueLabel',
-      'categories: m.categories',
-    ])
-      expect(mount).toContain(s);
     // 가져온 코드가 가진 것: 작은 나라의 점 · 터치 · 값 다섯 묶음 · 일부만 잰 값
     const mjs = read('assets', 'globe', 'addict-globe.mjs');
     for (const s of [

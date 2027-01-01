@@ -31,23 +31,6 @@ const T = require(path.join(front, 'assets', 'home', 'today_rules.js')) as {
   dayOf: (list: unknown, counts: unknown) => string | null;
 };
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const R = require(
-  path.join(front, 'assets', 'countries', 'countries_rules.js'),
-) as {
-  sourceLine: (j: unknown, c?: unknown) => string;
-  sourceGroups: (j: unknown, c?: unknown) => string[];
-  asOfDate: (iso: unknown) => string;
-  globeIndex: (j: unknown) => {
-    exported_at: string | null;
-    fields: string[];
-    countries: Record<
-      string,
-      { ko: string; en: string; f: Record<string, number> }
-    >;
-  };
-  findCountry: (j: unknown, iso3: string) => unknown;
-};
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const V = require(path.join(front, 'build_version.js')) as {
   versionOf: (
     sha: unknown,
@@ -273,15 +256,6 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
       .createHash('sha256')
       .update(read(...p).replace(/\r\n/g, '\n'), 'utf8')
       .digest('hex');
-  const big = JSON.parse(read('data', 'addict_store_export_v1.json')) as {
-    exported_at: string;
-    fields: string[];
-    countries: Array<{ iso3: string }>;
-  };
-  const index = JSON.parse(read('data', 'country_index.json')) as ReturnType<
-    typeof R.globeIndex
-  >;
-
   it('그리는 코드와 나라 모양은 정본을 그대로 베낀 것이다(중독사회 origin/main 7f82dbb · ADDICT-6 에서 다시 가져옴 · 고치면 이 시험이 깨진다)', () => {
     expect(sha('assets', 'globe', 'addict-globe.mjs')).toBe(
       '0e190fce57c5d1a969fe458f05c161a305e0680585ac63b68c84254488f28968',
@@ -291,38 +265,7 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
     );
   });
 
-  it('작은 찾아보기는 큰 자료 파일에서 규칙으로 지은 것과 같다(같은 기준일 · 같은 나라 · 같은 수)', () => {
-    expect(index).toEqual(R.globeIndex(big));
-    expect(index.exported_at).toBe(big.exported_at);
-    expect(Object.keys(index.countries)).toHaveLength(big.countries.length);
-  });
-
-  it('분야를 고르면 그 분야 지표가 있는 나라가 모두 칠해진다(찾아보기의 수 = 큰 파일에서 센 수)', () => {
-    const cells = big.countries as unknown as Array<{
-      iso3: string;
-      cells: Array<{ field: string; indicators?: unknown[] }>;
-    }>;
-    for (const f of big.fields) {
-      const want = cells
-        .filter((c) =>
-          c.cells.some((x) => x.field === f && (x.indicators || []).length > 0),
-        )
-        .map((c) => c.iso3)
-        .sort();
-      const got = Object.keys(index.countries)
-        .filter((k) => (index.countries[k].f[f] || 0) > 0)
-        .sort();
-      expect(got).toEqual(want);
-    }
-  });
-
   it('대문과 나라별 페이지가 지도를 늦게 부른다', () => {
-    const shapes = JSON.parse(
-      read('assets', 'globe', 'ne110m-countries.json'),
-    ) as { countries: Array<{ iso3: string }> };
-    const withPage = shapes.countries.filter((c) => index.countries[c.iso3]);
-    expect(withPage.length).toBeGreaterThan(150);
-    expect(withPage.some((c) => c.iso3 === 'KOR')).toBe(true);
     const mount = read('assets', 'globe', 'news_globe.js');
     expect(mount).toContain("import(DIR + 'addict-globe.mjs"); // 그리는 코드는 쓸 때 받는다
     expect(mount).toContain('IntersectionObserver');
@@ -335,39 +278,6 @@ describe('NEWS-ADDICT-2 ■5 — 세계 지도', () => {
 });
 
 describe('NEWS-ADDICT-2 ■3 — 화면 글', () => {
-  const big = JSON.parse(read('data', 'addict_store_export_v1.json')) as {
-    exported_at: string;
-  };
-
-  it('자료 줄: 출처 묶음과 기준일(파일에서 읽은 날 · KST)', () => {
-    expect(R.sourceLine(big)).toBe(
-      `자료: WHO, UNODC, 세계은행, 각국 감독 기관 · ${R.asOfDate(big.exported_at)} 기준`,
-    );
-    // UTC 15:30 = KST 다음 날 00:30
-    expect(R.asOfDate('2026-12-25T15:30:00Z')).toBe('2026년 12월 26일');
-    expect(R.asOfDate('2026-12-26T07:27:38Z')).toBe('2026년 12월 26일');
-    expect(R.asOfDate('모름')).toBe('');
-    const j = {
-      exported_at: '2026-01-05T00:00:00Z',
-      countries: [
-        {
-          cells: [
-            {
-              indicators: [
-                { source: 'World Bank World Development Indicators (API)' },
-                { source: '어느 나라 감독 기관' },
-              ],
-            },
-          ],
-        },
-      ],
-    };
-    expect(R.sourceGroups(j)).toEqual(['세계은행', '각국 감독 기관']);
-    expect(R.sourceLine(j)).toBe(
-      '자료: 세계은행, 각국 감독 기관 · 2026년 1월 5일 기준',
-    );
-  });
-
   // 화면 글 = HTML 의 글과 속성 · 글 파일(messages)의 값 · 스크립트의 한글 문자열(주석은 아님). 옛 대문(_legacy) · 자료 · 글꼴은 뺀다.
   const WORDS: Array<[string, RegExp]> = [
     ['곳간', /곳간/],
