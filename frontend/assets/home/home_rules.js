@@ -61,6 +61,7 @@
     var seen = {};
     var wide = new Date(Date.parse(today + 'T00:00:00Z') - 13 * DAY).toISOString().slice(0, 10);
     var pick = function (f) {
+      if (f.items === undefined) return { key: f.key, missing: true, failed: false, quiet: false, rows: [] };
       if (!f.items) return { key: f.key, failed: true, quiet: false, rows: [] };
       var home = f.items.filter(function (a) { return !a.isForeign; });
       var fresh = home.filter(function (a) { return newest(a) >= from; }).sort(byScale);
@@ -80,12 +81,8 @@
       if (rows.length) add(rest(home.filter(function (a) { return newest(a) < from; }).sort(byDay)));
       return { key: f.key, failed: false, quiet: false, rows: rows.sort(byScale) };
     };
-    // after = 다른 칸을 다 고른 뒤에 고르는 칸(중독정책 — 다른 칸에 오르지 않은 것만). 돌려주는 차례는 lists 그대로.
-    var fields = [];
-    [false, true].forEach(function (after) {
-      lists.forEach(function (f, i) { if (!!f.after === after) fields[i] = pick(f); });
-    });
-    return { fields: fields, seen: seen };
+    // NEWS-ADDICT-8 ■3: 앞 칸부터 고른다 — 맨 앞의 중독정책이 먼저 고르고, 다른 칸은 남은 것에서.
+    return { fields: lists.map(pick), seen: seen };
   }
 
   /** 해외 최신: 해외 매체 기사의 새 것부터 take 건. 위에서 보인 것 · 기관 알림은 빼고, 같은 매체는 한 건만(NEWS-ADDICT-6 ■4). */

@@ -16,6 +16,7 @@ import { spamPublisherOf } from './spam_publisher';
 import { topicExcludeHit } from './topic_exclude';
 import { SECOND_INTAKE_SINCE } from './kept_rows';
 import type { Judgment } from './judge_article';
+import { AskFn, isRecoveryStory, recoveryCategory } from './recovery';
 
 /** judge_status 에 적는 값 */
 export const INTAKE_PASSED = 'intake_passed';
@@ -47,6 +48,8 @@ export interface IntakeDecision {
   /** null = 판정을 못 받음(그대로 둔다) */
   tier: 'publish' | 'archive' | null;
   reason: string | null;
+  /** NEWS-ADDICT-8 ■1: 회복 과정 기사로 되살릴 때 바꿀 분류 */
+  category?: string;
 }
 
 /** 제목에 분야 낱말이 있나 — 나라별 화면의 분야 낱말(news_fields)이나 핵심 낱말(keywords.core). */
@@ -94,10 +97,13 @@ export function decideIntake(r: IntakeRow, j: Judgment, p: FieldProfile = fieldP
 
 export type JudgeFn = (title: string, body: string, category: string, note: string) => Promise<Judgment>;
 
-export async function judgeIntake(r: IntakeRow, judge: JudgeFn, p: FieldProfile = fieldProfile()): Promise<IntakeDecision> {
+/** ask 가 있으면 보관으로 가는 줄을 회복 과정 기사인지 한 번 더 묻는다(NEWS-ADDICT-8 ■1 · recovery.ts). */
+export async function judgeIntake(r: IntakeRow, judge: JudgeFn, p: FieldProfile = fieldProfile(), ask?: AskFn, room?: () => boolean): Promise<IntakeDecision> {
   const pre = preDecision(r, p);
   if (pre) return pre;
-  return decideIntake(r, await judge(r.title, r.summary || r.title, r.category || '', p.gate.second_intake_note ?? ''), p);
+  const d = decideIntake(r, await judge(r.title, r.summary || r.title, r.category || '', p.gate.second_intake_note ?? ''), p);
+  if (d.tier !== 'archive' || !ask || !(await isRecoveryStory(r.title, r.summary || '', ask, room, p))) return d;
+  return { tier: 'publish', reason: null, category: recoveryCategory(p) };
 }
 
 export interface IntakeSweep {
@@ -124,7 +130,7 @@ export const INTAKE_FIRST_MS = 8 * 60 * 1000;
 export async function sweepSecondIntake(
   query: QueryFn,
   judge: JudgeFn,
-  opts: { deletedAt: boolean; room?: () => boolean; max?: number; profile?: FieldProfile },
+  opts: { deletedAt: boolean; room?: () => boolean; max?: number; profile?: FieldProfile; ask?: AskFn },
 ): Promise<IntakeSweep> {
   const out: IntakeSweep = { checked: 0, passed: [], archived: [], waiting: 0 };
   let stop = false;
@@ -143,11 +149,11 @@ export async function sweepSecondIntake(
           id: Number(r.id), title: r.title || '', originalTitle: r.original_title, summary: r.summary, source: r.source, category: r.category,
         };
         const pre = preDecision(row, opts.profile);
-        const d = pre ?? (opts.room && !opts.room() ? null : await judgeIntake(row, judge, opts.profile));
+        const d = pre ?? (opts.room && !opts.room() ? null : await judgeIntake(row, judge, opts.profile, opts.ask, opts.room));
         if (!d || !d.tier) { out.waiting++; continue; }
         const done = returnedRows<{ id: number }>(await query(
-          `UPDATE articles SET tier = $2, judge_status = $3, updated_at = now() WHERE id = $1 AND ${pendingSql()} RETURNING id`,
-          [row.id, d.tier, d.tier === 'publish' ? INTAKE_PASSED : INTAKE_ARCHIVED],
+          `UPDATE articles SET tier = $2, judge_status = $3, category = COALESCE($4, category), updated_at = now() WHERE id = $1 AND ${pendingSql()} RETURNING id`,
+          [row.id, d.tier, d.tier === 'publish' ? INTAKE_PASSED : INTAKE_ARCHIVED, d.category ?? null],
         ));
         if (done.length) (d.tier === 'publish' ? out.passed : out.archived).push(row.id);
       }

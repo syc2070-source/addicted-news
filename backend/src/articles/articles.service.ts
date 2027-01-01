@@ -22,7 +22,7 @@ import { Article } from './article.entity';
 import { columnExists } from '../crawler/schema_probe';
 import { fieldProfile, topicTitleWords } from '../crawler/field_profile';
 import { ClusterInfo, clusterDocs, clusterRules, docTs, leadOf, paraOf, pickRepresentative } from '../crawler/event_cluster';
-import { GroupMode, LightRow, eventKey, groupIds, membersOf, rankTop, rankTopWeighted, repeatedTerms, shownId, visibleSql } from './cluster_view';
+import { GroupMode, LightRow, eventKey, groupIds, hiddenIdsSql, membersOf, rankTop, rankTopWeighted, repeatedTerms, shownId, visibleSql } from './cluster_view';
 import { isTopSummaryOk } from '../crawler/summary_widget';
 import { ScaleValue, groupScale, scaleOf } from '../crawler/article_scale';
 import { shownSummary } from './shown_summary';
@@ -78,8 +78,9 @@ export interface VisibleOpts {
  *  · deleted_at 열이 있으면 deleted_at IS NULL 만(soft 삭제 숨김, NEWS-Q1 ■1ⓑ)
  *  · tier 열이 있으면 요청한 층만(기본 publish). 열이 없으면 publish 만 있는 셈 → archive 요청은 빈 결과.
  */
-/** 판정을 기다리는 줄을 뺀다(second_intake.pendingSql) */
-const notPending = () => Raw((id) => `${id} NOT IN (SELECT w.id FROM articles w WHERE ${pendingSql('w')})`) as FindOperator<number>;
+/** 판정을 기다리는 줄(second_intake.pendingSql)과 화면에서만 빼는 번호(hiddenIdsSql)를 뺀다 */
+const notPending = () => Raw((id) => [`${id} NOT IN (SELECT w.id FROM articles w WHERE ${pendingSql('w')})`, hiddenIdsSql(id)]
+  .filter(Boolean).join(' AND ')) as FindOperator<number>;
 
 export function visibleWhere(extra: FindOptionsWhere<Article>, opts: VisibleOpts): FindOptionsWhere<Article> {
   const where: FindOptionsWhere<Article> = {
@@ -759,8 +760,8 @@ export class ArticlesService implements OnModuleInit {
     const since = sinceDay(kstDayRange(Date.now()).day, HOME_FIELD_DAYS);
     const where = this.where({ publishedAt: MoreThanOrEqual(since) as any });
     const { items } = await this.groupedPage(where, 1, HOME_FIELD_TAKE);
-    const conf = fieldProfile().news_fields;
-    return homeFieldLists(items.filter((a) => !a.isForeign), fieldMatcher(conf?.rules || [], conf?.ignore), categoryKeyFor);
+    const { news_fields: conf, home_policy: policy } = fieldProfile();
+    return homeFieldLists(items.filter((a) => !a.isForeign), fieldMatcher(conf?.rules || [], conf?.ignore), categoryKeyFor, policy);
   }
 
   /** 나라마다 기사 수(많은 순) */

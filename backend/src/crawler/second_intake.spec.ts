@@ -55,7 +55,7 @@ describe('NEWS-ADDICT-7 ■1 수집을 거치지 않고 들어온 줄', () => {
       expect(u.sql).toContain(pendingSql());
       expect(u.sql).toContain('updated_at = now()');
     }
-    expect(up.find((u) => u.params![0] === 2)?.params).toEqual([2, 'archive', INTAKE_ARCHIVED]);
+    expect(up.find((u) => u.params![0] === 2)?.params).toEqual([2, 'archive', INTAKE_ARCHIVED, null]);
     expect((await sweepSecondIntake(query, judge, { deletedAt: true, room: () => false })).waiting).toBe(3);
   });
 

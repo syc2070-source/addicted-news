@@ -141,6 +141,8 @@ export interface FieldProfile {
     /** NEWS-ADDICT-7 ■1: 그 길의 제목에서 먼저 지울 쓰임 · 요약에서도 볼 제외어의 꼴(정규식) */
     second_intake_title_ignore?: string;
     second_intake_body_negatives?: string;
+    /** NEWS-ADDICT-8 ■1: 싣지 않기로 한 기사 가운데 회복 과정 기사를 되살리는 한 질문(recovery.ts). 없거나 enabled=false 면 끔 */
+    recovery?: { enabled: boolean; category: string; words: string; body_words: string; system: string };
     keyword_archive?: {
       body_chars?: number;
       figurative_only?: { enabled?: boolean; word?: string; figurative_after?: string[]; field_words_extra?: string[] };
@@ -227,7 +229,7 @@ export interface FieldProfile {
      * NEWS-Q14 ■1: 집계기(구글뉴스 · Statory) 스팸 출처 — 피드 <source> 또는 제목 끝 「 - 출처」가 names 가운데 하나면 거부(판정 호출 0 · 격리 0).
      * archive_ids = 이미 실린 그 출처 글을 다음 실행 시작에 보관층으로(이 id · 기사 · 실림층 · 출처가 names 에 맞는 행만 · 지움 0).
      */
-    spam_publishers?: { names?: string[]; archive_ids?: number[] };
+    spam_publishers?: { names?: string[]; archive_ids?: number[]; hidden_ids?: number[] };
     /**
      * NEWS-Q16 ■5: 오너 공개 자료(보고서 · 현황자료) → 기획기사 · 리포트 칸(GET /reports 에 Statory 보고서와 함께).
      * enabled = 스위치(false = 꺼짐 · 지금 응답 그대로) · file = data/ 아래 JSON(items[]) · max_items = 한 번에 내보낼 수(기본 20).
@@ -242,6 +244,8 @@ export interface FieldProfile {
   statory_scenario_id: string;
   /** NEWS-ADDICT-5 ■3: 「나라별 뉴스」의 분야 단추 — 낱말(정규식) · ignore = 세기 전에 지우는 글 */
   news_fields?: { ignore?: string; rules: Array<{ key: string; words: string }> };
+  /** NEWS-ADDICT-8 ■3: 대문 정책 칸 = 제도를 바꾸는 기사(제목 낱말 words · 그래도 아닌 꼴 except) */
+  home_policy?: { words: string; except?: string };
   /** NEWS-Q18 ■3: TOP 무게 규칙 상수(articles/cluster_view TopRule) · 없으면 옛 규칙(묶음 크기) */
   top_rank?: {
     /** NEWS-ADDICT-4 ■2: 전국 사안만(cluster_view.TopRule.national_only) */

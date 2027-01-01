@@ -51,7 +51,8 @@ import { fieldProfile, SourceGrade } from './field_profile';
 import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
 import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
-import { decideTier, effectiveTier, oldDatedTier, Tier } from './tier';
+import { decideTier, effectiveTier, oldDatedTier, Tier, TierDecision } from './tier';
+import { isRecoveryStory, recoveryCategory } from './recovery';
 import { keywordArchiveHit } from './keyword_archive';
 import { statoryPublishedAt } from './statory_date';
 import { FEED_BREAKER_RUN, FEED_BREAKER_STATUS, FeedStatusBreaker, HostBreaker } from './host_breaker';
@@ -557,10 +558,21 @@ async function sweepIntake(maxCalls = Infinity, maxMs = Infinity): Promise<Intak
   const from = deepseekStats.calls;
   const began = Date.now();
   const si = await sweepSecondIntake(RUN.query, judgeArticleFields, {
+    ask: askDeepSeekJson,
     deletedAt: RUN.flags.deletedAt, room: () => deepseekStats.calls - from < maxCalls && Date.now() - began < maxMs && deepseekRoomLeft(),
   });
   console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음으로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
   return si;
+}
+
+/** NEWS-ADDICT-8 ■1: 싣지 않기로 한 기사 가운데 회복 과정 기사는 싣는다(recovery.ts). 못 물으면 관문의 결정 그대로. */
+const RECOVERED = 'recovery_story';
+const recoveryRoom = () => !deepseekDown() && RUN.budget.canStart(deepseekStats.calls);
+async function keepRecovery(d: TierDecision, title: string, text: string): Promise<TierDecision> {
+  if (d.tier === 'publish' || d.reason === 'judgment_missing') return d;
+  if (!(await isRecoveryStory(title, text, askDeepSeekJson, recoveryRoom))) return d;
+  console.log(`  │   🌱 회복 과정 기사(${d.reason} → 실림): ${title.slice(0, 40)}`);
+  return { tier: 'publish', reason: RECOVERED };
 }
 
 /** 게이트 거부 사유 → 기존 통계 칸. */
@@ -1681,14 +1693,16 @@ async function judgeSource(
 
       // v5.4 2-2 · NEWS-Q2 ■6: 관문 두 층(publish / archive / reject). DeepSeek 가용 시에만 엄격 적용.
       let tier: Tier = 'publish';
+      let recovered = false;
       if (deepseekAvailable) {
         const j = { categoryFit: pack.categoryFit, isIncident: pack.isIncident, confidence: pack.confidence };
         // 키워드 거름망이 사건사고로 보면 publish 는 안 됨(모델 오판 차단) — 보관 또는 거부
         const kwIncident = isIncidentReport(rawTitle, rawContent || '');
-        const d = effectiveTier(
+        const d = await keepRecovery(effectiveTier(
           decideTier(j, { keywordIncident: kwIncident, hasKeyword: hasFieldKeyword(rawTitle, rawContent), gate: PROFILE.gate }),
           RUN.flags.tier,
-        );
+        ), (isForeign && pack.titleKo.trim()) || rawTitle, pack.summary || rawContent);
+        recovered = d.reason === RECOVERED;
         if (d.tier === 'reject') {
           const reason = d.reason || 'rejected';
           countReject(reason);
@@ -1738,7 +1752,7 @@ async function judgeSource(
             : enforceThreeLines(rawContent.slice(0, 400), rawTitle));
       const keywordsKo = pack.keywords || [];
 
-      let finalCategory: CategoryName = pack.suggestedCategory
+      let finalCategory: CategoryName = recovered ? normalizeCategory(recoveryCategory()) : pack.suggestedCategory
         ? normalizeCategory(pack.suggestedCategory)
         : classifyCategory(titleKo, summaryKo + ' ' + keywordsKo.join(' '), normalizeCategory(conf.category));
 
@@ -1941,13 +1955,15 @@ async function finalizeStatoryCandidate(
   if (deepseekDown() && pack.categoryFit === undefined) return null;
   // v5.4 2-2 · NEWS-Q2 ■6: 관문 두 층. DeepSeek 가용 시에만 엄격 적용.
   let tier: Tier = 'publish';
+  let recovered = false;
   if (deepseekAvailable) {
     const j = { categoryFit: pack.categoryFit, isIncident: pack.isIncident, confidence: pack.confidence };
     const kwIncident = isIncidentReport(rawTitle, rawContent || '');
-    const d = effectiveTier(
+    const d = await keepRecovery(effectiveTier(
       decideTier(j, { keywordIncident: kwIncident, hasKeyword: hasFieldKeyword(rawTitle, rawContent), gate: PROFILE.gate }),
       RUN.flags.tier,
-    );
+    ), (isForeign && pack.titleKo.trim()) || rawTitle, pack.summary || rawContent);
+    recovered = d.reason === RECOVERED;
     if (d.tier === 'archive') { tier = 'archive'; crawlStats.archiveTier++; }
     if (d.tier === 'reject') {
       const reason = d.reason || 'rejected';
@@ -1978,7 +1994,7 @@ async function finalizeStatoryCandidate(
         : enforceThreeLines(rawContent.slice(0, 400), rawTitle));
   const keywordsKo = pack.keywords.length > 0 ? pack.keywords : partial.keywords;
 
-  const finalCategory: CategoryName = pack.suggestedCategory
+  const finalCategory: CategoryName = recovered ? normalizeCategory(recoveryCategory()) : pack.suggestedCategory
     ? normalizeCategory(pack.suggestedCategory)
     : classifyCategory(
         titleKo,

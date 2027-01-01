@@ -39,14 +39,14 @@ describe('■2 분야별 기사', () => {
     expect(items[2].category).toBe('도박중독');
   });
 
-  it('정책 칸에는 다른 칸에 오르지 않은 것만 · 보이는 차례는 그대로', () => {
+  it('정책 칸이 먼저 고르고 다른 칸은 남은 것에서(NEWS-ADDICT-8 ■3)', () => {
     const x = a(1, today, { scale: 'national' });
     const y = a(2, today, { scale: 'notice' });
-    const r = H.pickFields([{ key: 'policy', items: [x, y], after: true }, { key: 'gambling', items: [x] }], [], today, 3);
+    const z = a(3, today, { scale: 'notice' });
+    const r = H.pickFields([{ key: 'policy', items: [y, x] }, { key: 'gambling', items: [x, z] }], [], today, 3);
     expect(r.fields.map((v: any) => v.key)).toEqual(['policy', 'gambling']);
-    expect(ids(r.fields[0].rows)).toEqual([2]);
-    expect(ids(r.fields[1].rows)).toEqual([1]);
-    expect(read('assets', 'home', 'home.js')).toContain("after: f[0] === 'policy'");
+    expect(ids(r.fields[0].rows)).toEqual([1, 2]);
+    expect(ids(r.fields[1].rows)).toEqual([3]);
   });
 
   it('이레 안에 없으면 열나흘로 넓히고, 그래도 없으면 빈 칸', () => {

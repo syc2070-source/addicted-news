@@ -34,6 +34,9 @@
 .nav a { text-decoration: none; color: var(--blue-muted); white-space: nowrap; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--blue-text); }
 .nav .out { margin-left: auto; color: var(--blue-link); }
+/* NEWS-ADDICT-8 ■7: 라파뉴스는 실린 기사가 있을 때만 보인다(footer.js 가 hasRapha 를 단다) */
+.nav a[href='/rapha.html'] { display: none; }
+.hasRapha .nav a[href='/rapha.html'] { display: inline; }
 
 @media (max-width: 899px) {
   .headInner { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
@@ -47,5 +50,17 @@ body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe 
 
 @media (max-width: 599px) {
   .head { max-width: calc(100% - 32px); }
-  .headInner { padding: 12px 17px; }
+  /* NEWS-ADDICT-8 ■5: 전화 — 로고 아래 한 줄 차림표를 옆으로 민다(누르는 높이 44px) · 오른쪽 끝이 흐려져 더 있음을 알린다 */
+  .headInner { padding: 0; gap: 0; }
+  .brand { display: flex; align-items: center; min-height: 44px; padding: 0 17px; }
+  .brandLogo { height: 28px; }
+  .nav {
+    flex-wrap: nowrap; gap: 0; padding: 0 20px 0 9px; box-sizing: border-box; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a, .hasRapha .nav a[href='/rapha.html'] { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 8px; }
+  .nav a[href='/rapha.html'] { display: none; }
+  .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+  .nav a:focus-visible { outline: 2px solid var(--blue-link); outline-offset: -3px; }
 }

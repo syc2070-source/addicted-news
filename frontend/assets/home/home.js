@@ -119,7 +119,7 @@
       (pic ? '<div class="topImage">' + pic + '</div>' : '') +
       '<div class="topText">' + metaLine(first) +
         '<h3 class="topTitle"><a href="' + href(first.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(first.title)) + '</a></h3>' +
-        '<p class="summary3">' + esc(first.summary || first.teaser || '') + '</p>' +
+        ((first.summary || first.teaser || '').trim() ? '<p class="summary3">' + esc(first.summary || first.teaser) + '</p>' : '') +
         sameBlock(first) +
       '</div></article>';
     var minis = top.slice(1, 3).map(function (a, i) {
@@ -204,24 +204,26 @@
   function rowsHtml(list) {
     return '<div class="rows">' + list.map(function (a) {
       return '<article class="row"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
-        (a.summary ? '<p class="rowSummary">' + esc(a.summary) + '</p>' : '') + metaLine(a) + '</article>';
+        ((a.summary || '').trim() ? '<p class="rowSummary">' + esc(a.summary) + '</p>' : '') + metaLine(a) + '</article>';
     }).join('') + '</div>';
   }
 
   // 분야별 기사(ADDICT-4 ■3 · ADDICT-6 ■5: 국내 매체만 · 전국 사안 먼저): 분야 이름은 자료의 이름 그대로(더 보기 = 그 분야 페이지).
   var FIELDS = [
-    ['policy', '중독정책'], ['alcohol', '알코올·약물중독'], ['gambling', '도박중독'], ['game', '게임·디지털중독'], ['issue', '중독사회와 회복'],
+    ['policy', '중독정책'], ['alcohol', '알코올·약물중독'], ['gambling', '도박중독'], ['game', '게임·디지털중독'], ['tobacco', '담배·니코틴', '/countries.html?c=KOR&f=tobacco'], ['issue', '중독사회와 회복'],
   ];
 
   function fieldsSection(picked) {
     var blocks = picked.fields.map(function (f, i) {
+      if (f.missing) return ''; // 자료를 주는 쪽이 아직 옛 판이라 이 칸을 모른다
       var name = FIELDS[i][1];
+      var more = FIELDS[i][2] || '/category.html?cat=' + encodeURIComponent(name);
       var rows = f.rows.length ? '<ul class="fieldRows">' + f.rows.map(function (a) {
         return '<li class="fieldRow"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
           '<p class="meta"><span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>' + sameBlock(a) + '</li>';
       }).join('') + '</ul>' : '<p class="empty">' + esc(f.failed ? M.failed : f.quiet ? M.fields.quiet : M.fields.shown) + '</p>';
       return '<section class="fieldBlock" data-field="' + f.key + '"><h3 class="fieldHead"><span class="fieldDot ' + f.key + '"></span>' + esc(name) + '</h3>' + rows +
-        '<p class="fieldMore"><a class="link" href="/category.html?cat=' + encodeURIComponent(name) + '" aria-label="' + esc(name + ' ' + M.fields.more) + '">' + esc(M.fields.more) + '</a></p></section>';
+        '<p class="fieldMore"><a class="link" href="' + esc(more) + '" aria-label="' + esc(name + ' ' + M.fields.more) + '">' + esc(M.fields.more) + '</a></p></section>';
     }).join('');
     return section('', M.fields.kicker, M.fields.title, '', '<div class="fieldGrid">' + blocks + '</div>');
   }
@@ -243,10 +245,10 @@
         '<a class="cardTitle" href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
         meta(e) + others(e) + '</div></article>';
     }).join('') + '</div>';
-    var past = list.slice(6);
-    var more = past.length ? '<p class="more"><button type="button" class="pastBtn" id="pastBtn" aria-expanded="false" aria-controls="pastList">' + esc(M.broadcast.past) + '</button></p>' +
-      '<div class="pastList" id="pastList" hidden><ul>' + past.map(function (e) {
-        return '<li class="event" data-episode="' + esc(e.key) + '"><span class="eventDate">' + esc(e.day) + '</span><span class="dot ' + typeOf(e.main) + '"></span>' +
+    var past = list.slice(3); // 앞의 셋은 전화에서만(넓은 화면은 위 그림 칸에 이미 있다)
+    var more = list.length > 3 ? '<p class="more' + (list.length > 6 ? '' : ' onlyPhone') + '"><button type="button" class="pastBtn" id="pastBtn" aria-expanded="false" aria-controls="pastList">' + esc(M.broadcast.past) + '</button></p>' +
+      '<div class="pastList" id="pastList" hidden><ul>' + past.map(function (e, i) {
+        return '<li class="event' + (i < 3 ? ' onlyPhone' : '') + '" data-episode="' + esc(e.key) + '"><span class="eventDate">' + esc(e.day) + '</span><span class="dot ' + typeOf(e.main) + '"></span>' +
           '<div class="eventBody"><a href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
           '<p class="meta"><span>' + esc(M.types[typeOf(e.main)]) + '</span><span>' + esc(e.main.source || '') + '</span></p>' + others(e) + '</div></li>';
       }).join('') + '</ul><p class="more"><a class="link" href="' + SOCIETY + '/timeline" target="_blank" rel="noopener noreferrer">' + esc(M.broadcast.timeline) + '</a></p></div>' : '';
@@ -350,8 +352,8 @@
       api('/articles/latest-paged?kind=broadcast&limit=100&page=1&group=none'),
       // NEWS-ADDICT-7 ■2: 칸마다의 기사(기사의 분야로 나눈 것). 못 읽으면 옛 길(분류)로.
       api('/articles/home-fields').then(function (by) {
-        return by ? FIELDS.map(function (f) { return by[f[0]] || null; })
-          : Promise.all(FIELDS.map(function (f) { return api('/articles/category/' + f[0] + '?limit=40&foreign=0'); }));
+        return by ? FIELDS.map(function (f) { return f[0] in by ? by[f[0]] : undefined; })
+          : Promise.all(FIELDS.map(function (f) { return f[2] ? undefined : api('/articles/category/' + f[0] + '?limit=40&foreign=0'); }));
       }),
       api('/articles/latest-paged?limit=60&page=1&foreign=1'),
       LIVE ? null : json('/version.json').catch(function () { return null; }),
@@ -361,7 +363,7 @@
   }).then(function (r) {
     var top = r[0], counts = r[1], casts = r[2], byField = r[3], grouped = r[4], version = r[5], todayList = r[6], countries = r[7];
     var picked = window.HomeRules.pickFields(
-      FIELDS.map(function (f, i) { return { key: f[0], items: byField[i], after: f[0] === 'policy' }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
+      FIELDS.map(function (f, i) { return { key: f[0], items: byField[i] }; }), (top || []).slice(0, 3), kstDay(new Date().toISOString()), 3);
     app.innerHTML = headHtml() + '<main>' +
       topSection(top) + todaySection(todayList, counts) + fieldsSection(picked) +
       countrySection(grouped, (top || []).slice(0, 3), picked.seen, countries) + broadcastSection(casts) + (M.enc ? '<div id="encSlot"></div>' : '') +

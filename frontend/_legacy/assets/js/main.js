@@ -642,6 +642,11 @@ function stripOutletTail(title) {
   return i > 0 && t.length - i - 3 <= 30 ? t.slice(0, i) : t;
 }
 
+// NEWS-ADDICT-8 ■5: 보이는 제목 — 매체 꼬리를 뗀다(두 번 붙은 것까지 · 대문과 같음). 보고서 제목은 그대로.
+function shownTitle(article) {
+  return article.isReport ? article.title : stripOutletTail(stripOutletTail(article.title));
+}
+
 // 보도 시각(KST): 시각이 있으면 "10. 12. 09:50", 날짜만 있으면 날짜
 function formatDateTime(ts, fallbackDate) {
   var d = ts ? new Date(ts) : null;
@@ -684,8 +689,8 @@ document.addEventListener('click', function(e) {
 // 사이드바 아이템
 function createSidebarItem(article, rank) {
   var titleHtml = article.sourceUrl
-    ? '<a href="' + article.sourceUrl + '" target="_blank" class="sidebar-item-title">' + escapeHtml(article.title) + '</a>'
-    : '<span class="sidebar-item-title">' + escapeHtml(article.title) + '</span>';
+    ? '<a href="' + article.sourceUrl + '" target="_blank" class="sidebar-item-title">' + escapeHtml(shownTitle(article)) + '</a>'
+    : '<span class="sidebar-item-title">' + escapeHtml(shownTitle(article)) + '</span>';
   return '<div class="sidebar-item">' +
     '<span class="sidebar-rank">' + rank + '</span>' +
     '<div class="sidebar-item-content">' +
@@ -707,7 +712,7 @@ function createTopNewsCard(article, isMain) {
   return '<div class="top-news-card ' + (isMain ? 'main' : '') + '">' +
     imageHtml +
     '<div class="top-news-content">' +
-      '<a href="' + safeHref(article.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="top-news-title">' + escapeHtml(article.title) + '</a>' +
+      '<a href="' + safeHref(article.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="top-news-title">' + escapeHtml(shownTitle(article)) + '</a>' +
       '<p class="top-news-meta">' + freshBadge(article) + formatDate(article.publishedAt) + ' · ' + escapeHtml(article.source || '') + '</p>' +
       '<p class="top-news-summary">' + escapeHtml(displaySummary) + '</p>' +
       clusterBlock(article) +
@@ -720,7 +725,7 @@ function createTopNewsMini(article) {
   return '<div class="top-news-mini">' +
     '<div class="top-news-mini-thumb"><img src="' + articleImageSrc(article) + '" alt="" ' + imgOnErrorAttr(article) + '></div>' +
     '<div class="top-news-mini-body">' +
-      '<a href="' + safeHref(article.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="top-news-mini-title" title="' + escapeHtml(article.title).replace(/"/g, '&quot;') + '">' + escapeHtml(article.title) + '</a>' +
+      '<a href="' + safeHref(article.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="top-news-mini-title" title="' + escapeHtml(shownTitle(article)).replace(/"/g, '&quot;') + '">' + escapeHtml(shownTitle(article)) + '</a>' +
       '<p class="top-news-meta">' + freshBadge(article) + escapeHtml(article.source || '') + ' · ' + formatDate(article.publishedAt) + '</p>' +
       clusterBlock(article) +
     '</div>' +
@@ -739,7 +744,7 @@ function createArticleCard(article) {
   return '<div class="article-card" data-id="' + article.id + '">' +
     imageHtml +
     '<div class="article-body">' +
-      '<a href="' + (article.sourceUrl || '#') + '" target="_blank" class="article-title">' + escapeHtml(article.title) + '</a>' +
+      '<a href="' + (article.sourceUrl || '#') + '" target="_blank" class="article-title">' + escapeHtml(shownTitle(article)) + '</a>' +
       '<p class="article-meta">' + freshBadge(article) + formatDate(article.publishedAt) + ' · ' + (article.source || '') + '</p>' +
       '<div class="article-summary" data-full="' + escapeHtml(summary) + '" data-teaser="' + escapeHtml(teaser) + '" data-collapsed="true">' +
         '<p>' + teaserHtml + '</p>' +
@@ -760,23 +765,25 @@ function createFullArticleCard(article) {
   var summary = article.summary || '';
   var teaser = article.teaser || summary.substring(0, 100);
   var titleHtml = article.sourceUrl
-    ? '<a href="' + article.sourceUrl + '" target="_blank" class="full-article-title">' + escapeHtml(article.title) + '</a>'
-    : '<span class="full-article-title">' + escapeHtml(article.title) + '</span>';
+    ? '<a href="' + article.sourceUrl + '" target="_blank" class="full-article-title">' + escapeHtml(shownTitle(article)) + '</a>'
+    : '<span class="full-article-title">' + escapeHtml(shownTitle(article)) + '</span>';
   var sourceBtnHtml = article.sourceUrl
     ? '<a href="' + article.sourceUrl + '" target="_blank" class="btn-source">' + (article.isReport ? '보고서 보기' : '원문 보기') + '</a>'
     : (article.isReport ? '<span class="btn-source">보고서 준비 중</span>' : '<a href="#" class="btn-source">원문 보기</a>');
   var teaserHtml = linkifyTerms(escapeHtml(teaser));
+  // NEWS-ADDICT-8 ■6: 요약이 없는 기사는 요약 줄도 「요약 보기」도 두지 않는다
+  var hasSummary = !!(summary.trim() || teaser.trim());
   
   return '<div class="full-article-card" data-id="' + (article.id || '') + '">' +
     imageHtml +
     '<div class="full-article-body">' +
       titleHtml +
       '<p class="full-article-meta">' + freshBadge(article) + formatDate(article.publishedAt) + ' · ' + (article.source || '') + ' · ' + (article.category || '') + '</p>' +
-      '<div class="full-article-summary" data-full="' + escapeHtml(summary) + '" data-teaser="' + escapeHtml(teaser) + '" data-collapsed="true">' +
+      (hasSummary ? '<div class="full-article-summary" data-full="' + escapeHtml(summary) + '" data-teaser="' + escapeHtml(teaser) + '" data-collapsed="true">' +
         '<p>' + teaserHtml + '</p>' +
-      '</div>' +
+      '</div>' : '') +
       '<div class="article-actions">' +
-        '<button class="btn-toggle">요약 보기</button>' +
+        (hasSummary ? '<button class="btn-toggle">요약 보기</button>' : '') +
         sourceBtnHtml +
       '</div>' +
       clusterBlock(article) +

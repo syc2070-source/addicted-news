@@ -691,6 +691,14 @@
     "second_intake_title_ignore": "디지털(?!\\s*(?:중독|디톡스|과의존|과몰입|기기))",
     "second_intake_body_negatives": "중독$",
     "second_intake_note": "[짧은 글 판정 규칙] 이 글은 원문이 아니라 짧은 요약이다.\n- 제목의 골자로 판정한다. 제목의 골자가 다른 일(연예·음악·방송 출연·인사·신년사·기관 전체 업무계획·의회와 지자체 전체 현안·기술 기업 논란·생활 사고·상품 판매·건강 일반·정치 공방)이고 중독은 내용에 곁들여 나온 말이면 ①에서 아니다 → category_fit=false.\n- 일산화탄소·식중독·중금속·임신중독처럼 몸에 독이 든 중독, 「탄핵 중독」 「권력 중독」 「빚 중독」 같은 빗댄 말, 상품·노래·게임 이름의 「중독」은 ①에서 아니다.\n- 중독 피해의 책임을 기업에 묻는 소송의 판결·합의, 중독을 일으키는 설계에 대한 규제와 그 재판은 개별 사건이 아니라 ③(제도)이다.\n- 처벌 기준이나 법을 풀이하는 글은 사건이 아니라 ③이다. 병의 이해·치료·회복·예방 행사·실태를 다룬 글도 ③이다.\n- 내용이 짧거나 「확인되지 않는다」는 말이 있어도 그것 때문에 confidence 를 낮추지 않는다. 제목의 주제가 분명하면 high 이다.",
+    "_recovery_comment": "NEWS-ADDICT-8 ■1 오너 결정(2027-01-01): 회복 과정 기사(회복 중인 사람의 이야기 · 시설과 프로그램 · 치료와 지원 안내)는 싣지 않는 규칙에서 뺀다. 관문이 싣지 않기로 한 기사 가운데 제목에 words 또는 본문·요약 앞부분에 body_words 가 있는 것만 한 번 더 묻는다(recovery.ts). recovery = 실림 ∧ 분류 category.",
+    "recovery": {
+      "enabled": true,
+      "category": "중독사회와 회복",
+      "words": "회복|재활|단주(?!\\s*매매)|단약|단도박|자조\\s*모임|극복|치료|상담|지원|끊|recover|rehab|treatment|sober|sobriety|support",
+      "body_words": "회복\\s*(?:과정|중인|자|시설|센터|지원|프로그램|주거)|중독\\s*(?:회복|치료|재활|상담)|재활\\s*(?:시설|센터|프로그램)|단약|단도박|자조\\s*모임|회복\\s*\\d+\\s*년|회복을\\s*(?:시작|이어)|끊는\\s*데|끊고|끊은|in recovery|recovery (?:center|program)|rehab",
+      "system": "너는 중독 전문 매체의 편집자다. 아래 기사가 셋 가운데 무엇인지 고른다.\nrecovery = 중독에서 벗어나는 과정이 골자인 글. (1) 회복 중이거나 회복한 사람(당사자·가족)이 끊기까지의 과정, 끊고 지내는 지금의 삶, 배운 것, 지금 하는 회복 활동을 들려주는 이야기·인터뷰·강연·영상, 회복을 돕는 사람이 회복에 필요한 것을 말하는 글 (2) 치료·재활·회복 시설이나 상담·자조모임·회복 지원 사업이 문을 열거나, 하는 일이나 공로를 소개하거나, 회복 사업을 위해 모금하거나, 예산이 끊기거나 문을 닫아 이용자가 영향을 받는 소식 (3) 치료·재활·상담을 받는 길, 비용, 보험, 지원 제도를 알려 주는 안내.\nincident = 검거·압수·밀반입·수사·기소·재판·선고·사망 사고가 골자인 글. 유명인이 과거의 투약·음주·도박을 털어놓거나, 활동 재개·출소·시설 입소·가족사를 전하는 연예 글. 치료 시설 안에서 일어난 범죄·학대·소송·채무·경영권 다툼. 형을 선고하며 재활 교육을 명한 글.\nother = 그 밖. 회복이나 치료라는 낱말이 스치기만 한 글, 신년사·기관 전체 업무·인사, 추모 공연·시상식, 단속 계획, 예방 캠페인, 학술 통계, 중독과 관계없는 병의 치료, 낱말만 같은 글(예: 주식의 단주, 경기 회복).\n- 유명인이라도 제목이 회복 중인 과정이나 끊고 지내는 삶, 회복 활동을 말하면 recovery, 과거의 고백이나 활동 재개, 시설 입소 소식, 투약·흡연을 후회하거나 말리는 한마디가 골자면 incident(제목에 눈물 고백·후회·충격 같은 말이 있으면 incident).\n- 내용이 없거나, 짧거나, 「본문에서 확인되지 않는다」는 말뿐이면 그 말은 무시하고 제목만으로 고른다. 제목이 치료·회복·재활 지원 사업이나 새 치료 방식을 알리면 recovery.\nJSON 하나만 답한다: {\"kind\": \"recovery\" 또는 \"incident\" 또는 \"other\"}"
+    },
     "_keyword_archive_comment": "NEWS-ADDICT-1 ■1(12-26): 낱말만 스친 기사를 실림 대신 보관(LLM 0 · 앞으로 들어올 기사만 · 기존 행 0 · 지움 0 · keyword_archive.ts). 글 = 제목 + 본문 앞 body_chars 자. figurative_only = 홑 「중독」이 나오는 자리마다 바로 뒤가 figurative_after(중독성 · 중독적 · 중독됐 · 중독된 · 중독되 · 중독돼 · 중독될)이고, 다른 분야 낱말(다른 strong 낱말 · groups 낱말 · field_words_extra)이 하나도 없음. body_once = strong 낱말이 제목에 없고 본문에 한 자리만(겹친 낱말은 한 자리 · 조건부 「금주」는 조건을 채울 때만 셈). 규칙과 낱말은 세기 전에 못박음 · enabled 는 잰 뒤 조건(옮겨질 것 가운데 「중독 기사임」 20% 이하)을 채운 규칙만 true. 방송 · 본문 없는 행(Statory 초록)에는 대지 않음.",
     "keyword_archive": {
       "body_chars": 6000,
@@ -809,6 +817,42 @@
         "url": "https://news.google.com/rss/search?q=\"중독\"+AND+(정책+OR+규제+OR+법안+OR+대책+OR+예방)&hl=ko&gl=KR&ceid=KR:ko",
         "region": "kr",
         "source_name": "Google News (KR)"
+      },
+      {
+        "id": "kr-google-policy-bill",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄).",
+        "lang": "ko",
+        "category": "중독정책",
+        "priority": 50,
+        "outlet_id": "google-kr-policy",
+        "url": "https://news.google.com/rss/search?q=(중독+OR+마약+OR+도박+OR+담배)+(법안+OR+개정안+OR+발의+OR+시행령)+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+        "region": "kr",
+        "source_name": "Google News (KR)",
+        "max_items": 30
+      },
+      {
+        "id": "kr-google-policy-plan",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄).",
+        "lang": "ko",
+        "category": "중독정책",
+        "priority": 50,
+        "outlet_id": "google-kr-policy",
+        "url": "https://news.google.com/rss/search?q=(중독+OR+마약류+OR+도박)+(종합대책+OR+기본계획+OR+예산+OR+제도)+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+        "region": "kr",
+        "source_name": "Google News (KR)",
+        "max_items": 30
+      },
+      {
+        "id": "kr-google-policy-regul",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄).",
+        "lang": "ko",
+        "category": "중독정책",
+        "priority": 50,
+        "outlet_id": "google-kr-policy",
+        "url": "https://news.google.com/rss/search?q=(담배+OR+니코틴+OR+주류+OR+도박+OR+\"청소년+SNS\")+(규제+OR+과세+OR+의무화+OR+금지)+when:7d&hl=ko&gl=KR&ceid=KR:ko",
+        "region": "kr",
+        "source_name": "Google News (KR)",
+        "max_items": 30
       },
       {
         "id": "kr-google-alcohol",
@@ -1272,6 +1316,66 @@
         "priority": 1
       },
       {
+        "id": "inst-assembly-drug",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄). 국회 입법예고(진행 중인 것만).",
+        "format": "html",
+        "grade": "institution",
+        "source_name": "국회 입법예고",
+        "outlet_id": "assembly-pal",
+        "url": "https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/list.do?searchConClosed=0&billName=%EB%A7%88%EC%95%BD%EB%A5%98",
+        "list_pattern": "<a href=\"(?<link>/napal/lgsltpa/lgsltpaOngoing/view\\.do\\?lgsltPaId=[^\"]+)\"\\s*class=\"board_subject\">(?<title>.*?)</a>",
+        "category": "중독정책",
+        "region": "kr",
+        "lang": "ko",
+        "priority": 1,
+        "max_items": 10
+      },
+      {
+        "id": "inst-assembly-gamble",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄). 국회 입법예고(진행 중인 것만).",
+        "format": "html",
+        "grade": "institution",
+        "source_name": "국회 입법예고",
+        "outlet_id": "assembly-pal",
+        "url": "https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/list.do?searchConClosed=0&billName=%EC%82%AC%ED%96%89",
+        "list_pattern": "<a href=\"(?<link>/napal/lgsltpa/lgsltpaOngoing/view\\.do\\?lgsltPaId=[^\"]+)\"\\s*class=\"board_subject\">(?<title>.*?)</a>",
+        "category": "중독정책",
+        "region": "kr",
+        "lang": "ko",
+        "priority": 1,
+        "max_items": 10
+      },
+      {
+        "id": "inst-assembly-tobacco",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄). 국회 입법예고(진행 중인 것만).",
+        "format": "html",
+        "grade": "institution",
+        "source_name": "국회 입법예고",
+        "outlet_id": "assembly-pal",
+        "url": "https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/list.do?searchConClosed=0&billName=%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EC%A6%9D%EC%A7%84%EB%B2%95",
+        "list_pattern": "<a href=\"(?<link>/napal/lgsltpa/lgsltpaOngoing/view\\.do\\?lgsltPaId=[^\"]+)\"\\s*class=\"board_subject\">(?<title>.*?)</a>",
+        "category": "중독정책",
+        "region": "kr",
+        "lang": "ko",
+        "priority": 1,
+        "max_items": 10
+      },
+      {
+        "id": "inst-lawmaking-drug",
+        "_note": "NEWS-ADDICT-8 ■3: 제도 기사 길(2027-01-01 · 실제로 받아 봄). 정부 입법예고(법제처 · 의견을 받는 중인 것만).",
+        "format": "html",
+        "grade": "institution",
+        "source_name": "정부 입법예고",
+        "outlet_id": "lawmaking",
+        "url": "https://opinion.lawmaking.go.kr/gcom/ogLmPp?finishIncludeYn=N&lsNm=%EB%A7%88%EC%95%BD",
+        "list_pattern": "<a href=\"(?<link>/gcom/ogLmPp/\\d+)\\?[^>]*?title=\"(?<title>[^\"]+)\"[^>]*>(?:(?!</tr>).)*?<td data-th=\"입법의견 접수기간\">\\s*<p>(?<date>[\\d. ]+?)\\.?</p>",
+        "category": "중독정책",
+        "region": "kr",
+        "lang": "ko",
+        "priority": 1,
+        "max_items": 10
+      },
+      {
         "id": "inst-mfds",
         "grade": "institution",
         "source_name": "식품의약품안전처",
@@ -1396,6 +1500,8 @@
     "spam_publishers": {
       "_comment": "NEWS-Q14 ■1 CTO 판정 ①(10-24): 구글뉴스(KR) 검색 피드 · Statory(gnews_rss)로 들어온 SEO 슬롯·안내 글(「심벌·릴·승리 조합…를 읽는 ○○중독 ○○ - Calgary Roughnecks」 꼴). 제목에 중독 핵심어(게임중독·도박중독·인터넷 중독·토토중독)를 달아 핵심어 단계를 지나고, 구글 링크가 안 풀려 도메인 막기에 안 닿으며, 관문(DeepSeek)도 실림으로 봄. 피드 <source> 또는 제목 끝 「 - 출처」가 names 가운데 하나(소문자·글자·숫자만 · 그 머리로 시작)면 거부(판정 호출 0 · 격리 0). 실측(10-24 공개 API): 실림 160 = Calgary Roughnecks 80(10-23 42 · 10-01 30 · 9월 8) · Histoire pour tous 49 · termokonteiner.ru 14 · Platea Magazine 10 · horacke-noviny.com 7.",
       "names": ["Calgary Roughnecks", "calgaryroughnecks.com", "Histoire pour tous", "Platea Magazine", "horacke-noviny.com", "termokonteiner.ru"],
+      "_hidden_ids_comment": "NEWS-ADDICT-8 ■4: 값을 바꾸지 않는 901건 안의 스팸 10편 — 읽을 때만 뺀다(대문 · 분야 · 나라 · 검색 · 기사 보기 · cluster_view.hiddenIdsSql). 표의 값은 그대로.",
+      "hidden_ids": [6064, 6078, 6093, 6101, 6106, 6115, 6117, 6122, 6129, 6133],
       "_archive_ids_comment": "이미 실린 위 160 편 → 다음 실행 시작에 보관층으로(이 id · 기사 · 실림층 · 출처가 names 에 맞는 행만 · 행 지움 0 · 이미 보관이면 0 · 기록 progress.spamArchivedIds). 되돌림 = 이 목록에서 빼고 tier 를 손으로(또는 다음 판).",
       "archive_ids": [5015, 5019, 5020, 5024, 5025, 5030, 5032, 5040, 5041, 5046, 5050, 5059, 5062, 5256, 5269, 5271, 5275, 5284, 5291, 866, 967, 968, 973, 974, 975, 976, 1053, 1057, 1059, 1062, 1065, 1066, 1072, 1462, 1464, 1468, 1470, 1472, 1477, 1481, 4645, 4662, 4717, 4723, 4724, 4726, 4727, 4735, 4737, 4738, 4784, 4786, 4787, 4793, 4794, 4796, 4797, 4798, 4822, 4860, 4870, 4876, 4878, 4879, 4880, 4881, 4882, 4883, 4884, 4885, 4886, 4887, 4888, 4889, 4890, 4891, 4892, 4894, 4895, 4896, 4897, 4898, 4925, 4929, 4930, 4985, 4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998, 4999, 5000, 5001, 5002, 5003, 5004, 5005, 5007, 5016, 5018, 5029, 5036, 5042, 5043, 5048, 5051, 5052, 5174, 5177, 5179, 5229, 5232, 5233, 5234, 5235, 5236, 5237, 5238, 5239, 5240, 5241, 5242, 5243, 5244, 5245, 5246, 5250, 5264, 5268, 5276, 5278, 5998, 5999, 6000, 6002, 6004, 6006, 6032, 6038, 6042, 6043, 6046, 6047, 6048, 6049, 6050, 6051, 6052, 6053, 6054, 6055, 6056, 6057, 6058, 6059, 6060, 6061, 6063, 6065, 6066, 6067, 6073, 6081, 6082, 6089, 6091, 6097, 6100, 6103, 6105, 6116, 6127, 6130]
     },
@@ -1443,6 +1549,11 @@
     ]
   },
   "_top_rank_comment": "NEWS-Q18 ■3 오너 결정(10-26): TOP NEWS = 「같은 소식 건수」가 아니라 무게. 묶음 점수 = 전국 매체(묶음 안 한 곳이라도 · 출처 이름 또는 제목 끝 「 - 매체」) national_bonus + 기관 발표(묶음 안 제목에 institution_words · 출처 등급 기관/학술) institution_bonus + 지역 캠페인·홍보(보이는 제목에 local_words) local_penalty + 같은 소식 per_report × (묶음 수 − 1) · 상한 report_cap. 리뷰(Q18): 기관 발표가 있으면 지역 감점 없음 · [사설]·[칼럼]·[기고]·[시론] 제목은 기관 가점 없음 · local_patterns = 제목 머리 「OO시·군·구,」(지자체 보도자료) · 넓은 낱말(정부 · 장관 · 국립 · 연구원 · UN · 법원 · 검찰) 뺌. 동점 = 묶음 큰 것 → 최신 · 창 72시간 · 묶음이 3 개보다 적으면 7일. 대표가 전국 매체가 아니면 묶음 안 전국 매체 기사를 보임. 저장소 매체 목록(kr_press_rss.json)에 전국/지역 표식이 없어 national_sources 를 상수로 둠. 값을 바꾸면 다음 배포부터.",
+  "home_policy": {
+    "_comment": "NEWS-ADDICT-8 ■3: 대문 「중독정책」 칸 = 제도를 바꾸는 기사. 전국 · 지역 사안이고 제목(매체 꼬리 · [말머리] 뺌)에 words 가 있고 except 가 없는 것(home_fields.ts). except = 행사 알림 · 캠페인 · 단속 결과 · 의견만 낸 글.",
+    "words": "법안|법률|개정|조례|시행령|시행규칙|고시|입법|발의|본회의|국회|의회|규제|제도|대책|기본계획|종합계획|예산|의무화|금지|과세|세금|세수|담뱃세|담배세|부담금|허용|합법|양형|안전사용기준|정책\\s*(?:발표|추진|전환|확정|개편|마련|시행|변경|강화)|종합정책|특별법|관리법|유해성분|경고문구|건강경고|권고|상한|유해성 관리|합헌|위헌|헌재",
+    "except": "캠페인|공모전|업무협약|간담회|토론회|세미나|포럼|표창|수상|우수기관|홍보|(?:해|혀|춰|려|둬|꿔)야(?:\\s|$|…)"
+  },
   "news_fields": {"_comment": "NEWS-ADDICT-5 ■3: 「나라별 중독뉴스」의 분야 단추. 제목의 낱말로 가르고(여러 분야 가능), 제목에 없으면 요약에 가장 많이 나온 분야. ignore = 세기 전에 지우는 글(「사행성 게임」은 게임이 아니라 도박). 수집 · 관문에는 쓰지 않는다.", "ignore": "(?<=도박|사행성|카지노|베팅)\\s?게임", "rules": [{"key": "alcohol", "words": "알코올|음주|절주|단주|금주|주류|과음|폭음|술(?=[은는이가을를과와에도의\\s·,]|$)|alcohol|drink"}, {"key": "tobacco", "words": "담배|흡연|금연|니코틴|베이프|베이핑|노담|tobacco|nicotine|vap(?:e|ing)|smok"}, {"key": "drugs", "words": "마약|약물|펜타닐|대마|필로폰|코카인|케타민|프로포폴|투약|오피오이드|날록손|위해\\s?감소|해악\\s?감소|drug|opioid|fentanyl|cannabis|overdose"}, {"key": "gambling", "words": "도박|카지노|바카라|토토|사행|베팅|경마|복권|슬롯|예측시장|gambl|casino|betting"}, {"key": "gaming", "words": "게임|스마트폰|디지털|인터넷\\s?중독|도파민|스크롤|숏폼|과의존|과몰입|SNS|소셜\\s?미디어|gaming|smartphone|social media"}]},
   "top_rank": {
     "national_sources": ["연합뉴스", "연합뉴스TV", "뉴시스", "뉴스1", "KBS", "MBC", "SBS", "JTBC", "YTN", "MBN", "채널A", "TV조선", "조선일보", "중앙일보", "동아일보", "한겨레", "경향신문", "한국일보", "국민일보", "세계일보", "서울신문", "문화일보", "한국경제", "매일경제", "서울경제", "머니투데이", "헤럴드경제", "아시아경제", "이데일리", "파이낸셜뉴스", "뉴스핌", "오마이뉴스", "프레시안", "노컷뉴스", "CBS노컷뉴스", "데일리안", "시사저널", "조선비즈", "한겨레21", "동아사이언스", "DongA Science"],

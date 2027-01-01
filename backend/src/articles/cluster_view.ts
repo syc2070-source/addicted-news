@@ -6,6 +6,7 @@
 import { ClusterInfo, gradeRank } from '../crawler/event_cluster';
 import { isSameArticle } from '../crawler/dedup';
 import { pendingSql } from '../crawler/second_intake';
+import { fieldProfile } from '../crawler/field_profile';
 import { ScaleValue, groupScale } from '../crawler/article_scale';
 
 export type GroupMode = 'cluster' | 'none';
@@ -502,11 +503,19 @@ export function rankTopWeighted(
   return last;
 }
 
+/** NEWS-ADDICT-8 ■4: 값은 그대로 두고 화면에서만 빼는 번호(설정 sources.spam_publishers.hidden_ids) — 대문 · 분야 · 나라 · 검색 · 기사 보기 */
+export function hiddenIdsSql(column: string): string {
+  const ids = (fieldProfile().sources.spam_publishers?.hidden_ids ?? []).filter(Number.isInteger);
+  return ids.length ? `${column} NOT IN (${ids.join(', ')})` : '';
+}
+
 /** 공개 조건(raw SQL · 기사만 · publish 층) — 묶음 계산용 가벼운 읽기에. */
 export function visibleSql(flags: { deletedAt: boolean; tier: boolean }, alias = ''): string {
   const a = alias ? `${alias}.` : '';
   const parts = [`${a}blocked = false`, `(${a}source_type IS NULL OR ${a}source_type <> 'broadcast')`];
   if (flags.deletedAt) parts.push(`${a}deleted_at IS NULL`);
   if (flags.tier) parts.push(`${a}tier = 'publish'`, `NOT (${pendingSql(alias)})`);
+  const hidden = hiddenIdsSql(`${a}id`);
+  if (hidden) parts.push(hidden);
   return parts.join(' AND ');
 }

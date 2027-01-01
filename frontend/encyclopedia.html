@@ -6,18 +6,25 @@
   <title>중독백과 · 중독뉴스</title>
   <link rel="stylesheet" href="/assets/fonts/noto-serif-kr/font.css">
   <link rel="stylesheet" href="_legacy/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/home/head.css?v=addict5">
+  <link rel="stylesheet" href="/assets/home/head.css?v=addict8">
   <style>
     .enc-wrap{max-width:1000px;margin:0 auto;padding:24px;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
-    .enc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-    .enc-chip{padding:6px 14px;border-radius:16px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:14px}
-    .enc-chip.active{background:#111;color:#fff;border-color:#111}
-    .enc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-    .enc-card{border:1px solid #e5e5e5;border-radius:12px;padding:16px;cursor:pointer;background:#fff}
-    .enc-card h3{margin:0 0 4px;font-size:18px}
-    .enc-card .en{color:#888;font-size:13px}
-    .enc-card p{font-size:14px;color:#444;margin:8px 0 0;line-height:1.5}
-    .enc-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eef;color:#335;margin-left:6px}
+    /* NEWS-ADDICT-8 ■9: 목록은 대문과 같은 단추 · 칸 · 글꼴 */
+    .enc-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #dde4ea}
+    .enc-chip{appearance:none;font:inherit;font-size:.9375rem;min-height:44px;padding:0 14px;cursor:pointer;color:#28323a;background:#fff;border:1px solid #8a97a4;border-radius:6px}
+    .enc-chip:hover{background:#f4f7fa}
+    .enc-chip.active{background:#2b4763;border-color:#2b4763;color:#fff;font-weight:600}
+    .enc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .enc-card{background:#f4f7fa;border-radius:10px;padding:16px;cursor:pointer;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+    .enc-card h3{margin:0;font-family:var(--serif);font-size:1.25rem;font-weight:500;line-height:1.4;color:#28323a}
+    .enc-card h3 a{color:inherit;text-decoration:none}
+    .enc-card:hover h3 a{text-decoration:underline;text-underline-offset:3px}
+    .enc-chip:focus-visible,.enc-card h3 a:focus-visible{outline:3px solid #1d5c8f;outline-offset:2px}
+    .enc-card .en{margin-top:2px;color:#566370;font-size:.875rem}
+    .enc-card p{font-size:.9375rem;color:#28323a;margin:8px 0 0;line-height:1.7}
+    .enc-badge{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;line-height:20px;padding:0 8px;border-radius:10px;background:#dbe8f5;color:#294763;margin-left:8px;vertical-align:3px}
+    @media (max-width:899px){.enc-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+    @media (max-width:599px){.enc-card{padding:8px 16px 12px}.enc-card h3 a{display:inline-flex;align-items:center;min-height:44px}.enc-header .enc-lang a,.enc-header .enc-back,.enc-related a{display:inline-flex;align-items:center;min-height:44px}}
     .enc-detail h1{font-size:32px;margin:0}
     .enc-detail .en{color:#888;margin:4px 0 16px}
     .enc-detail video{width:100%;border-radius:12px;margin:12px 0}
@@ -36,7 +43,7 @@
     .enc-lang a.active{background:#111;color:#fff;border-color:#111}
     .enc-lang a:hover{border-color:#111}
   </style>
-  <link rel="stylesheet" href="/assets/home/frame.css?v=addict5">
+  <link rel="stylesheet" href="/assets/home/frame.css?v=addict8">
 </head>
 <body class="innerB">
   <header class="head"><div class="headInner">
@@ -76,7 +83,7 @@
     <p class="footer-build" id="footer-build"></p>
   </footer>
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/encyclopedia.js"></script>
-  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/encyclopedia.js?v=addict8"></script>
+  <script src="assets/js/footer.js?v=addict8"></script>
 </body>
 </html>

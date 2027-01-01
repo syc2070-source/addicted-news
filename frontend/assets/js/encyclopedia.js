@@ -40,13 +40,13 @@ async function renderList(activeCat){
   if(isEn()) url.searchParams.set('locale','en');
   const items=await (await fetch(url)).json();
   const cats=['',...Object.keys(CAT_LABEL)];
-  const chips=cats.map(c=>`<span class="enc-chip ${c===(activeCat||'')?'active':''}" data-cat="${c}">${c?esc(catLabel(c)):(isEn()?'All':'전체')}</span>`).join('');
+  const chips=cats.map(c=>`<button type="button" class="enc-chip ${c===(activeCat||'')?'active':''}" aria-pressed="${c===(activeCat||'')}" data-cat="${c}">${c?esc(catLabel(c)):(isEn()?'All':'전체')}</button>`).join('');
   const cards=items.map(t=>{
     const title=isEn()?t.termEn:t.termKo;
     const other=isEn()?t.termKo:t.termEn;
     return `
     <div class="enc-card" data-id="${t.id}">
-      <h3>${esc(title)}${t.trend?'<span class="enc-badge">NEW</span>':''}</h3>
+      <h3><a href="${esc(withLang(`encyclopedia.html?id=${encodeURIComponent(t.id)}`))}">${esc(title)}</a>${t.trend?'<span class="enc-badge">NEW</span>':''}</h3>
       <div class="en">${esc(other)} · ${esc(catLabel(t.category))}</div>
       <p>${esc((t.definition||'').slice(0,80))}…</p>
     </div>`;
@@ -59,7 +59,8 @@ async function renderList(activeCat){
     history.pushState({},'',withLang(c?`encyclopedia.html?category=${encodeURIComponent(c)}`:'encyclopedia.html'));
     renderList(c);
   });
-  root.querySelectorAll('.enc-card').forEach(el=>el.onclick=()=>{
+  root.querySelectorAll('.enc-card').forEach(el=>el.onclick=(e)=>{
+    if(e.target.closest('a')) return;
     location.href=withLang(`encyclopedia.html?id=${el.dataset.id}`);
   });
 }

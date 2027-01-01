@@ -1,0 +1,39 @@
+// ============================================================
+// recovery.ts (NEWS-ADDICT-8 ■1 · 오너 결정 2027-01-01) — 회복 과정 기사는 「사건 · 고백은 싣지 않는다」 규칙에서 뺀다.
+//  · 관문이 싣지 않기로 한 기사 가운데 제목이나 요약에 회복 낱말이 있는 것만 한 번 더 묻는다(하루 몇 건 · 호출 상한 안).
+//  · 답 = recovery(회복 중인 사람의 이야기 · 회복 시설과 프로그램 · 치료와 지원 안내) | incident(검거 · 재판 · 연예인 고백 …) | other.
+//  · recovery 만 싣고 분류를 회복 칸의 분류로 한다. 답을 못 받으면 관문의 결정 그대로(싣지 않음).
+//  · 낱말과 묻는 글은 분야 설정 gate.recovery.
+// ============================================================
+import { FieldProfile, fieldProfile } from './field_profile';
+
+export type RecoveryKind = 'recovery' | 'incident' | 'other';
+/** 질문 하나 → JSON 하나(deepseek_summary.askDeepSeekJson 과 같은 꼴) */
+export type AskFn = (system: string, user: string, keys: string[]) => Promise<Record<string, unknown> | null>;
+
+/** 다시 물어볼 만한 글인가: 제목에 words · 또는 글에 body_words */
+export function recoveryCandidate(title: string, body: string, p: FieldProfile = fieldProfile()): boolean {
+  const r = p.gate.recovery;
+  if (!r?.enabled) return false;
+  return new RegExp(r.words, 'i').test(title || '') || new RegExp(r.body_words, 'i').test((body || '').slice(0, 1500));
+}
+
+export async function askRecovery(title: string, body: string, ask: AskFn, p: FieldProfile = fieldProfile()): Promise<RecoveryKind | null> {
+  const r = p.gate.recovery;
+  if (!r) return null;
+  const a = await ask(r.system, `제목: ${title}\n내용: ${(body || '').slice(0, 1500)}`, ['kind']);
+  const k = String(a?.kind ?? '').trim().toLowerCase();
+  return k === 'recovery' || k === 'incident' || k === 'other' ? k : null;
+}
+
+/** 싣지 않기로 한 기사가 회복 과정 기사인가. room = 호출 몫이 남았나. */
+export async function isRecoveryStory(
+  title: string, body: string, ask: AskFn, room: () => boolean = () => true, p: FieldProfile = fieldProfile(),
+): Promise<boolean> {
+  return recoveryCandidate(title, body, p) && room() && (await askRecovery(title, body, ask, p)) === 'recovery';
+}
+
+/** 회복 칸의 분류 이름 */
+export function recoveryCategory(p: FieldProfile = fieldProfile()): string {
+  return p.gate.recovery?.category || p.categories.default;
+}

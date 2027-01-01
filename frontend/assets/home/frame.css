@@ -103,16 +103,16 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
 .pastBtn { border: 1px solid #8a97a4; padding: 0 16px; text-decoration: none; }
 .pastList { margin-top: var(--space-2); }
 
-/* ── 분야별 기사(ADDICT-4 ■3): 위 세 칸 · 아래 두 칸 ── */
-.fieldGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4) var(--space-4); }
-.fieldBlock { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; }
-.fieldBlock:nth-child(n + 4) { grid-column: span 3; }
+/* ── 분야별 기사(ADDICT-4 ■3): ADDICT-8 ■2: 여섯 칸 = 세 칸씩 두 줄 ── */
+.fieldGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-4); }
+.fieldBlock { min-width: 0; display: flex; flex-direction: column; }
 .fieldHead { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--line-2); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
 .fieldDot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--type-none); }
 .fieldDot.policy { background: #2b4763; }
 .fieldDot.alcohol { background: var(--type-alcohol); }
 .fieldDot.gambling { background: var(--type-gambling); }
 .fieldDot.game { background: var(--type-game); }
+.fieldDot.tobacco { background: var(--type-tobacco); }
 .fieldDot.issue { background: var(--type-drug); }
 .fieldRow { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fieldRow .meta { margin-top: 4px; }
@@ -122,7 +122,6 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
 
 @media (max-width: 899px) {
   .fieldGrid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  .fieldBlock, .fieldBlock:nth-child(n + 4) { grid-column: auto; }
   .globeRow { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .globeHome { width: 100%; max-width: 300px; margin: 0 auto; min-height: 0; }
 }
@@ -131,4 +130,43 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
   :root { --frame-gap: 16px; --frame-side: 16px; --frame-pad: 16px; }
   .planB .sectionHead { padding: 12px var(--frame-pad); }
   .planB .sectionBody { padding: var(--frame-pad); }
+
+  /* NEWS-ADDICT-8 ■5: 전화 — 누르는 자리 44px · 줄 수를 덜어 짧게(칸은 그대로) */
+  .rowTitle, .miniTitle, .topTitle a, .cardTitle, .encTerm a, .eventBody > a, .todayTitle { min-height: 44px; }
+  .rowTitle, .todayTitle { display: flex; align-items: center; flex-wrap: wrap; }
+  .miniTitle { white-space: normal; }
+  .topTitle a { display: block; }
+  .encTerm a, .eventBody > a { display: flex; align-items: center; }
+  .planB .link, .same summary, .same li > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .same { margin-top: 0; }
+  .same li { padding: 0; }
+  .fieldRow, .row, .mini { padding: 6px 0; }
+  .fieldRow .meta, .row .meta { margin-top: 0; }
+  .fieldMore { padding-top: 0; }
+  .more { margin-top: var(--space-1); }
+  .fieldRow:nth-child(n + 3), .row:nth-child(n + 4), .cards .card:nth-child(n + 4), .planB .rowSummary { display: none; }
+  .cards { gap: var(--space-2); }
+  .card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
+  .cardImage { height: 100%; aspect-ratio: auto; min-height: 84px; }
+  .cardText { padding: 8px 12px; }
+
+  .footer a, .bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+  .innerB .full-article-card { flex-direction: row; padding: 12px 0; gap: 12px; }
+  .innerB .full-article-image { width: 84px; height: 63px; margin-top: 8px; }
+  .innerB .full-article-card:not(:last-child) .article-observatory-note { display: none; } /* 같은 안내는 맨 끝에 한 번 */
+  .innerB .full-article-title { display: flex; align-items: center; min-height: 44px; margin-bottom: 0; }
+  .innerB .btn-toggle, .innerB .btn-source, .innerB .cluster-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; font-size: 13px; }
+  .innerB .cluster-toggle { padding: 0; }
+  .innerB .cluster-item a { display: flex; align-items: center; min-height: 44px; }
+  .innerB .article-observatory-note a { display: inline-flex; align-items: center; min-height: 44px; }
+  .cnTitle, .cnSociety a { display: flex; align-items: center; min-height: 44px; }
+  .cnRow { padding: 4px 0; }
+  .cnMeta { margin-top: 0; }
 }
+
+/* 전화만: 그림 칸에서 덜어 낸 방송은 지난 방송 목록에 들어 있다 */
+.onlyPhone { display: none; }
+@media (max-width: 599px) { .event.onlyPhone { display: grid; } .more.onlyPhone { display: block; } }
+
+/* 가장 작은 글자 12px */
+footer.footer .footer-build, .innerB .badge-fresh, .innerB .btn-toggle, .innerB .btn-source { font-size: 12px; }
