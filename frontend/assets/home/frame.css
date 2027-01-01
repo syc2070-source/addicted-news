@@ -137,7 +137,8 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
   .miniTitle { white-space: normal; }
   .topTitle a { display: block; }
   .encTerm a, .eventBody > a { display: flex; align-items: center; }
-  .planB .link, .same summary, .same li > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .same summary { padding: 10px 0; }
+  .planB .link, .same li > a { display: inline-flex; align-items: center; min-height: 44px; }
   .same { margin-top: 0; }
   .same li { padding: 0; }
   .fieldRow, .row, .mini { padding: 6px 0; }

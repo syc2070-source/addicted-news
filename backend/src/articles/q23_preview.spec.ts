@@ -41,7 +41,7 @@ describe('NEWS-Q23 · Q24 대문', () => {
     expect(read('_legacy/assets/css/style.css').length).toBeGreaterThan(1000);
     expect(read('_legacy/index.html')).toContain('_legacy/assets/js/main.js');
     for (const p of ['category.html', 'feature.html', 'rapha.html']) {
-      expect(read(p)).toContain('src="_legacy/assets/js/main.js"');
+      expect(read(p)).toMatch(/src="_legacy\/assets\/js\/main\.js(?:\?v=\w+)?"/);
     }
     for (const p of [
       'category.html',

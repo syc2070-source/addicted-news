@@ -17,6 +17,11 @@
       if (now) box.scrollLeft = Math.max(0, now.offsetLeft - box.offsetLeft - 60);
     };
     mark();
+    // 옆으로 미는 차림표에서 글쇠로 옮겨 간 자리가 가려지지 않게
+    document.addEventListener('focusin', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.nav a') : null;
+      if (a && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.scrollIntoView({ inline: 'center', block: 'nearest' });
+    });
     if (!window.API_BASE || !window.fetch) return;
     fetch(window.API_BASE + '/articles/rapha?limit=1')
       .then(function (r) { return r.ok ? r.json() : []; })

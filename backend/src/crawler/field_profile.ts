@@ -41,6 +41,9 @@ export interface ProfileFeed {
   format?: 'rss' | 'html' | 'json';
   /** html 목록: 항목 하나를 잡는 정규식(이름 붙은 묶음 link·title·date). */
   list_pattern?: string;
+  /** NEWS-ADDICT-8: 목록에 날짜가 없을 때 본문에서 찾는 날짜 꼴(YYYY-MM-DD) · judge_each = 묶음 대표를 따르지 않고 하나씩 판정 */
+  body_date_pattern?: string;
+  judge_each?: boolean;
   /** json 목록: 칸 이름(items·title·link·date) · link_prefix */
   json_map?: { items: string; title: string; link: string; date?: string; link_prefix?: string };
   /** NEWS-Q4 ■2: 막힌 피드(Render 망에서만 막힘 · 어디서나 403) — 원 피드는 주·월 1회만 다시 해 봄 */

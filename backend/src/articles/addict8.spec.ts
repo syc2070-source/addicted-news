@@ -2,7 +2,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { fieldProfile } from '../crawler/field_profile';
-import { askRecovery, isRecoveryStory, recoveryCandidate, recoveryCategory } from '../crawler/recovery';
+import { askRecovery, isRecoveryStory, judgeApart, recoveryCandidate, recoveryCategory } from '../crawler/recovery';
 import { judgeIntake, sweepSecondIntake } from '../crawler/second_intake';
 import { parseHtmlList } from '../crawler/feed_fetch';
 import { categoryKeyFor } from './articles.service';
@@ -27,9 +27,10 @@ describe('■1 회복 과정 기사', () => {
   it('recovery 만 싣는다 · 답이 없거나 몫이 없으면 그대로', async () => {
     const t = '중독 회복 시설 문 열어';
     expect(await isRecoveryStory(t, '', ask('recovery'))).toBe(true);
-    for (const k of ['incident', 'other', 'x', null]) expect(await isRecoveryStory(t, '', ask(k))).toBe(false);
+    for (const k of ['incident', 'other']) expect(await isRecoveryStory(t, '', ask(k))).toBe(false);
+    for (const k of ['x', null]) expect(await isRecoveryStory(t, '', ask(k))).toBeNull();
     const a = ask('recovery');
-    expect(await isRecoveryStory(t, '', a, () => false)).toBe(false);
+    expect(await isRecoveryStory(t, '', a, () => false)).toBeNull();
     expect(a).not.toHaveBeenCalled();
     expect(await askRecovery(t, '', ask(null))).toBeNull();
     const off = { ...p, gate: { ...p.gate, recovery: { ...p.gate.recovery!, enabled: false } } };
@@ -41,6 +42,9 @@ describe('■1 회복 과정 기사', () => {
     expect((await judgeIntake(row, judge)).tier).toBe('archive');
     expect(await judgeIntake(row, judge, undefined, ask('recovery'))).toMatchObject({ tier: 'publish', category: recoveryCategory() });
     expect((await judgeIntake(row, judge, undefined, ask('incident'))).tier).toBe('archive');
+    // 물어야 하는데 답을 못 받으면 보관으로 굳히지 않고 기다린다
+    expect((await judgeIntake(row, judge, undefined, ask(null))).tier).toBeNull();
+    expect((await judgeIntake(row, judge, undefined, ask('recovery'), () => false)).tier).toBeNull();
     const writes: unknown[][] = [];
     const query = (sql: string, params?: unknown[]) => {
       if (/^UPDATE/.test(sql.trim())) { writes.push(params!); return Promise.resolve([[{ id: 1 }], 1]); }
@@ -48,6 +52,14 @@ describe('■1 회복 과정 기사', () => {
     };
     await sweepSecondIntake(query as any, judge, { deletedAt: true, ask: ask('recovery') });
     expect(writes[0]).toEqual([1, 'publish', 'intake_passed', '중독사회와 회복']);
+  });
+  it('같은 사람의 사건 기사와 회복 기사는 묶음 대표를 따르지 않는다', () => {
+    const [drug, rec] = ['알코올·약물중독', recoveryCategory()];
+    expect(judgeApart({ tier: 'archive', category: drug }, '마약 투약 혐의 딛고 회복 중인 근황')).toBe(true);
+    expect(judgeApart({ tier: 'archive', category: drug }, '마약 투약 혐의 항소심 선고')).toBe(false);
+    expect(judgeApart({ tier: 'publish', category: rec }, '필로폰 투약 혐의로 구속')).toBe(true);
+    expect(judgeApart({ tier: 'publish', category: rec }, '중독 회복 시설 문 열어')).toBe(false);
+    expect(judgeApart({ tier: 'publish', category: drug }, '필로폰 투약 혐의로 구속')).toBe(false);
   });
   it('정오 수집의 두 길이 모두 되살리기를 지난다', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'crawler', 'newsCrawler.ts'), 'utf8');
@@ -62,6 +74,10 @@ describe('■2 ■3 대문 여섯 칸', () => {
     expect(ok('청소년 도박 예방 조례 개정안 본회의 통과', 'regional')).toBe(true);
     expect(ok('도박 예방 캠페인 조례 홍보')).toBe(false);
     expect(ok('청소년 SNS 규제해야')).toBe(false);
+    expect(ok('“청소년 SNS 설계 규제해야” : 건강 - 재경일보')).toBe(false);
+    for (const t of ['마약퇴치협의회 회의 열려', '이상한 약물에 취한 운전자', '고시원서 마약 투약 30대 체포', '예산군 청소년 도박 예방교육', '금지약물 복용 선수 징계', '마약 혐의 의원 국회 출석']) expect(ok(t)).toBe(false);
+    expect(ok('수상한 도박사이트 규제 강화')).toBe(true);
+    expect(ok('담배소비세 전환, 국회 본회의 통과')).toBe(true);
     expect(ok('의료용 마약류 확인 의무화', 'notice')).toBe(false);
     expect(ok('의료용 마약류 확인 의무화', null)).toBe(false);
     expect(ok('[법안 이야기] 필로폰 투약 30대 - 정책신문')).toBe(false);
@@ -105,7 +121,13 @@ describe('■4 ~ ■9 화면', () => {
     expect(front('assets', 'home', 'home.js')).toContain("(first.summary || first.teaser || '').trim() ?");
     const main = front('_legacy', 'assets', 'js', 'main.js');
     expect(main).toContain("(hasSummary ? '<div class=\"full-article-summary\"");
-    expect(main).toContain('stripOutletTail(stripOutletTail(article.title))');
+    const body = main.slice(main.indexOf('function cutOutlet'), main.indexOf('function shownTitle'));
+    const cut = new Function(`${body}; return cutOutlet;`)() as (t: string, s?: string) => string;
+    expect(cut('건강경고 강화 - 아시아경제', '아시아경제')).toBe('건강경고 강화');
+    expect(cut('건강경고 강화 - 뉴스1 - 뉴스1')).toBe('건강경고 강화');
+    expect(cut('경고문구 강해졌다 - https://www.thedailyeconomy.kr/')).toBe('경고문구 강해졌다');
+    expect(cut('난제들 - 61. 스마트폰 중독 - kmkj.kr', 'kmkj.kr')).toBe('난제들 - 61. 스마트폰 중독');
+    expect(cut("빚, 그리고 이혼 - 도박 중독자의 '바닥'과 '회복' 이야기", '오마이뉴스')).toBe("빚, 그리고 이혼 - 도박 중독자의 '바닥'과 '회복' 이야기");
   });
   it('라파뉴스 고리는 실린 기사가 있을 때만', () => {
     expect(front('assets', 'home', 'head.css')).toContain(".nav a[href='/rapha.html'] { display: none; }");

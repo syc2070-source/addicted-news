@@ -50,6 +50,8 @@ body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe 
 
 @media (max-width: 599px) {
   .head { max-width: calc(100% - 32px); }
+}
+@media (max-width: 767px) {
   /* NEWS-ADDICT-8 ■5: 전화 — 로고 아래 한 줄 차림표를 옆으로 민다(누르는 높이 44px) · 오른쪽 끝이 흐려져 더 있음을 알린다 */
   .headInner { padding: 0; gap: 0; }
   .brand { display: flex; align-items: center; min-height: 44px; padding: 0 17px; }

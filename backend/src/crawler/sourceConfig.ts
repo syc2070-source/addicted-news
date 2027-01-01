@@ -43,6 +43,9 @@ export interface SourceConfig {
   inactiveReason?: string;
   format?: 'rss' | 'html' | 'json';
   listPattern?: string;
+  /** NEWS-ADDICT-8: 목록에 날짜가 없을 때 본문에서 찾는 꼴 · 묶음 대표를 따르지 않고 하나씩 판정 */
+  bodyDatePattern?: string;
+  judgeEach?: boolean;
   jsonMap?: ProfileFeed['json_map'];
   /** NEWS-Q4 ■2: 막힌 피드 — 원 피드는 주·월 1회만(crawl_schedule.planSources) · 비활성 아님 */
   blocked?: BlockedInfo | null;
@@ -231,6 +234,8 @@ export function profileFeedsToSources(
       inactiveReason: f.active === false ? f.inactive_reason || '비활성' : undefined,
       format: f.format,
       listPattern: f.list_pattern,
+      bodyDatePattern: f.body_date_pattern,
+      judgeEach: f.judge_each,
       jsonMap: f.json_map,
       blocked: blockedOf(f),
       substituteFor: f.substitute_for,

@@ -102,7 +102,10 @@ export async function judgeIntake(r: IntakeRow, judge: JudgeFn, p: FieldProfile 
   const pre = preDecision(r, p);
   if (pre) return pre;
   const d = decideIntake(r, await judge(r.title, r.summary || r.title, r.category || '', p.gate.second_intake_note ?? ''), p);
-  if (d.tier !== 'archive' || !ask || !(await isRecoveryStory(r.title, r.summary || '', ask, room, p))) return d;
+  if (d.tier !== 'archive' || !ask) return d;
+  const story = await isRecoveryStory(r.title, r.summary || '', ask, room, p);
+  if (story === null) return { tier: null, reason: 'recovery_unanswered' }; // 답을 못 받음 → 다음 회차가 다시
+  if (!story) return d;
   return { tier: 'publish', reason: null, category: recoveryCategory(p) };
 }
 

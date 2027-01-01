@@ -57,7 +57,7 @@ async function renderList(activeCat){
   root.querySelectorAll('.enc-chip').forEach(el=>el.onclick=()=>{
     const c=el.dataset.cat;
     history.pushState({},'',withLang(c?`encyclopedia.html?category=${encodeURIComponent(c)}`:'encyclopedia.html'));
-    renderList(c);
+    renderList(c).then(()=>{ const on=root.querySelector('.enc-chip.active'); if(on) on.focus(); });
   });
   root.querySelectorAll('.enc-card').forEach(el=>el.onclick=(e)=>{
     if(e.target.closest('a')) return;
@@ -109,4 +109,7 @@ async function renderDetail(id){
 }
 
 const id=qs('id');
-if(id) renderDetail(id); else renderList(qs('category')||'');
+if(id) renderDetail(id); else {
+  renderList(qs('category')||'');
+  window.addEventListener('popstate',()=>renderList(qs('category')||''));
+}

@@ -642,9 +642,26 @@ function stripOutletTail(title) {
   return i > 0 && t.length - i - 3 <= 30 ? t.slice(0, i) : t;
 }
 
-// NEWS-ADDICT-8 ■5: 보이는 제목 — 매체 꼬리를 뗀다(두 번 붙은 것까지 · 대문과 같음). 보고서 제목은 그대로.
+// NEWS-ADDICT-8 ■5: 보이는 제목 — 매체 꼬리를 뗀다(두 번 붙은 것까지 · 대문 cleanTitle 과 같은 규칙). 부제목은 남긴다. 보고서 제목은 그대로.
+function cutOutlet(title, source) {
+  var t = String(title || '');
+  var flat = function (s) { return String(s || '').toLowerCase().replace(/[^가-힣a-z0-9]/g, ''); };
+  var before = '';
+  for (var n = 0; n < 2; n++) {
+    var i = t.lastIndexOf(' - ');
+    var tail = t.slice(i + 3);
+    if (i <= 0 || tail.length > 40) break;
+    var known = (flat(source) && flat(tail) === flat(source)) || /https?:|\.[a-z]{2,4}\b/i.test(tail);
+    var phrase = tail.length > 30 || /["'“”‘’「」\[\]?!…,]|^\d/.test(tail) || tail.split(/\s+/).length > 4;
+    if (!known && (n ? flat(tail) !== before : phrase)) break;
+    before = flat(tail);
+    t = t.slice(0, i);
+  }
+  return t;
+}
+
 function shownTitle(article) {
-  return article.isReport ? article.title : stripOutletTail(stripOutletTail(article.title));
+  return article.isReport ? article.title : cutOutlet(article.title, article.source);
 }
 
 // 보도 시각(KST): 시각이 있으면 "10. 12. 09:50", 날짜만 있으면 날짜

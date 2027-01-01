@@ -52,7 +52,7 @@ import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
 import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
 import { decideTier, effectiveTier, oldDatedTier, Tier, TierDecision } from './tier';
-import { isRecoveryStory, recoveryCategory } from './recovery';
+import { isRecoveryStory, judgeApart, recoveryCategory } from './recovery';
 import { keywordArchiveHit } from './keyword_archive';
 import { statoryPublishedAt } from './statory_date';
 import { FEED_BREAKER_RUN, FEED_BREAKER_STATUS, FeedStatusBreaker, HostBreaker } from './host_breaker';
@@ -1496,8 +1496,15 @@ async function judgeSource(
         continue;
       }
 
-      const { publishedAt, publishedTs, ogImageHint, resolvedUrl, urlResolve, isGoogle } = r;
+      const { ogImageHint, resolvedUrl, urlResolve, isGoogle } = r;
+      let { publishedAt, publishedTs } = r;
       let rawContent = r.rawContent;
+      // NEWS-ADDICT-8 ■3: 목록에 날짜가 없는 공지는 본문의 날짜로(설정 body_date_pattern)
+      const bodyDay = conf.bodyDatePattern && !it.isoDate ? new RegExp(conf.bodyDatePattern).exec(rawContent || '')?.[0] : undefined;
+      if (bodyDay && Number.isFinite(Date.parse(bodyDay))) {
+        publishedAt = bodyDay;
+        publishedTs = new Date(`${bodyDay}T00:00:00+09:00`);
+      }
       const fieldOk = r.fieldOk;
 
       // 스니펫만으로 이미 걸러진 경우(사건사고 vs 일반 필터) 로그 구분
@@ -1617,7 +1624,10 @@ async function judgeSource(
       const clusterDoc = {
         id: -(++clusterTempId), title: rawTitle, lead: leadOf(rawContent), para: paraOf(rawContent), ts: publishedTs.getTime(), grade: sourceGrade,
       };
-      const hit = RUN.pool ? RUN.pool.match(clusterDoc) : null;
+      const found = RUN.pool ? RUN.pool.match(clusterDoc) : null;
+      // NEWS-ADDICT-8: 회복 기사와 사건 기사가 한 묶음일 때 · 같은 법의 다른 법안(설정 judge_each)은 대표를 따르지 않는다
+      const apart = !!conf.judgeEach || (!!found && judgeApart(found.data, rawTitle));
+      const hit = apart ? null : found;
       if (hit) {
         const rep = hit.data;
         const repLabel = rep.articleId ? `#${rep.articleId}` : '이번 실행';
@@ -1665,7 +1675,7 @@ async function judgeSource(
         out.push(memberRow);
         continue;
       }
-      if (sessionDup === 'similar') {
+      if (sessionDup === 'similar' && !apart) {
         // 닮았지만 묶음에는 안 듦 → 예전처럼 건너뜀(호출 늘지 않게)
         crawlStats.dupSkipKeyword++;
         console.log(`  │   ⚠️ 유사 기사 스킵(핵심어 50%+ · 묶음 아님): ${rawTitle.slice(0, 30)}...`);

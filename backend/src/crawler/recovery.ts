@@ -6,6 +6,7 @@
 //  · 낱말과 묻는 글은 분야 설정 gate.recovery.
 // ============================================================
 import { FieldProfile, fieldProfile } from './field_profile';
+import { isIncidentReport } from './field_filter';
 
 export type RecoveryKind = 'recovery' | 'incident' | 'other';
 /** 질문 하나 → JSON 하나(deepseek_summary.askDeepSeekJson 과 같은 꼴) */
@@ -26,11 +27,22 @@ export async function askRecovery(title: string, body: string, ask: AskFn, p: Fi
   return k === 'recovery' || k === 'incident' || k === 'other' ? k : null;
 }
 
-/** 싣지 않기로 한 기사가 회복 과정 기사인가. room = 호출 몫이 남았나. */
+/** 싣지 않기로 한 기사가 회복 과정 기사인가. room = 호출 몫이 남았나. null = 물어야 하는데 답을 못 받음. */
 export async function isRecoveryStory(
   title: string, body: string, ask: AskFn, room: () => boolean = () => true, p: FieldProfile = fieldProfile(),
-): Promise<boolean> {
-  return recoveryCandidate(title, body, p) && room() && (await askRecovery(title, body, ask, p)) === 'recovery';
+): Promise<boolean | null> {
+  if (!recoveryCandidate(title, body, p)) return false;
+  const kind = room() ? await askRecovery(title, body, ask, p) : null;
+  return kind === null ? null : kind === 'recovery';
+}
+
+/**
+ * 같은 사건 묶음의 대표를 따르지 않고 따로 판정할 기사인가(같은 사람의 사건 기사와 회복 기사가 한 묶음이 되는 일).
+ *  · 대표가 안 실렸는데 이 제목에 회복 낱말이 있음 · 대표가 회복 기사로 실렸는데 이 제목은 사건임
+ */
+export function judgeApart(rep: { tier: string; category: string }, title: string, p: FieldProfile = fieldProfile()): boolean {
+  if (rep.tier !== 'publish') return recoveryCandidate(title, '', p);
+  return rep.category === recoveryCategory(p) && isIncidentReport(title);
 }
 
 /** 회복 칸의 분류 이름 */

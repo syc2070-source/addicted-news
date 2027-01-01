@@ -46,13 +46,22 @@
     return String(tpl).replace(/\{(\w+)\}/g, function (_m, k) { return vars[k]; });
   }
   // 제목 꼬리 「 - 매체」 떼기(매체는 따로 보임 · 두 번 붙은 것까지)
-  function cleanTitle(t) {
-    var s = String(t || '');
+  // 부제목은 남긴다: 주소이거나 매체 이름 꼴일 때만 뗀다
+  function cleanTitle(title, source) {
+    var t = String(title || '');
+    var flat = function (s) { return String(s || '').toLowerCase().replace(/[^가-힣a-z0-9]/g, ''); };
+    var before = '';
     for (var n = 0; n < 2; n++) {
-      var i = s.lastIndexOf(' - ');
-      if (i > 0 && s.length - i - 3 <= 30) s = s.slice(0, i);
+      var i = t.lastIndexOf(' - ');
+      var tail = t.slice(i + 3);
+      if (i <= 0 || tail.length > 40) break;
+      var known = (flat(source) && flat(tail) === flat(source)) || /https?:|\.[a-z]{2,4}\b/i.test(tail);
+      var phrase = tail.length > 30 || /["'“”‘’「」\[\]?!…,]|^\d/.test(tail) || tail.split(/\s+/).length > 4;
+      if (!known && (n ? flat(tail) !== before : phrase)) break;
+      before = flat(tail);
+      t = t.slice(0, i);
     }
-    return s;
+    return t;
   }
   function ymd(a) {
     return String(a.publishedAt || '').slice(0, 10);
@@ -104,7 +113,7 @@
     if (n < 2 || !members.length) return '';
     return '<details class="same"><summary>' + esc(fill(M.top.cluster, { n: n })) + '</summary><ul>' +
       members.map(function (m) {
-        return '<li><a href="' + href(m.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(m.title)) + '</a> · ' + esc(m.source || '') + '</li>';
+        return '<li><a href="' + href(m.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(m.title, m.source)) + '</a> · ' + esc(m.source || '') + '</li>';
       }).join('') + '</ul></details>';
   }
 
@@ -118,13 +127,13 @@
     var card = '<article class="topCard' + (pic ? '' : ' noImage') + '">' +
       (pic ? '<div class="topImage">' + pic + '</div>' : '') +
       '<div class="topText">' + metaLine(first) +
-        '<h3 class="topTitle"><a href="' + href(first.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(first.title)) + '</a></h3>' +
+        '<h3 class="topTitle"><a href="' + href(first.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(first.title, first.source)) + '</a></h3>' +
         ((first.summary || first.teaser || '').trim() ? '<p class="summary3">' + esc(first.summary || first.teaser) + '</p>' : '') +
         sameBlock(first) +
       '</div></article>';
     var minis = top.slice(1, 3).map(function (a, i) {
       return '<div class="mini"><span class="miniRank">' + (i + 2) + '</span>' +
-        '<a class="miniTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cleanTitle(a.title)) + '">' + esc(cleanTitle(a.title)) + '</a>' +
+        '<a class="miniTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cleanTitle(a.title, a.source)) + '">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
         metaLine(a) + '</div>';
     }).join('');
     return section('', M.top.kicker ? M.top.kicker + ' · ' + win : win, M.top.title, '', card + (minis ? '<div class="topMinis">' + minis + '</div>' : ''));
@@ -168,7 +177,7 @@
       note = p.rows.length ? fill(M.today.noneLatest, { date: monthDay(p.latestDay), label: label, n: p.rows.length }) : M.today.noneEver;
     }
     var rows = p.rows.map(function (a) {
-      return '<li class="todayRow"><a class="todayTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) +
+      return '<li class="todayRow"><a class="todayTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) +
         '<span class="todayOut"> ' + esc(M.today.out) + '</span></a>' +
         '<p class="meta"><span>' + esc(a.source) + '</span><span>' + esc(a.date) + '</span></p></li>';
     }).join('');
@@ -203,7 +212,7 @@
 
   function rowsHtml(list) {
     return '<div class="rows">' + list.map(function (a) {
-      return '<article class="row"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
+      return '<article class="row"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
         ((a.summary || '').trim() ? '<p class="rowSummary">' + esc(a.summary) + '</p>' : '') + metaLine(a) + '</article>';
     }).join('') + '</div>';
   }
@@ -219,7 +228,7 @@
       var name = FIELDS[i][1];
       var more = FIELDS[i][2] || '/category.html?cat=' + encodeURIComponent(name);
       var rows = f.rows.length ? '<ul class="fieldRows">' + f.rows.map(function (a) {
-        return '<li class="fieldRow"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title)) + '</a>' +
+        return '<li class="fieldRow"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
           '<p class="meta"><span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>' + sameBlock(a) + '</li>';
       }).join('') + '</ul>' : '<p class="empty">' + esc(f.failed ? M.failed : f.quiet ? M.fields.quiet : M.fields.shown) + '</p>';
       return '<section class="fieldBlock" data-field="' + f.key + '"><h3 class="fieldHead"><span class="fieldDot ' + f.key + '"></span>' + esc(name) + '</h3>' + rows +
