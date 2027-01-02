@@ -1,0 +1,31 @@
+2026-12-19 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-20 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-21 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-22 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-23 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-24 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-25 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-26 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-27 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-28 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-29 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-30 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2026-12-31 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+2027-01-01 policy3 alcohol3 gambling3 game3 tobacco3 issue3
+정책 자리 42 빈 칸 0 3건 못 채운 칸 0
+2 8775 12-14 nat 마약대응 예산, 97억→119억… 중독자 치료·재활 넘어 사회복귀까지 지원[안전한 食·醫·藥, 국민건강 일군다] - 문화일보
+3 8857 12-15 nat 식약처 "내년부터 니코틴 파우치도 유해성분 검사 대상" - 아시아경제
+4 8931 12-17 nat 펜타닐에 섞이는 동물용 마취제…약국서 처방전 없이 판매 금지 추진 - 뉴스더보이스헬스케어
+2 9042 12-21 nat 성분 제재만으론 한계… 해외선 전자담배 자체를 규제 - 문화일보
+1 9112 12-23 nat 복지부, 담뱃갑 건강경고 강화··· 새해 금연 실천 지원 - 환경일보
+5 9114 12-23 nat 담뱃갑 경고문구 더 강해졌다…“흡연의 끝은 폐암” - https://www.thedailyeconomy.kr/
+1 9116 12-22 nat 제6기 담뱃갑 건강경고 23일부터 적용…신장암 그림 신규 도입 - 메디포뉴스
+7 9181 12-23 nat 의료용 마약류 처방 전 DUR 확인 의무화…위반 시 최대 100만원
+7 9193 12-24 nat 구급차 보험 의무화·마약수사 보완 입법 추진 - 간호사신문
+3 9386 12-28 nat [이슈플러스] 무인 전자담배점 청소년 출입금지 언제쯤…지자체 규제도 제각각 - 전자신문
+2 9436 12-30 nat 유사니코틴 22t ‘과세 공백’… 최소 398억 세수 샜다[법망 비웃는 ‘유사 니코틴’] - 문화일보
+1 9491 12-31 nat 정신병원 구급차 위탁운용 허용…재활시설 진단주기 2년으로
+1 9631 01-01 nat 합성니코틴 담배 유해성분 공개, 2027년 추진 - 제주교통복지신문
+2 9661 12-31 nat 불법도박·자금세탁 양형기준, 무엇이 바뀌었나 - 로톡
+1 9685 01-01 nat 구글·메타·틱톡, 美 청소년 SNS 규제 막으려다 제동
+날마다 새 제도 기사(묶음 하나 = 1) 12-19:1 12-20:1 12-22:2 12-23:1 12-24:2 12-27:1 12-28:2 12-29:1 12-30:2 12-31:3 합 16
