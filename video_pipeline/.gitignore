@@ -1,7 +1,11 @@
 # v2 작업2: OAuth 비밀·토큰·상태는 절대 커밋하지 않는다.
 client_secret.json
 token.json
+token.json.tmp
 upload_state.json
+upload_state.json.tmp
+upload_state.json.bak
+upload_state.json.lock
 
 # v2 산출물(로컬 생성물) — 리포에 올리지 않음
 logs/

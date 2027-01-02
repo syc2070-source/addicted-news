@@ -14,6 +14,9 @@ crawl-last-run.log
 
 backend/tmp_*
 
+# Codex 앱과 독립된 Windows 예약 게시 런타임(토큰·상태·venv·로그)
+.publisher-runtime/
+
 # 배포용 DB 덤프 (공개 레포 제외, Supabase import는 로컬에서)
 deploy/*.sql
 
