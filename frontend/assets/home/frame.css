@@ -114,6 +114,9 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
 .fieldDot.game { background: var(--type-game); }
 .fieldDot.tobacco { background: var(--type-tobacco); }
 .fieldDot.issue { background: var(--type-drug); }
+.leadImage { aspect-ratio: 16 / 9; margin-bottom: 10px; border-radius: var(--radius-sm); }
+.lead .rowTitle { font-size: 1.375rem; line-height: 1.35; letter-spacing: -0.01em; }
+.topShare { margin-top: var(--space-1); font-size: var(--fs-sm); }
 .fieldRow { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fieldRow .meta { margin-top: 4px; }
 .fieldRow .same { margin-top: 4px; }
@@ -134,26 +137,27 @@ footer.bottom { padding: var(--space-2) var(--frame-pad); }
   /* NEWS-ADDICT-8 ■5: 전화 — 누르는 자리 44px · 줄 수를 덜어 짧게(칸은 그대로) */
   .rowTitle, .miniTitle, .topTitle a, .cardTitle, .encTerm a, .eventBody > a, .todayTitle { min-height: 44px; }
   .rowTitle, .todayTitle { display: flex; align-items: center; flex-wrap: wrap; }
-  .miniTitle { white-space: normal; }
+  .fieldRow .sum, .row .sum, .miniText .sum, .todayRow .sum { margin-top: 0; }
   .topTitle a { display: block; }
   .encTerm a, .eventBody > a { display: flex; align-items: center; }
   .same summary { padding: 10px 0; }
   .planB .link, .same li > a { display: inline-flex; align-items: center; min-height: 44px; }
   .same { margin-top: 0; }
   .same li { padding: 0; }
-  .fieldRow, .row, .mini { padding: 6px 0; }
+  .fieldRow, .row, .mini { padding: 8px 0; }
+  .lead { padding-top: 12px; }
   .fieldRow .meta, .row .meta { margin-top: 0; }
   .fieldMore { padding-top: 0; }
   .more { margin-top: var(--space-1); }
-  .fieldRow:nth-child(n + 3), .row:nth-child(n + 4), .cards .card:nth-child(n + 4), .planB .rowSummary { display: none; }
-  .cards { gap: var(--space-2); }
-  .card { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; }
-  .cardImage { height: 100%; aspect-ratio: auto; min-height: 84px; }
-  .cardText { padding: 8px 12px; }
+  /* NEWS-ADDICT-9 ■2 ■3: 요약과 기사는 전화에서도 모두 보인다 · 방송은 한 줄에 둘 */
+  .cards .card:nth-child(n + 5) { display: none; }
+  .cards { gap: 12px; }
+  .cardText { padding: 8px 10px 10px; }
+  .cardTitle { -webkit-line-clamp: 3; }
 
   .footer a, .bottom a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   .innerB .full-article-card { flex-direction: row; padding: 12px 0; gap: 12px; }
-  .innerB .full-article-image { width: 84px; height: 63px; margin-top: 8px; }
+  .innerB .full-article-image { width: 96px; height: 72px; margin-top: 8px; }
   .innerB .full-article-card:not(:last-child) .article-observatory-note { display: none; } /* 같은 안내는 맨 끝에 한 번 */
   .innerB .full-article-title { display: flex; align-items: center; min-height: 44px; margin-bottom: 0; }
   .innerB .btn-toggle, .innerB .btn-source, .innerB .cluster-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; font-size: 13px; }

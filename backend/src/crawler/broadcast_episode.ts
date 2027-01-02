@@ -7,6 +7,7 @@
 //  · 이미 실린 본편(DB · 지난 실행)이 있으면 이번 것은 모두 보관.
 // 행을 고치지 않는다(앞으로만) · 스키마 0 · 묶음 표시는 보관층(포털 비노출) = 「접힘」.
 // ============================================================
+import { setArchiveReason } from './schema_probe';
 import {
   OTHER_GROUP,
   keywordGroupNames,
@@ -379,13 +380,14 @@ export async function existingEpisodeMains(
 export async function archiveListedBroadcasts(
   query: QueryFn,
   ids: number[],
+  cols: { archiveReason?: boolean } = {},
 ): Promise<number[]> {
   const want = ids.filter((n) => Number.isInteger(n) && n > 0);
   if (!want.length) return [];
   try {
     const res = await query(
       // NEWS-Q14 ■5: updated_at = 층이 바뀐 때(공개 보관 목록 changedAt)
-      `UPDATE articles SET tier = 'archive', updated_at = now()
+      `UPDATE articles SET tier = 'archive', updated_at = now()${setArchiveReason(cols.archiveReason, `'broadcast:listed'`)}
         WHERE id = ANY($1::int[]) AND source_type = 'broadcast' AND COALESCE(tier, 'publish') = 'publish'
         RETURNING id`,
       [want],
@@ -414,12 +416,13 @@ export function listedArchiveIds(
 export async function restoreKeptBroadcasts(
   query: QueryFn,
   ids: number[],
+  cols: { archiveReason?: boolean } = {},
 ): Promise<number[]> {
   const want = ids.filter((n) => Number.isInteger(n) && n > 0);
   if (!want.length) return [];
   try {
     const res = await query(
-      `UPDATE articles SET tier = 'publish', updated_at = now()
+      `UPDATE articles SET tier = 'publish', updated_at = now()${setArchiveReason(cols.archiveReason, 'NULL')}
         WHERE id = ANY($1::int[]) AND source_type = 'broadcast' AND tier = 'archive'
         RETURNING id`,
       [want],

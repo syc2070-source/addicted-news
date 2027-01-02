@@ -20,6 +20,7 @@
       return {
         id: a.id,
         title: String(a.title || ''),
+        summary: String(a.summary || ''),
         source: String(a.source || ''),
         sourceUrl: String(a.sourceUrl || ''),
         date: String(a.publishedAt || '').slice(0, 10),

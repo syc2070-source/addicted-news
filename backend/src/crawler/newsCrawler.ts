@@ -52,13 +52,16 @@ import { fetchFeed } from './feed_fetch';
 import { KnownIndex, loadKnownIndex, preDuplicate } from './dedup';
 import { DeepseekBudget, dailyCap, estimateCostUsd, priceOf, usedTodayFromRuns } from './deepseek_budget';
 import { decideTier, effectiveTier, oldDatedTier, Tier, TierDecision } from './tier';
-import { isRecoveryStory, judgeApart, recoveryCategory } from './recovery';
+import { isRecoveryStory, judgeApart, questionCategory, recoveryCategory } from './recovery';
 import { keywordArchiveHit } from './keyword_archive';
 import { statoryPublishedAt } from './statory_date';
 import { FEED_BREAKER_RUN, FEED_BREAKER_STATUS, FeedStatusBreaker, HostBreaker } from './host_breaker';
 import { attemptsFromRuns, planPromotion, standbyLast } from './blocked_promote';
 import { archiveSpamArticles, spamPublisherOf } from './spam_publisher';
 import { alignAiredDates } from './broadcast_aired';
+import { noPublishHit, sweepNoPublish } from './no_publish';
+import { cutMenuPath } from './menu_path';
+import { langOf } from './lang_detect';
 import { TopicExcludeRule, sweepTopicExcluded, sweepTopicExcludedBroadcasts, topicExcludeHit } from './topic_exclude';
 import { fixWidgetSummary, sweepWidgetSummaries } from './summary_widget';
 import { columnExists } from './schema_probe';
@@ -137,6 +140,10 @@ type Candidate = {
   outletId: string;
   // NEWS-Q2: 묶음 SQL 2 의 열(있을 때만 기록) · 소스 집계 열쇠
   tier?: Tier;
+  /** NEWS-ADDICT-9 ■4 나: 보관한 까닭 */
+  archiveReason?: string | null;
+  /** 회복 과정 기사라고 답을 받은 글(recovery.ts) */
+  recovered?: boolean;
   publishedTs?: Date | null;
   sourceGrade?: SourceGrade | null;
   urlResolve?: UrlResolveState | null;
@@ -288,6 +295,8 @@ function countSpam(name: string, title: string): void {
 
 /** NEWS-Q18 ■2: 관문 앞 주제 거름 규칙(분야 설정 gate.topic_exclude) · 요약으로 볼 본문 앞 글자 수 */
 const TOPIC_EXCLUDE: TopicExcludeRule[] = PROFILE.gate.topic_exclude ?? [];
+/** NEWS-ADDICT-9 ■4 마: 싣지 않기로 정한 글(알선 홍보 · 업무 후기) — no_publish.ts */
+const NO_PUBLISH = PROFILE.gate.no_publish ?? [];
 const TOPIC_EXCLUDE_CHARS = 600;
 
 function countTopicExcluded(id: string): void {
@@ -561,7 +570,7 @@ async function sweepIntake(maxCalls = Infinity, maxMs = Infinity): Promise<Intak
   const began = Date.now();
   const si = await sweepSecondIntake(RUN.query, judgeArticleFields, {
     ask: askDeepSeekJson,
-    deletedAt: RUN.flags.deletedAt, room: () => deepseekStats.calls - from < maxCalls && Date.now() - began < maxMs && deepseekRoomLeft(),
+    deletedAt: RUN.flags.deletedAt, archiveReason: RUN.flags.archiveReason, room: () => deepseekStats.calls - from < maxCalls && Date.now() - began < maxMs && deepseekRoomLeft(),
   });
   console.log(`🧪 바로 들어온 줄 판정: 읽음 ${si.checked} · 실림 ${si.passed.length} · 보관 ${si.archived.length} · 다음으로 ${si.waiting}${si.error ? ' · 오류' : ''}`);
   return si;
@@ -1087,7 +1096,7 @@ async function crawlBroadcastSources(deadline: number = crawlDeadline): Promise<
       const row: Candidate = {
         ...(base as Candidate),
         keywords: base.keywords.includes(decision.subtopic) ? base.keywords : [...base.keywords, decision.subtopic],
-        tier, urlResolve: null, sourceId: `broadcast:${source.outletId}`, kwGroups,
+        tier, archiveReason: tier === 'archive' ? 'broadcast:topic_partial' : null, urlResolve: null, sourceId: `broadcast:${source.outletId}`, kwGroups,
       };
       accepted++;
       crawlStats.broadcastAccepted++;
@@ -1154,6 +1163,7 @@ async function crawlBroadcastSources(deadline: number = crawlDeadline): Promise<
         const role = roles[i];
         if (role === 'clip' || role === 'episode_dup' || role === 'related') {
           p.row.tier = 'archive';
+          p.row.archiveReason = `broadcast:${role}`;
           gate.folded[role]++;
           gate.archive++;
         } else {
@@ -1603,7 +1613,8 @@ async function judgeSource(
         continue;
       }
       // NEWS-Q18 ■2: 관문 앞 주제 거름(음주운전 단속·캠페인·사고 = 분야 기사 아님 · LLM 0 · 애매하면 통과)
-      const excluded = topicExcludeHit(rawTitle, rawContent.slice(0, TOPIC_EXCLUDE_CHARS), TOPIC_EXCLUDE);
+      const excluded = topicExcludeHit(rawTitle, rawContent.slice(0, TOPIC_EXCLUDE_CHARS), TOPIC_EXCLUDE)
+        ?? noPublishHit({ title: rawTitle, source: sourceName, url: sourceUrl }, NO_PUBLISH);
       if (excluded) {
         countTopicExcluded(excluded);
         stat.rejected++;
@@ -1674,7 +1685,7 @@ async function judgeSource(
           sourceUrl, googleUrl, imageUrl: imageUrlM, origin: 'crawler', isTop: false, isFeature: false,
           publishedAt, lang, isForeign, blocked: false, blockedReason: null,
           sourceType: conf.sourceType, outletId,
-          tier: rep.tier, publishedTs, sourceGrade, urlResolve, sourceId: conf.id, clusterMember: true, kwGroups,
+          tier: rep.tier, archiveReason: rep.tier === 'archive' ? `cluster:${rep.reason || (rep.articleId ? `#${rep.articleId}` : 'same_event')}` : null, publishedTs, sourceGrade, urlResolve, sourceId: conf.id, clusterMember: true, kwGroups,
         };
         out.push(memberRow);
         continue;
@@ -1707,6 +1718,7 @@ async function judgeSource(
 
       // v5.4 2-2 · NEWS-Q2 ■6: 관문 두 층(publish / archive / reject). DeepSeek 가용 시에만 엄격 적용.
       let tier: Tier = 'publish';
+      let archiveReason: string | null = null;
       let recovered = false;
       if (deepseekAvailable) {
         const j = { categoryFit: pack.categoryFit, isIncident: pack.isIncident, confidence: pack.confidence };
@@ -1749,6 +1761,7 @@ async function judgeSource(
         }
         tier = d.tier;
         if (tier === 'archive') {
+          archiveReason = d.reason;
           crawlStats.archiveTier++;
           console.log(`  │   🗄️ 보관(archive · ${d.reason}): ${shortTitle}`);
         }
@@ -1813,7 +1826,8 @@ async function judgeSource(
       if (RUN.pool) {
         RUN.pool.add(
           { ...clusterDoc, altTitle: finalTitle !== rawTitle ? finalTitle : null },
-          { tier, category: finalCategory, articleId: null },
+          // 저장할 때와 같은 분류로(뒤에 붙는 같은 소식이 옛 분류를 물려받지 않게)
+          { tier, category: conf.sourceType === 'broadcast' || recovered ? finalCategory : (questionCategory(finalTitle, finalCategory) as CategoryName), reason: archiveReason, articleId: null },
         );
       }
 
@@ -1824,7 +1838,7 @@ async function judgeSource(
         sourceUrl, googleUrl, imageUrl, origin: 'crawler', isTop: false, isFeature: false,
         publishedAt, lang, isForeign, blocked: false, blockedReason: null,
         sourceType: conf.sourceType, outletId,
-        tier, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, countries: pack.countries ?? null, sourceId: conf.id, judgeEach: conf.judgeEach, kwGroups,
+        tier, archiveReason, recovered, publishedTs, sourceGrade, urlResolve, scale: pack.scale ?? null, countries: pack.countries ?? null, sourceId: conf.id, judgeEach: conf.judgeEach, kwGroups,
       });
     }
 
@@ -1952,7 +1966,8 @@ async function finalizeStatoryCandidate(
   if (!deepseekRoomLeft()) return null;
   if (isPromotionalAd(rawTitle, rawContent)) return null;
   // NEWS-Q18 ■2: Statory 길도 같은 주제 거름(LLM 0)
-  const excluded = topicExcludeHit(rawTitle, rawContent.slice(0, TOPIC_EXCLUDE_CHARS), TOPIC_EXCLUDE);
+  const excluded = topicExcludeHit(rawTitle, rawContent.slice(0, TOPIC_EXCLUDE_CHARS), TOPIC_EXCLUDE)
+    ?? noPublishHit({ title: rawTitle, source: partial.source, url: partial.sourceUrl }, NO_PUBLISH);
   if (excluded) {
     countTopicExcluded(excluded);
     sourceStat('statory').rejected++;
@@ -1969,6 +1984,7 @@ async function finalizeStatoryCandidate(
   if (deepseekDown() && pack.categoryFit === undefined) return null;
   // v5.4 2-2 · NEWS-Q2 ■6: 관문 두 층. DeepSeek 가용 시에만 엄격 적용.
   let tier: Tier = 'publish';
+  let archiveReason: string | null = null;
   let recovered = false;
   if (deepseekAvailable) {
     const j = { categoryFit: pack.categoryFit, isIncident: pack.isIncident, confidence: pack.confidence };
@@ -1978,7 +1994,7 @@ async function finalizeStatoryCandidate(
       RUN.flags.tier,
     ), (isForeign && pack.titleKo.trim()) || rawTitle, pack.summary || rawContent);
     recovered = d.reason === RECOVERED;
-    if (d.tier === 'archive') { tier = 'archive'; crawlStats.archiveTier++; }
+    if (d.tier === 'archive') { tier = 'archive'; archiveReason = d.reason; crawlStats.archiveTier++; }
     if (d.tier === 'reject') {
       const reason = d.reason || 'rejected';
       countReject(reason);
@@ -2057,6 +2073,8 @@ async function finalizeStatoryCandidate(
     lang,
     isForeign,
     tier,
+    archiveReason,
+    recovered,
     scale: pack.scale ?? null,
     countries: pack.countries ?? null,
   };
@@ -2163,7 +2181,7 @@ async function saveCandidates(list: Candidate[]) {
   console.log(`\n💾 Saving to DB (${list.length} candidates)...`);
   for (const c of list) {
     // v5.4.1 3-1: 저장 직전 HTML 엔티티 디코딩(제목·요약·티저·원제)
-    c.title = decodeEntities(c.title);
+    c.title = cutMenuPath(decodeEntities(c.title));
     if (c.summary) c.summary = decodeEntities(c.summary);
     if (c.teaser) c.teaser = decodeEntities(c.teaser);
     if (c.originalTitle) c.originalTitle = decodeEntities(c.originalTitle);
@@ -2206,6 +2224,7 @@ async function saveCandidates(list: Candidate[]) {
     if (kwArchive) console.log(`  │   🗄️ 보관(keyword_${kwArchive}): ${c.title.slice(0, 30)}`);
     const extras = {
       tier: kwArchive ? ('archive' as const) : aged.tier,
+      archiveReason: c.tier === 'archive' ? c.archiveReason ?? 'unknown' : aged.demoted ? 'old_dated' : kwArchive ? `keyword_${kwArchive}` : null,
       publishedTs: c.publishedTs ?? null,
       sourceGrade: c.sourceGrade ?? defaultGrade(c.sourceType),
       urlResolve: c.urlResolve ?? null,
@@ -2236,6 +2255,11 @@ async function saveCandidates(list: Candidate[]) {
       RUN.groups.add(c.kwGroups, extras.tier === 'archive' ? 'archived' : 'saved');
     };
 
+    // NEWS-ADDICT-9 ■4 마: 물음꼴 제목이 마땅한 분류가 없어 회복 분류로 떨어진 것
+    if (!isBroadcast && !c.recovered && !c.clusterMember) c.category = questionCategory(c.title, c.category) as CategoryName;
+    // NEWS-ADDICT-9 ■5 나: 로마자 글을 모두 영어로 적지 않는다(스페인어 · 포르투갈어 …)
+    const savedLang = langOf(c.originalTitle || c.title, c.lang) ?? c.lang;
+
     let safeKeywords: string[] | null = null;
     try {
       if (c.keywords && Array.isArray(c.keywords) && c.keywords.length > 0) {
@@ -2250,7 +2274,7 @@ async function saveCandidates(list: Candidate[]) {
         rawBody: c.rawBody,
         category: c.category, region: c.region, source: c.source, sourceUrl: c.sourceUrl,
         googleUrl: c.googleUrl, imageUrl: c.imageUrl, origin: c.origin, isTop: c.isTop,
-        isFeature: c.isFeature, publishedAt: c.publishedAt, lang: c.lang, isForeign: c.isForeign,
+        isFeature: c.isFeature, publishedAt: c.publishedAt, lang: savedLang, isForeign: c.isForeign,
         keywords: safeKeywords, blocked: c.blocked, blockedReason: c.blockedReason,
         sourceType: c.sourceType, outletId: c.outletId,
       });
@@ -2266,7 +2290,7 @@ async function saveCandidates(list: Candidate[]) {
           rawBody: c.rawBody,
           category: c.category, region: c.region, source: c.source, sourceUrl: c.sourceUrl,
           googleUrl: c.googleUrl, imageUrl: c.imageUrl, origin: c.origin, isTop: c.isTop,
-          isFeature: c.isFeature, publishedAt: c.publishedAt, lang: c.lang, isForeign: c.isForeign,
+          isFeature: c.isFeature, publishedAt: c.publishedAt, lang: savedLang, isForeign: c.isForeign,
           keywords: null, blocked: c.blocked, blockedReason: c.blockedReason,
           sourceType: c.sourceType, outletId: c.outletId,
         });
@@ -2422,17 +2446,17 @@ async function main() {
   const keep = PROFILE.sources.broadcast.keep_ids ?? [];
   const listed = listedArchiveIds(PROFILE.sources.broadcast.archive_ids ?? [], keep);
   if (keep.length && RUN.flags.tier && RUN.query) {
-    progress.broadcastRestoredIds = await restoreKeptBroadcasts(RUN.query, keep);
+    progress.broadcastRestoredIds = await restoreKeptBroadcasts(RUN.query, keep, RUN.flags);
     console.log(`📺 방송 실림으로 되돌림(설정 keep_ids ${keep.length}): 이번에 옮김 ${progress.broadcastRestoredIds.length}`);
   }
   if (listed.length && RUN.flags.tier && RUN.query) {
-    progress.broadcastArchivedIds = await archiveListedBroadcasts(RUN.query, listed);
+    progress.broadcastArchivedIds = await archiveListedBroadcasts(RUN.query, listed, RUN.flags);
     console.log(`📺 방송 보관층으로(설정 archive_ids ${listed.length}): 이번에 옮김 ${progress.broadcastArchivedIds.length}`);
   }
   // NEWS-Q14 ■1: 설정 spam_publishers.archive_ids — 이미 실린 스팸 출처 글 → 보관층(기사 · 실림층 · 출처가 names 에 맞는 행만 · 지움 0)
   const spamIds = PROFILE.sources.spam_publishers?.archive_ids ?? [];
   if (spamIds.length && SPAM_NAMES.length && RUN.flags.tier && RUN.query) {
-    const sa = await archiveSpamArticles(RUN.query, spamIds, SPAM_NAMES, { deletedAt: RUN.flags.deletedAt });
+    const sa = await archiveSpamArticles(RUN.query, spamIds, SPAM_NAMES, { deletedAt: RUN.flags.deletedAt, archiveReason: RUN.flags.archiveReason });
     progress.spamArchivedIds = sa.archived;
     progress.spamArchiveSkipped = sa.skipped.length;
     if (sa.error) progress.spamArchiveError = true;
@@ -2440,15 +2464,21 @@ async function main() {
   }
   // NEWS-Q18 ■2: 이미 실린 기사 가운데 주제 거름(음주운전 단속·캠페인·사고)에 걸리는 것 → 보관층(keep_ids 는 빼고 되돌림 · 지움 0)
   if (TOPIC_EXCLUDE.length && RUN.flags.tier && RUN.query) {
-    const sw = await sweepTopicExcluded(RUN.query, TOPIC_EXCLUDE, { deletedAt: RUN.flags.deletedAt });
+    const sw = await sweepTopicExcluded(RUN.query, TOPIC_EXCLUDE, { deletedAt: RUN.flags.deletedAt, archiveReason: RUN.flags.archiveReason });
     progress.topicExcluded = { ...(progress.topicExcluded || { rejected: {} }), sweep: sw };
     console.log(`🚫 주제 거름 이미 실린 기사: 읽음 ${sw.checked} · 보관으로 ${sw.archived.length} · 되돌림 ${sw.restored.length}${sw.error ? ' · 오류' : ''}`);
+  }
+  // NEWS-ADDICT-9 ■4 마: 싣지 않기로 정한 글 가운데 이미 실린 것 → 보관층(지움 0)
+  if (NO_PUBLISH.length && RUN.flags.tier && RUN.query) {
+    const np = await sweepNoPublish(RUN.query, NO_PUBLISH, { deletedAt: RUN.flags.deletedAt, archiveReason: RUN.flags.archiveReason });
+    progress.noPublish = np;
+    console.log(`🚫 싣지 않는 글 이미 실린 것: 읽음 ${np.checked} · 보관으로 ${np.archived.length}${np.error ? ' · 오류' : ''}`);
   }
   // NEWS-Q16 ■1: 이미 저장된 재업로드 방송 → 원 방송일(published_at · 층 · updated_at 그대로 · 몇 번 돌아도 같음)
   if (RUN.query) RUN.rawBodyCol = await columnExists(RUN.query, 'articles', 'raw_body');
   // NEWS-Q19 ■4: 이미 실린 방송도 같은 주제 거름(제목 + 설명 앞부분) → 보관층(지움 0 · keep_ids 되돌림)
   if (TOPIC_EXCLUDE.length && RUN.flags.tier && RUN.query) {
-    const bw = await sweepTopicExcludedBroadcasts(RUN.query, TOPIC_EXCLUDE, { deletedAt: RUN.flags.deletedAt, rawBody: RUN.rawBodyCol }, TOPIC_EXCLUDE_CHARS);
+    const bw = await sweepTopicExcludedBroadcasts(RUN.query, TOPIC_EXCLUDE, { deletedAt: RUN.flags.deletedAt, rawBody: RUN.rawBodyCol, archiveReason: RUN.flags.archiveReason }, TOPIC_EXCLUDE_CHARS);
     progress.topicExcluded = { ...(progress.topicExcluded || { rejected: {} }), broadcastSweep: bw };
     console.log(`🚫 주제 거름 이미 실린 방송: 읽음 ${bw.checked} · 보관으로 ${bw.archived.length} · 되돌림 ${bw.restored.length}${bw.error ? ' · 오류' : ''}`);
   }

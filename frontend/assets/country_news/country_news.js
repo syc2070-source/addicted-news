@@ -1,4 +1,4 @@
-// NEWS-ADDICT-5 ■3 — 「나라별 중독뉴스」 화면. 지구본이나 나라 이름을 누르면 같은 화면에서 그 나라 기사가 새 것부터 20건씩 나온다.
+// NEWS-ADDICT-5 ■3 — 「국가별 중독뉴스」 화면. 지구본이나 나라 이름을 누르면 같은 화면에서 그 나라 기사가 새 것부터 20건씩 나온다.
 // 자료 = 공개 API(/articles/countries · /articles/country/:iso3 · 읽기만). 주소 = /countries.html?c=나라&f=분야&d=기간.
 (function () {
   'use strict';
@@ -111,6 +111,7 @@
     t.target = '_blank';
     t.rel = 'noopener noreferrer';
     li.appendChild(t);
+    if ((a.summary || '').trim()) li.appendChild(el('p', 'cnSum', a.summary));
     var m = el('p', 'cnMeta');
     [a.source, a.publishedAt].concat(a.fields.map(function (f) { return R.nameOf(R.FIELDS, f); }).join(' · ')).forEach(function (x) { if (x) m.appendChild(el('span', null, x)); });
     li.appendChild(m);
@@ -124,7 +125,7 @@
     if (page === 1) {
       // 기다리는 동안 앞 나라의 기사가 남아 있지 않게 먼저 비운다
       list.textContent = '';
-      $('cnHead').textContent = nameOf(state.c) || '나라별 중독뉴스';
+      $('cnHead').textContent = nameOf(state.c) || '국가별 중독뉴스';
       $('cnScope').textContent = '기사를 불러오는 중입니다.';
       ['cnEmpty', 'cnWiden', 'cnMore', 'cnSociety'].forEach(function (id) { $(id).hidden = true; });
       $('cnPanel').removeAttribute('data-country');
@@ -136,7 +137,7 @@
       var scope = [state.f ? R.nameOf(R.FIELDS, state.f) : '', R.nameOf(R.PERIODS, state.d)].filter(Boolean).join(' · ');
       $('cnHead').textContent = r.name;
       $('cnScope').textContent = (state.d === '0' ? scope.replace(/전체$/, '전체 기간') : scope) + ' · 기사 ' + r.total.toLocaleString() + '건';
-      document.title = r.name + ' · 나라별 중독뉴스 - 중독뉴스';
+      document.title = r.name + ' · 국가별 중독뉴스 - 중독뉴스';
       var empty = $('cnEmpty');
       empty.hidden = r.total > 0;
       if (!r.total) {

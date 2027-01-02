@@ -133,6 +133,8 @@ export interface FieldProfile {
      * NEWS-Q18 ■2: 관문 앞 주제 거름(LLM 0 · topic_exclude.ts) — must ∧ context ∧ ¬except 이면 거부(사유 = id) ·
      * 이미 실린 기사는 다음 실행 시작에 보관층으로(keep_ids = 되돌림). 없으면 끔.
      */
+    /** NEWS-ADDICT-9 ■4 마: 싣지 않기로 정한 글 — source(출처 · 제목 꼬리 · 호스트) 또는 title(제목) 정규식(no_publish.ts). 없으면 끔 */
+    no_publish?: Array<{ id: string; source?: string; title?: string; /** 손으로 되돌린 기사(다시 보관하지 않음) */ keep_ids?: number[] }>;
     topic_exclude?: Array<{ id: string; must: string[]; context: string[]; except: string[]; keep_ids?: number[]; sweep_created_before?: string }>;
     /**
      * NEWS-ADDICT-1 ■1: 낱말만 스친 기사를 실림 대신 보관(LLM 0 · 앞으로만 · keyword_archive.ts). 없으면 끔 · 규칙마다 enabled.
@@ -145,7 +147,7 @@ export interface FieldProfile {
     second_intake_title_ignore?: string;
     second_intake_body_negatives?: string;
     /** NEWS-ADDICT-8 ■1: 싣지 않기로 한 기사 가운데 회복 과정 기사를 되살리는 한 질문(recovery.ts). 없거나 enabled=false 면 끔 */
-    recovery?: { enabled: boolean; category: string; words: string; body_words: string; system: string };
+    recovery?: { enabled: boolean; category: string; words: string; body_words: string; /** 물음꼴 제목에서 body_words 말고도 회복 이야기로 볼 말 */ question_words?: string; question_category?: Record<string, string>; system: string };
     keyword_archive?: {
       body_chars?: number;
       figurative_only?: { enabled?: boolean; word?: string; figurative_after?: string[]; field_words_extra?: string[] };
@@ -248,6 +250,8 @@ export interface FieldProfile {
   /** NEWS-ADDICT-5 ■3: 「나라별 뉴스」의 분야 단추 — 낱말(정규식) · ignore = 세기 전에 지우는 글 */
   news_fields?: { ignore?: string; rules: Array<{ key: string; words: string }> };
   /** NEWS-ADDICT-8 ■3: 대문 정책 칸 = 제도를 바꾸는 기사(제목 낱말 words · 그래도 아닌 꼴 except) */
+  /** NEWS-ADDICT-9 ■4 마: 해외 한인 사회 소식을 싣는 매체 — 대문 국내 분야 칸에서 뺀다(출처 이름 · 주소의 정규식) */
+  overseas_korean?: { words: string };
   home_policy?: { words: string; except?: string };
   /** NEWS-Q18 ■3: TOP 무게 규칙 상수(articles/cluster_view TopRule) · 없으면 옛 규칙(묶음 크기) */
   top_rank?: {

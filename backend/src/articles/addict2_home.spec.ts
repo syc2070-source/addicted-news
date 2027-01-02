@@ -206,6 +206,7 @@ describe('NEWS-ADDICT-2 ■4 — 칸의 수와 펼친 목록의 건수', () => {
     expect(list.articles.items[0]).toEqual({
       id: 11,
       title: '제목 11',
+      summary: '',
       source: '매체',
       sourceUrl: 'https://example.org/11',
       publishedAt: '2026-12-25',

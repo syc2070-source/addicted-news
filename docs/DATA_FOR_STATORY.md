@@ -15,6 +15,7 @@
 | 크기의 까닭 | `url_resolve -> 'scale' ->> 'why'` | 한국어 한 줄 | 〃 |
 | 요약 | `summary` | 한국어 글(해외 기사도 한국어) | 아래 5번 |
 | 실림 · 보관 | `tier` | `publish`(실림) · `archive`(보관) | 비지 않는다 |
+| 보관한 까닭 | `archive_reason` | 글(아래 6번) | 실린 기사이거나, 2027-01-02 저녁 전에 보관한 기사 |
 | 둘째 수집기가 넣은 줄 | `raw_body` · `published_ts` · `source_grade` | **셋이 모두 NULL** | 아래 7번 |
 | 해외 매체인가 | `is_foreign` | 참/거짓. 원문이 한국어가 아니면 참(둘째 수집기의 줄에서는 믿을 수 없다 — 한국 기사가 참으로 든 것이 있다) | — |
 | 방송인가 | `source_type = 'broadcast'` | 글 | NULL 이면 기사로 친다 |
@@ -28,7 +29,7 @@
 
 - `category` 는 기사 한 편에 하나다. 술 · 담배 · 약물은 갈리지 않는다(담배 기사는 대부분 `중독정책`). 곳간 분야와의 대응은 `docs/FIELD_MAP_STORE.md`.
 - 옛 값이 남아 있다: `시사 이슈` 203 · `AI 관련 정책과 중독` 31 · `AI중독` 2 · `공동체` 1.
-- 나라별 중독뉴스의 단추(술 · 담배 · 약물 · 도박 · 게임·디지털)는 **표에 없다**. 읽을 때 제목의 낱말로 가르고, 제목에 없으면 요약에서 가장 많이 나온 것으로 한다. 낱말은 `backend/data/field_profiles/addiction.json` 의 `news_fields`, 셈은 `backend/src/articles/country_view.ts` 의 `fieldMatcher`.
+- 국가별 중독뉴스의 단추(술 · 담배 · 약물 · 도박 · 게임·디지털)는 **표에 없다**. 읽을 때 제목의 낱말로 가르고, 제목에 없으면 요약에서 가장 많이 나온 것으로 한다. 낱말은 `backend/data/field_profiles/addiction.json` 의 `news_fields`, 셈은 `backend/src/articles/country_view.ts` 의 `fieldMatcher`.
 
 ## 3. 어느 나라 일인가 — `url_resolve -> 'countries'`
 
@@ -38,6 +39,7 @@
   - 열쇠가 없음 — **묻지 않았거나 답을 못 받음**. 「나라 없음」으로 세지 않는다.
 - 같은 소식의 둘째 기사부터는 모델에 묻지 않아 열쇠가 없다. 같은 `cluster_id` 에서 값이 있는 기사의 나라를 따른다(우리 화면도 읽을 때 그렇게 한다 — 표에는 적지 않는다).
 - 채운 범위: 실린 기사만 채웠다. 국내 매체는 보도일 2026-06-30 부터 · 해외 매체는 전부 · 방송은 없음 · 둘째 수집기의 줄은 없음. 보관된 기사에는 2026-12-27 정오 수집부터 붙는다. 값이 있는 줄 3,818.
+- `lang` 은 2027-01-02 저녁 전에 들어온 줄에서는 로마자 글이 모두 `en` 이다(스페인어 · 포르투갈어 매체도). 공개 API 는 읽을 때 바로잡아 준다(`backend/src/crawler/lang_detect.ts`).
 - `region` 은 매체의 지역이다. 나라로 쓰지 않는다(`KR` · `kr` 처럼 꼴도 섞여 있다).
 
 ## 4. 사안의 크기 — `url_resolve -> 'scale'`
@@ -58,6 +60,18 @@
 - 사이트에 보이는 기사: `tier = 'publish' AND blocked = false AND deleted_at IS NULL`.
 - `archive` 는 관문에서 사건 · 사고이거나 확신이 낮다고 본 기사다. 사이트에는 나오지 않는다. 지운 것이 아니다.
 - 거부한 기사는 이 표에 없다(`rejected_articles` 표).
+- 보관한 까닭 `archive_reason`(2027-01-02 에 더한 열): 그 뒤에 새로 보관한 줄에만 적는다. 앞서 보관한 1,600여 줄은 비어 있다(채우지 않는다).
+
+| 값 | 뜻 |
+|---|---|
+| `is_incident` · `keyword_incident` | 사건 · 사고 기사(판정 · 낱말) |
+| `low_confidence` 처럼 `confidence` 가 든 값 | 확신이 낮음 |
+| `cluster:…` | 같은 소식의 대표 기사가 보관되어 함께 보관. 뒤는 대표의 까닭이거나 `#대표의 id` |
+| `old_dated` | 보도일이 너무 오래됨 |
+| `keyword_…` | 낱말만 스친 기사 |
+| `spam_publisher` · `lawyer_referral` · `work_review` · `not_addiction_drunk_driving` | 싣지 않기로 정한 출처 · 변호사 알선 홍보 · 업무 후기형 · 음주운전 단속 |
+| `broadcast:clip` 처럼 `broadcast:` 로 시작 | 방송의 예고 · 클립, 또는 중독이 일부만 나오는 편 |
+| 그 밖의 영문 낱말 | 판정 규칙의 이름 그대로(`backend/src/crawler/tier.ts` · `second_intake.ts`) |
 - 지금: 실림 5,890 · 보관 1,510 · 모두 7,400(방송 포함).
 
 ## 7. 둘째 수집기가 넣은 901건

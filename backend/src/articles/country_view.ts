@@ -7,7 +7,9 @@
 // ============================================================
 import { countriesOf } from '../crawler/article_country';
 import { COUNTRY_KO } from '../crawler/country_names';
+import { cutMenuPath } from '../crawler/menu_path';
 import { shownOutlet } from './outlet_name';
+import { shownSummary } from './shown_summary';
 
 export interface NewsFieldRule {
   key: string;
@@ -63,8 +65,13 @@ export function fieldMatcher(rules: NewsFieldRule[], ignore?: string): (title: s
   };
 }
 
-/** 날 것 → 나라가 달린 줄(새 것부터). */
+/** 나라가 달린 줄만(새 것부터). */
 export function countryRows(raw: CountryRaw[], fieldsOf: (title: string, summary: string) => string[]): CountryRow[] {
+  return facetRows(raw, fieldsOf).filter((r) => r.countries.length);
+}
+
+/** NEWS-ADDICT-9 ■5 가: 날 것 → 분야와 나라를 단 줄(나라가 없는 기사도 · 새 것부터). */
+export function facetRows(raw: CountryRaw[], fieldsOf: (title: string, summary: string) => string[]): CountryRow[] {
   const own = raw.map((r) => countriesOf(r.countries));
   const byCluster = new Map<string, string[]>();
   raw.forEach((r, i) => {
@@ -74,11 +81,10 @@ export function countryRows(raw: CountryRaw[], fieldsOf: (title: string, summary
   const out: CountryRow[] = [];
   raw.forEach((r, i) => {
     const countries = own[i] ?? (r.cluster_id ? byCluster.get(String(r.cluster_id)) : undefined) ?? [];
-    if (!countries.length) return;
-    const title = r.title || '';
+    const title = cutMenuPath(r.title || '');
     out.push({
       id: Number(r.id), title, source: shownOutlet(r.source, r.original_title || title, r.source_url), sourceUrl: r.source_url || '', publishedAt: r.day || '',
-      fields: fieldsOf(title, r.summary || ''), countries,
+      fields: fieldsOf(title, shownSummary(r.summary)), countries,
     });
   });
   return out.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.id - a.id);

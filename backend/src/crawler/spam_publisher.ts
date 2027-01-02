@@ -7,6 +7,7 @@
 // ============================================================
 import { QueryFn, returnedRows } from './broadcast_episode';
 import { keptAsIsSql } from './kept_rows';
+import { setArchiveReason } from './schema_probe';
 
 /** 소문자 · 글자·숫자만(「calgaryroughnecks.com」 과 「Calgary Roughnecks」 가 같은 머리로 읽히게). */
 function squash(s: string): string {
@@ -75,7 +76,7 @@ export async function archiveSpamArticles(
   query: QueryFn,
   ids: number[],
   names: string[],
-  cols: { deletedAt: boolean } = { deletedAt: false },
+  cols: { deletedAt: boolean; archiveReason?: boolean } = { deletedAt: false },
 ): Promise<SpamArchiveResult> {
   const want = [...new Set(ids.filter((n) => Number.isInteger(n) && n > 0))];
   if (!want.length || !names.length) return { archived: [], skipped: [] };
@@ -107,7 +108,7 @@ export async function archiveSpamArticles(
     let archived: number[] = [];
     if (match.length) {
       const res = await query(
-        `UPDATE articles SET tier = 'archive', updated_at = now()
+        `UPDATE articles SET tier = 'archive', updated_at = now()${setArchiveReason(cols.archiveReason, `'spam_publisher'`)}
           WHERE id = ANY($1::int[]) AND source_type IS DISTINCT FROM 'broadcast' AND COALESCE(tier, 'publish') = 'publish'${live}
             AND NOT (${keptAsIsSql()})
           RETURNING id`,

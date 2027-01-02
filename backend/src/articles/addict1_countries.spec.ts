@@ -10,7 +10,7 @@ describe('NEWS-ADDICT-1 ■5 — 대문의 길 하나', () => {
     const ko = JSON.parse(read('messages/ko.json')) as {
       nav: Record<string, string>;
     };
-    expect(ko.nav.countries).toBe('나라별');
+    expect(ko.nav.countries).toBe('국가별');
     const js = read('assets/home/home.js');
     // NEWS-ADDICT-2 ■5: 머리 고리 하나 + 나라별 중독뉴스 칸의 「열기」 하나
     expect(js.match(/href="\/countries\.html"/g)).toHaveLength(2);
@@ -20,9 +20,9 @@ describe('NEWS-ADDICT-1 ■5 — 대문의 길 하나', () => {
     };
     expect(pv.nav.countries).toBeUndefined();
     // home.js 를 바꿨으므로 부르는 쪽의 ?v= 도 올렸다(하루 기억)
-    expect(read('index.html')).toContain('/assets/home/home.js?v=addict8');
+    expect(read('index.html')).toContain('/assets/home/home.js?v=addict9');
     expect(read('preview/home/index.html')).toContain(
-      '/assets/home/home.js?v=addict8',
+      '/assets/home/home.js?v=addict9',
     );
   });
 

@@ -20,13 +20,15 @@ export interface RowExtras {
   scale?: ArticleScale | null;
   /** NEWS-ADDICT-5 ■2: 일이 벌어진 나라 — url_resolve(JSON 칸)의 countries 로 함께 적는다 */
   countries?: string[] | null;
+  /** NEWS-ADDICT-9 ■4 나: 보관한 까닭(보관층으로 가는 줄만) */
+  archiveReason?: string | null;
 }
 
 /** 열이 선 것만 SET 절로. 쓸 것이 없으면 null. */
 export function buildExtrasUpdate(
   id: number,
   x: RowExtras,
-  flags: Pick<SchemaFlags, 'tier' | 'publishedTs' | 'sourceGrade' | 'urlResolve'>,
+  flags: Pick<SchemaFlags, 'tier' | 'publishedTs' | 'sourceGrade' | 'urlResolve' | 'archiveReason'>,
 ): { sql: string; params: unknown[] } | null {
   const sets: string[] = [];
   const params: unknown[] = [id];
@@ -35,6 +37,7 @@ export function buildExtrasUpdate(
     sets.push(`${col} = $${params.length}${cast}`);
   };
   if (flags.tier && x.tier !== 'publish') add('tier', x.tier);
+  if (flags.archiveReason && x.tier === 'archive' && x.archiveReason) add('archive_reason', x.archiveReason.slice(0, 200));
   if (flags.publishedTs && x.publishedTs) add('published_ts', x.publishedTs);
   if (flags.sourceGrade && x.sourceGrade) add('source_grade', x.sourceGrade);
   if (flags.urlResolve && (x.urlResolve || x.scale || x.countries)) {

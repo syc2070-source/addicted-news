@@ -124,9 +124,9 @@ describe('■5 요약을 지은 쪽의 사정을 말하는 문장', () => {
 describe('■7 그림 없는 주요 뉴스', () => {
   it('그림이 없으면 그림 칸을 만들지 않고 · 깨지면 치운다', () => {
     const js = read('assets', 'home', 'home.js');
-    expect(js).toContain("(pic ? '<div class=\"topImage\">' + pic + '</div>' : '')");
-    expect(js).toContain("box.parentNode.classList.add('noImage')");
-    expect(read('assets', 'home', 'home.css')).toContain('.topCard.noImage { grid-template-columns: minmax(0, 1fr); }');
+    expect(js).toContain("K.photo(first, 'topImage')");
+    expect(js).toContain('K.dropBroken(app)');
+    expect(read('assets', 'home', 'home.css')).toContain('.topCard:not(.hasPhoto) { grid-template-columns: minmax(0, 1fr); }');
   });
 });
 

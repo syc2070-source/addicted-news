@@ -15,6 +15,8 @@ import { hasFieldKeyword, isIncidentReport, negativeHit } from './field_filter';
 import { spamPublisherOf } from './spam_publisher';
 import { topicExcludeHit } from './topic_exclude';
 import { SECOND_INTAKE_SINCE } from './kept_rows';
+import { noPublishHit } from './no_publish';
+import { setArchiveReason } from './schema_probe';
 import type { Judgment } from './judge_article';
 import { AskFn, isRecoveryStory, recoveryCategory } from './recovery';
 
@@ -42,6 +44,7 @@ export interface IntakeRow {
   summary: string | null;
   source: string | null;
   category: string | null;
+  url?: string | null;
 }
 
 export interface IntakeDecision {
@@ -77,7 +80,8 @@ export function preDecision(r: IntakeRow, p: FieldProfile = fieldProfile()): Int
   if (spamPublisherOf(title, r.source, p.sources.spam_publishers?.names ?? [])) return { tier: 'archive', reason: 'spam_publisher' };
   if (!hasFieldKeyword(`${r.title} ${title}`, body) || excludedWord(r.title, body, p)) return { tier: 'archive', reason: 'field_keywords' };
   const ex = topicExcludeHit(r.title, body.slice(0, 600), p.gate.topic_exclude ?? []);
-  return ex ? { tier: 'archive', reason: ex } : null;
+  const never = ex ?? noPublishHit({ title: r.title, originalTitle: r.originalTitle, source: r.source, url: r.url }, p.gate.no_publish);
+  return never ? { tier: 'archive', reason: never } : null;
 }
 
 /** 판정 → 층. 정오 수집의 층 결정(decideTier)을 그대로 쓰되, 거부도 지우지 않고 보관으로 둔다. */
@@ -133,13 +137,13 @@ export const INTAKE_FIRST_MS = 8 * 60 * 1000;
 export async function sweepSecondIntake(
   query: QueryFn,
   judge: JudgeFn,
-  opts: { deletedAt: boolean; room?: () => boolean; max?: number; profile?: FieldProfile; ask?: AskFn },
+  opts: { deletedAt: boolean; archiveReason?: boolean; room?: () => boolean; max?: number; profile?: FieldProfile; ask?: AskFn },
 ): Promise<IntakeSweep> {
   const out: IntakeSweep = { checked: 0, passed: [], archived: [], waiting: 0 };
   let stop = false;
   try {
     const rows = (await query(
-      `SELECT id, title, original_title, summary, source, category FROM articles
+      `SELECT id, title, original_title, summary, source, source_url, category FROM articles
         WHERE ${pendingSql()} AND COALESCE(tier, 'publish') = 'publish' AND blocked = false${opts.deletedAt ? ' AND deleted_at IS NULL' : ''}
         ORDER BY id ASC LIMIT $1`,
       [opts.max ?? INTAKE_MAX],
@@ -149,14 +153,14 @@ export async function sweepSecondIntake(
     const lane = async () => {
       for (let r = queue.shift(); r && !stop; r = queue.shift()) {
         const row: IntakeRow = {
-          id: Number(r.id), title: r.title || '', originalTitle: r.original_title, summary: r.summary, source: r.source, category: r.category,
+          id: Number(r.id), title: r.title || '', originalTitle: r.original_title, summary: r.summary, source: r.source, category: r.category, url: r.source_url,
         };
         const pre = preDecision(row, opts.profile);
         const d = pre ?? (opts.room && !opts.room() ? null : await judgeIntake(row, judge, opts.profile, opts.ask, opts.room));
         if (!d || !d.tier) { out.waiting++; continue; }
         const done = returnedRows<{ id: number }>(await query(
-          `UPDATE articles SET tier = $2, judge_status = $3, category = COALESCE($4, category), updated_at = now() WHERE id = $1 AND ${pendingSql()} RETURNING id`,
-          [row.id, d.tier, d.tier === 'publish' ? INTAKE_PASSED : INTAKE_ARCHIVED, d.category ?? null],
+          `UPDATE articles SET tier = $2, judge_status = $3, category = COALESCE($4, category), updated_at = now()${setArchiveReason(opts.archiveReason, '$5')} WHERE id = $1 AND ${pendingSql()} RETURNING id`,
+          [row.id, d.tier, d.tier === 'publish' ? INTAKE_PASSED : INTAKE_ARCHIVED, d.category ?? null, ...(opts.archiveReason ? [d.tier === 'archive' ? d.reason : null] : [])],
         ));
         if (done.length) (d.tier === 'publish' ? out.passed : out.archived).push(row.id);
       }

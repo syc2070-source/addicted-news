@@ -1,6 +1,6 @@
 // NEWS-Q23 ■2 · Q24 ■3 · 대문 한 벌: 운영 / (body data-home="live" = B · 글 /messages/ko.json · 바닥글은 index.html) ·
 // 미리보기 /preview/home(A = 기본 · B = ?v=b · 글 /messages/preview/ko.json). 자료 = 공개 API(읽기만).
-// 구간 순서(ADDICT-5): 주요 뉴스(전국 사안만 · 없으면 칸 숨김) → 들어온 소식 한 줄(누르면 목록) → 분야별 기사 → 나라별 중독뉴스(작은 지구본 · 나라 다섯 · 해외 최신) → 방송(같은 방송은 한 편) → 오늘의 중독백과 → 바닥.
+// 구간 순서(ADDICT-5): 주요 뉴스(전국 사안만 · 없으면 칸 숨김) → 들어온 소식 한 줄(누르면 목록) → 분야별 기사 → 국가별 중독뉴스(작은 지구본 · 나라 다섯 · 해외 최신) → 방송(같은 방송은 한 편) → 오늘의 중독백과 → 바닥.
 // 구간은 모두 같은 칸(frame.css): 제목 띠 + 내용이 한 테두리 안에.
 // 운영 수·로그(수집 소스 수 · 차단 · 수동 확인)는 읽지도 싣지도 않는다.
 (function () {
@@ -35,38 +35,10 @@
     return 'none';
   }
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function href(u) {
-    var s = String(u || '');
-    return /^https?:\/\//i.test(s) ? esc(s) : '#';
-  }
+  var K = window.NewsCard;
+  var esc = K.esc, href = K.href, cleanTitle = K.cleanTitle, ymd = K.ymd;
   function fill(tpl, vars) {
     return String(tpl).replace(/\{(\w+)\}/g, function (_m, k) { return vars[k]; });
-  }
-  // 제목 꼬리 「 - 매체」 떼기(매체는 따로 보임 · 두 번 붙은 것까지)
-  // 부제목은 남긴다: 주소이거나 매체 이름 꼴일 때만 뗀다
-  function cleanTitle(title, source) {
-    var t = String(title || '');
-    var flat = function (s) { return String(s || '').toLowerCase().replace(/[^가-힣a-z0-9]/g, ''); };
-    var before = '';
-    var full = ' - ' + source;
-    if (source && t.length > full.length && t.slice(-full.length) === full) { before = flat(source); t = t.slice(0, -full.length); }
-    for (var n = 0; n < 2; n++) {
-      var i = t.lastIndexOf(' - ');
-      var tail = t.slice(i + 3);
-      if (i <= 0 || tail.length > 40) break;
-      var known = (flat(source) && flat(tail) === flat(source)) || /https?:|\.[a-z]{2,4}\b/i.test(tail);
-      var phrase = tail.length > 30 || /["'“”‘’「」\[\]?!…,]|^\d/.test(tail) || tail.split(/\s+/).length > 4;
-      if (!known && (n ? flat(tail) !== before : phrase)) break;
-      before = flat(tail);
-      t = t.slice(0, i);
-    }
-    return t;
-  }
-  function ymd(a) {
-    return String(a.publishedAt || '').slice(0, 10);
   }
   function kstDay(iso) {
     var t = Date.parse(iso);
@@ -94,10 +66,6 @@
   function metaLine(a) {
     return '<p class="meta">' + typeTag(a) + '<span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>';
   }
-  function img(src) {
-    return /^https?:\/\//i.test(String(src || '')) ? '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '';
-  }
-
   function section(tone, kicker, title, desc, body) {
     return '<section class="section ' + tone + '">' +
       '<div class="sectionHead"><div class="inner">' +
@@ -125,20 +93,21 @@
     var first = top[0];
     var win = first.topWindow === '7d' ? M.top.window7d : M.top.window72h;
     // NEWS-ADDICT-7 ■7: 그림이 없으면 그림 칸을 두지 않는다(글이 칸 너비를 다 쓴다)
-    var pic = img(first.imageUrl);
-    var card = '<article class="topCard' + (pic ? '' : ' noImage') + '">' +
-      (pic ? '<div class="topImage">' + pic + '</div>' : '') +
+    var pic = K.photo(first, 'topImage');
+    var card = '<article class="topCard' + (pic ? ' hasPhoto' : '') + '">' + pic +
       '<div class="topText">' + metaLine(first) +
         '<h3 class="topTitle"><a href="' + href(first.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(first.title, first.source)) + '</a></h3>' +
-        ((first.summary || first.teaser || '').trim() ? '<p class="summary3">' + esc(first.summary || first.teaser) + '</p>' : '') +
-        sameBlock(first) +
+        K.summary(first, 3) + sameBlock(first) +
+        (first.id && M.top.share ? '<p class="topShare"><a class="link" href="/article.html?id=' + esc(first.id) + '">' + esc(M.top.share) + '</a></p>' : '') +
       '</div></article>';
     var minis = top.slice(1, 3).map(function (a, i) {
-      return '<div class="mini"><span class="miniRank">' + (i + 2) + '</span>' +
-        '<a class="miniTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(cleanTitle(a.title, a.source)) + '">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
-        metaLine(a) + '</div>';
+      var small = K.photo(a, 'miniImage');
+      return '<article class="mini' + (small ? ' hasPhoto' : '') + '"><span class="miniRank">' + (i + 2) + '</span>' + small + '<div class="miniText">' +
+        '<h3><a class="miniTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a></h3>' +
+        K.summary(a, 1) + metaLine(a) + '</div></article>';
     }).join('');
-    return section('', M.top.kicker ? M.top.kicker + ' · ' + win : win, M.top.title, '', card + (minis ? '<div class="topMinis">' + minis + '</div>' : ''));
+    return section('', M.top.kicker ? M.top.kicker + ' · ' + win : win, M.top.title, '', card + (minis ? '<div class="topMinis">' + minis + '</div>' : '') +
+      (LIVE && M.top.past ? '<p class="more"><a class="link" href="/top-news.html">' + esc(M.top.past) + '</a></p>' : ''));
   }
 
   // 들어온 소식 한 줄(ADDICT-4 ■5): 「오늘 들어온 소식: 기사 6 · 방송 0 · 해외 0 / 최근 7일: 89 · 3 · 16」. 날 = 가장 늦은 수집 날(KST) — 정오 앞이면 어제이고 날짜가 그대로 보인다.
@@ -180,7 +149,7 @@
     }
     var rows = p.rows.map(function (a) {
       return '<li class="todayRow"><a class="todayTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) +
-        '<span class="todayOut"> ' + esc(M.today.out) + '</span></a>' +
+        '<span class="todayOut"> ' + esc(M.today.out) + '</span></a>' + K.summary(a, 2) +
         '<p class="meta"><span>' + esc(a.source) + '</span><span>' + esc(a.date) + '</span></p></li>';
     }).join('');
     return '<h3 class="todayHead" id="todayHead" tabindex="-1">' + esc(head) + '</h3>' +
@@ -215,7 +184,7 @@
   function rowsHtml(list) {
     return '<div class="rows">' + list.map(function (a) {
       return '<article class="row"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
-        ((a.summary || '').trim() ? '<p class="rowSummary">' + esc(a.summary) + '</p>' : '') + metaLine(a) + '</article>';
+        K.summary(a, 2) + metaLine(a) + '</article>';
     }).join('') + '</div>';
   }
 
@@ -229,9 +198,12 @@
       if (f.missing) return ''; // 자료를 주는 쪽이 아직 옛 판이라 이 칸을 모른다
       var name = FIELDS[i][1];
       var more = FIELDS[i][2] || '/category.html?cat=' + encodeURIComponent(name);
-      var rows = f.rows.length ? '<ul class="fieldRows">' + f.rows.map(function (a) {
-        return '<li class="fieldRow"><a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
-          '<p class="meta"><span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>' + sameBlock(a) + '</li>';
+      var rows = f.rows.length ? '<ul class="fieldRows">' + f.rows.map(function (a, n) {
+        // NEWS-ADDICT-9 ■2: 첫 기사는 크게(사진 + 요약 2줄 · 사진이 없으면 요약 3줄), 둘째 · 셋째는 제목 + 요약 한 줄
+        var pic = n ? '' : K.photo(a, 'leadImage');
+        return '<li class="fieldRow' + (n ? '' : ' lead') + (pic ? ' hasPhoto' : '') + '">' + pic +
+          '<a class="rowTitle" href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanTitle(a.title, a.source)) + '</a>' +
+          K.summary(a, n ? 1 : 3) + '<p class="meta"><span>' + esc(a.source || '') + '</span><span>' + esc(ymd(a)) + '</span></p>' + sameBlock(a) + '</li>';
       }).join('') + '</ul>' : '<p class="empty">' + esc(f.failed ? M.failed : f.quiet ? M.fields.quiet : M.fields.shown) + '</p>';
       return '<section class="fieldBlock" data-field="' + f.key + '"><h3 class="fieldHead"><span class="fieldDot ' + f.key + '"></span>' + esc(name) + '</h3>' + rows +
         '<p class="fieldMore"><a class="link" href="' + esc(more) + '" aria-label="' + esc(name + ' ' + M.fields.more) + '">' + esc(M.fields.more) + '</a></p></section>';
@@ -239,7 +211,7 @@
     return section('', M.fields.kicker, M.fields.title, '', '<div class="fieldGrid">' + blocks + '</div>');
   }
 
-  // 방송(ADDICT-4 ■4): 같은 방송은 한 편(HomeRules.foldEpisodes) · 최근 6편은 그림과 함께 · 나머지는 단추를 누르면 날짜 차례로 모두.
+  // 방송(ADDICT-4 ■4): 같은 방송은 한 편(HomeRules.foldEpisodes) · 최근 8편은 그림과 함께 · 나머지는 단추를 누르면 날짜 차례로 모두.
   function broadcastSection(broadcasts) {
     var list = window.HomeRules.foldEpisodes(broadcasts && broadcasts.items);
     if (!list.length) return section('toneDown', M.broadcast.kicker, M.broadcast.title, M.broadcast.desc, '<p class="empty">' + esc(broadcasts ? M.empty : M.failed) + '</p>');
@@ -251,15 +223,15 @@
         return '<li><a href="' + href(a.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(a.title) + '</a></li>';
       }).join('') + '</ul></details>' : '';
     };
-    var cards = '<div class="cards">' + list.slice(0, 6).map(function (e) {
-      return '<article class="card" data-episode="' + esc(e.key) + '"><div class="cardImage">' + img(e.main.imageUrl) + '</div><div class="cardText">' +
+    var cards = '<div class="cards">' + list.slice(0, 8).map(function (e) {
+      return '<article class="card" data-episode="' + esc(e.key) + '">' + K.photo(e.main, 'cardImage') + '<div class="cardText">' +
         '<a class="cardTitle" href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
         meta(e) + others(e) + '</div></article>';
     }).join('') + '</div>';
-    var past = list.slice(3); // 앞의 셋은 전화에서만(넓은 화면은 위 그림 칸에 이미 있다)
-    var more = list.length > 3 ? '<p class="more' + (list.length > 6 ? '' : ' onlyPhone') + '"><button type="button" class="pastBtn" id="pastBtn" aria-expanded="false" aria-controls="pastList">' + esc(M.broadcast.past) + '</button></p>' +
+    var past = list.slice(4); // 앞의 넷은 전화에서만(넓은 화면은 위 그림 칸에 이미 있다)
+    var more = list.length > 4 ? '<p class="more' + (list.length > 8 ? '' : ' onlyPhone') + '"><button type="button" class="pastBtn" id="pastBtn" aria-expanded="false" aria-controls="pastList">' + esc(M.broadcast.past) + '</button></p>' +
       '<div class="pastList" id="pastList" hidden><ul>' + past.map(function (e, i) {
-        return '<li class="event' + (i < 3 ? ' onlyPhone' : '') + '" data-episode="' + esc(e.key) + '"><span class="eventDate">' + esc(e.day) + '</span><span class="dot ' + typeOf(e.main) + '"></span>' +
+        return '<li class="event' + (i < 4 ? ' onlyPhone' : '') + '" data-episode="' + esc(e.key) + '"><span class="eventDate">' + esc(e.day) + '</span><span class="dot ' + typeOf(e.main) + '"></span>' +
           '<div class="eventBody"><a href="' + href(e.main.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(e.main.title) + '</a>' +
           '<p class="meta"><span>' + esc(M.types[typeOf(e.main)]) + '</span><span>' + esc(e.main.source || '') + '</span></p>' + others(e) + '</div></li>';
       }).join('') + '</ul><p class="more"><a class="link" href="' + SOCIETY + '/timeline" target="_blank" rel="noopener noreferrer">' + esc(M.broadcast.timeline) + '</a></p></div>' : '';
@@ -277,7 +249,7 @@
     });
   }
 
-  // NEWS-ADDICT-5 ■3: 나라별 중독뉴스 — 작은 지구본 옆에 기사 많은 나라 다섯 곳, 그 아래 「해외 최신」. 그리는 코드는 늦게 받는다(news_globe.js).
+  // NEWS-ADDICT-5 ■3: 국가별 중독뉴스 — 작은 지구본 옆에 기사 많은 나라 다섯 곳, 그 아래 「해외 최신」. 그리는 코드는 늦게 받는다(news_globe.js).
   // 나라마다의 수는 최근 90일. 수를 못 읽으면(백엔드가 옛 판) 지구본 없이 해외 최신만 보인다.
   function countrySection(grouped, top, seen, countries) {
     var c = M.countries;
@@ -319,9 +291,12 @@
         '<a href="/preview/home?v=b"' + (planB ? ' aria-current="true"' : '') + '>' + esc(M.band.b) + '</a></div>';
     var brandHref = LIVE ? '/' : '/preview/home' + (planB ? '?v=b' : '');
     return band +
-      '<header class="head"><div class="headInner">' +
-        '<a class="brand" href="' + brandHref + '"><img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="' + esc(M.brand) + '" width="100" height="37"></a>' +
-        '<nav class="nav"><a href="/" aria-current="page">' + esc(n.home) + '</a>' +
+      '<header class="head"><div class="headTop">' +
+        '<div class="mast"><p class="mastRow"><a class="brand" href="' + brandHref + '">' + esc(M.brand) + '</a><span class="brandEn" lang="en">' + esc(M.brandEn) + '</span></p></div>' +
+        '<p class="headSide"><a href="/admin.html" rel="nofollow">' + esc(M.bottom.admin) + '</a>' +
+          '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></p>' +
+        '<p class="tagline">' + esc(M.tagline) + '</p></div>' +
+        '<nav class="nav" aria-label="차림"><a href="/" aria-current="page">' + esc(n.home) + '</a>' +
           cat('중독정책', n.policy) + cat('알코올·약물중독', n.alcohol) + cat('도박중독', n.gambling) +
           cat('게임·디지털중독', n.game) + cat('중독사회와 회복', n.issue) +
           (n.rapha ? '<a href="/rapha.html">' + esc(n.rapha) + '</a>' : '') +
@@ -329,8 +304,7 @@
           '<a href="/encyclopedia.html">' + esc(n.encyclopedia) + '</a><a href="/reports.html">' + esc(n.reports) + '</a>' +
           (n.countries ? '<a href="/countries.html">' + esc(n.countries) + '</a>' : '') +
           (n.about ? '<a href="/about.html">' + esc(n.about) + '</a>' : '') +
-          '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></nav>' +
-      '</div></header>';
+      '</nav></header>';
   }
 
   function bottomHtml(version) {
@@ -345,7 +319,7 @@
           '<a href="https://www.raphacom.net" target="_blank" rel="noopener noreferrer">' + esc(b.rapha) + '</a></p>' +
       '</div><div class="bottomInner bottomSmall">' +
         '<p>' + esc(b.copyright) + '</p>' +
-        '<p>' + (commit ? esc(fill(b.build, { commit: commit })) + ' · ' : '') + '<a href="/admin.html" rel="nofollow">' + esc(b.admin) + '</a></p>' +
+        (commit ? '<p>' + esc(fill(b.build, { commit: commit })) + '</p>' : '') +
       '</div></footer>';
   }
 
@@ -384,7 +358,7 @@
     wirePast();
     var globeBox = document.getElementById('homeGlobe');
     if (globeBox && window.NewsGlobe) {
-      // 지구본의 높이 = 너비(300px 안) — 범례는 나라별 중독뉴스 화면에 있다
+      // 지구본의 높이 = 너비(300px 안) — 범례는 국가별 중독뉴스 화면에 있다
       var legend = document.createElement('div');
       window.NewsGlobe.mount(globeBox, {
         labels: M.countries, legendBox: legend, maxWidth: 300,
@@ -396,15 +370,7 @@
         document.getElementById('encSlot').outerHTML = encyclopediaSection(items);
       });
     }
-    // 그림이 깨지면 빈 파랑 칸으로(외부 그림 · 대체 글 없음)
-    var imgs = app.querySelectorAll('img');
-    for (var i = 0; i < imgs.length; i++) {
-      imgs[i].addEventListener('error', function () {
-        var box = this.parentNode;
-        this.remove();
-        if (box && box.className === 'topImage') { box.parentNode.classList.add('noImage'); box.remove(); }
-      });
-    }
+    K.dropBroken(app);
   }).catch(function (e) {
     // 글 파일을 못 읽었거나 그리다 깨짐 — 빈 화면 대신 한 줄(글 파일이 없으면 영어 한 줄)
     console.error('대문 실패', e);

@@ -21,28 +21,25 @@
   box-sizing: border-box; max-width: min(1200px, calc(100% - 96px)); margin: 0 auto;
   background: var(--blue-deep); color: var(--blue-text); border-radius: 0 0 10px 10px;
 }
-.headInner {
-  padding: 12px 25px;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-.brand { text-decoration: none; line-height: 1.2; flex: none; color: inherit; }
-/* NEWS-ADDICT-4 ■1: 글자 로고 대신 윤곽선 그림. 높이 = 앞 글자 로고 상자(20 × 1.2 + 11 × 1.2 = 37.2px) — 머리 띠 높이가 그대로 */
-.brandLogo { display: block; height: 37.2px; width: auto; }
-.nav { display: flex; gap: 2px var(--space-2); flex-wrap: wrap; font-size: var(--fs-sm); line-height: 1.7; flex: 1; min-width: 0; }
-.nav a { text-decoration: none; color: var(--blue-muted); white-space: nowrap; }
+/* NEWS-ADDICT-9 ■1: 두 줄 머리 — 윗줄은 제호와 소개 문구(왼쪽) · 관리자와 중독사회(오른쪽), 아랫줄은 나머지 차림 전부 */
+.head p { margin: 0; }
+.headTop { padding: 16px 25px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: start; }
+.mastRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.brand { font-family: var(--serif); font-size: 2.625rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; color: inherit; white-space: nowrap; }
+.brandEn { font-size: 0.9375rem; color: var(--blue-muted); white-space: nowrap; }
+.tagline { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.5; color: var(--blue-muted); }
+.headSide { display: flex; gap: 0 4px; font-size: var(--fs-sm); margin-right: -8px !important; }
+.headSide a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--blue-muted); text-decoration: none; white-space: nowrap; }
+.headSide a:hover { color: var(--blue-text); text-decoration: underline; text-underline-offset: 3px; }
+.headSide .out { color: var(--blue-link); }
+.head a:focus-visible { outline: 2px solid var(--blue-link); outline-offset: 1px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 4px; padding: 0 17px; border-top: 1px solid var(--blue-line); font-size: 0.9375rem; line-height: 1.7; }
+.nav a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; text-decoration: none; color: var(--blue-muted); white-space: nowrap; }
 .nav a:hover, .nav a[aria-current='page'] { color: var(--blue-text); }
-.nav .out { margin-left: auto; color: var(--blue-link); }
+.nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 /* NEWS-ADDICT-8 ■7: 라파뉴스는 실린 기사가 있을 때만 보인다(footer.js 가 hasRapha 를 단다) */
 .nav a[href='/rapha.html'] { display: none; }
-.hasRapha .nav a[href='/rapha.html'] { display: inline; }
-
-@media (max-width: 899px) {
-  .headInner { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
-  .nav { width: 100%; padding-bottom: 4px; } /* 줄바꿈 — 옆으로 숨은 고리 없이 다 보이게 */
-  .nav .out { margin-left: 0; }
-}
+.hasRapha .nav a[href='/rapha.html'] { display: flex; }
 
 /* 안쪽 쪽: 글꼴만 대문과 같게 */
 body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
@@ -52,17 +49,20 @@ body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe 
   .head { max-width: calc(100% - 32px); }
 }
 @media (max-width: 767px) {
-  /* NEWS-ADDICT-8 ■5: 전화 — 로고 아래 한 줄 차림표를 옆으로 민다(누르는 높이 44px) · 오른쪽 끝이 흐려져 더 있음을 알린다 */
-  .headInner { padding: 0; gap: 0; }
-  .brand { display: flex; align-items: center; min-height: 44px; padding: 0 17px; }
-  .brandLogo { height: 28px; }
+  .headTop { padding: 6px 14px 8px; gap: 0 4px; }
+  .mastRow { align-items: baseline; gap: 0 6px; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.875rem; }
+  .brandEn { font-size: 0.75rem; }
+  .tagline { font-size: 0.8125rem; }
+  .headSide { gap: 0; margin-right: -5px !important; font-size: 0.8125rem; }
+  .headSide a { padding: 0 5px; }
+  /* NEWS-ADDICT-8 ■5: 전화 — 차림표 한 줄을 옆으로 민다(누르는 높이 44px) · 오른쪽 끝이 흐려져 더 있음을 알린다 */
   .nav {
-    flex-wrap: nowrap; gap: 0; padding: 0 20px 0 9px; box-sizing: border-box; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    flex-wrap: nowrap; gap: 0; padding: 0 20px 0 6px; box-sizing: border-box; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
   }
   .nav::-webkit-scrollbar { display: none; }
-  .nav a, .hasRapha .nav a[href='/rapha.html'] { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 8px; }
-  .nav a[href='/rapha.html'] { display: none; }
-  .nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
-  .nav a:focus-visible { outline: 2px solid var(--blue-link); outline-offset: -3px; }
+  .nav a { flex: none; }
+  .nav a:focus-visible { outline-offset: -3px; }
 }
+@media (max-width: 359px) { .brandEn { display: none; } }

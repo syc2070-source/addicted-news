@@ -9,6 +9,7 @@
 // ============================================================
 import { QueryFn, returnedRows } from './broadcast_episode';
 import { keptAsIsSql } from './kept_rows';
+import { setArchiveReason } from './schema_probe';
 import { parseBroadcastRawBody } from './broadcast_aired';
 
 export interface TopicExcludeRule {
@@ -61,7 +62,7 @@ export interface TopicExcludeSweep {
 export async function sweepTopicExcluded(
   query: QueryFn,
   rules: TopicExcludeRule[] = [],
-  cols: { deletedAt: boolean },
+  cols: { deletedAt: boolean; archiveReason?: boolean },
 ): Promise<TopicExcludeSweep> {
   const out: TopicExcludeSweep = { checked: 0, archived: [], restored: [] };
   const live = rules.filter((r) => r?.id && r.must?.length);
@@ -92,7 +93,7 @@ export async function sweepTopicExcluded(
       if (keep.has(id)) {
         if (r.tier === 'archive') {
           const res = await query(
-            `UPDATE articles SET tier = 'publish', updated_at = now() WHERE id = $1 AND tier = 'archive' AND NOT (${keptAsIsSql()}) RETURNING id`,
+            `UPDATE articles SET tier = 'publish', updated_at = now()${setArchiveReason(cols.archiveReason, 'NULL')} WHERE id = $1 AND tier = 'archive' AND NOT (${keptAsIsSql()}) RETURNING id`,
             [id],
           );
           if (returnedRows(res).length) out.restored.push(id);
@@ -101,9 +102,9 @@ export async function sweepTopicExcluded(
       }
       if (r.tier !== 'publish') continue;
       const res = await query(
-        `UPDATE articles SET tier = 'archive', updated_at = now()
+        `UPDATE articles SET tier = 'archive', updated_at = now()${setArchiveReason(cols.archiveReason, '$2')}
           WHERE id = $1 AND COALESCE(tier, 'publish') = 'publish' AND (source_type IS NULL OR source_type <> 'broadcast') AND NOT (${keptAsIsSql()}) RETURNING id`,
-        [id],
+        cols.archiveReason ? [id, hit] : [id],
       );
       if (returnedRows(res).length) out.archived.push({ id, rule: hit, title: title.slice(0, 120) });
     }
@@ -121,7 +122,7 @@ export async function sweepTopicExcluded(
 export async function sweepTopicExcludedBroadcasts(
   query: QueryFn,
   rules: TopicExcludeRule[] = [],
-  cols: { deletedAt: boolean; rawBody: boolean },
+  cols: { deletedAt: boolean; rawBody: boolean; archiveReason?: boolean },
   chars = 600,
 ): Promise<TopicExcludeSweep> {
   const out: TopicExcludeSweep = { checked: 0, archived: [], restored: [] };
@@ -151,7 +152,7 @@ export async function sweepTopicExcludedBroadcasts(
       if (keep.has(id)) {
         if (r.tier === 'archive') {
           const res = await query(
-            `UPDATE articles SET tier = 'publish', updated_at = now() WHERE id = $1 AND tier = 'archive' AND source_type = 'broadcast' RETURNING id`,
+            `UPDATE articles SET tier = 'publish', updated_at = now()${setArchiveReason(cols.archiveReason, 'NULL')} WHERE id = $1 AND tier = 'archive' AND source_type = 'broadcast' RETURNING id`,
             [id],
           );
           if (returnedRows(res).length) out.restored.push(id);
@@ -160,9 +161,9 @@ export async function sweepTopicExcludedBroadcasts(
       }
       if (r.tier !== 'publish') continue;
       const res = await query(
-        `UPDATE articles SET tier = 'archive', updated_at = now()
+        `UPDATE articles SET tier = 'archive', updated_at = now()${setArchiveReason(cols.archiveReason, '$2')}
           WHERE id = $1 AND COALESCE(tier, 'publish') = 'publish' AND source_type = 'broadcast' RETURNING id`,
-        [id],
+        cols.archiveReason ? [id, hit] : [id],
       );
       if (returnedRows(res).length) out.archived.push({ id, rule: hit, title: title.slice(0, 120) });
     }

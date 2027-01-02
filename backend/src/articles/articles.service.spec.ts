@@ -41,8 +41,8 @@ describe('ArticlesService 공개 조회 조건', () => {
     const { service, calls } = serviceWith(false);
     await service.onModuleInit();
     await service.getLatest(10);
-    expect(calls[0].where).not.toHaveProperty('deletedAt');
-    expect(calls[0].where.blocked).toBe(false);
+    expect(calls[0].where[0]).not.toHaveProperty('deletedAt');
+    expect(calls[0].where[0].blocked).toBe(false);
   });
 
   it('기본 목록은 방송 제외(source_type NULL 포함 기사만), ?kind=broadcast 면 방송만', async () => {
@@ -50,10 +50,10 @@ describe('ArticlesService 공개 조회 조건', () => {
     await service.onModuleInit();
     await service.getLatest(10);
     await service.getLatest(10, parseKind('broadcast'));
-    const articleWhere = calls[0].where.sourceType;
+    const articleWhere = calls[0].where[0].sourceType;
     expect(isOperator(articleWhere, 'or')).toBe(true);
     expect(JSON.stringify(articleWhere)).toContain('broadcast');
-    expect(calls[1].where.sourceType).toBe('broadcast');
+    expect(calls[1].where[0].sourceType).toBe('broadcast');
   });
 
   it('parseKind: broadcast 외 값은 모두 기사', () => {

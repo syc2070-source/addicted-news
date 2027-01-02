@@ -90,7 +90,7 @@ describe('■2 ■3 대문 여섯 칸', () => {
       { title: '담배 끊기 교실', category: '중독정책', scale: 'notice' },
       { title: '도박사이트 규제 강화', category: '도박중독', scale: 'national' },
     ];
-    const l = homeFieldLists(items, m, categoryKeyFor, p.home_policy);
+    const l = homeFieldLists(items, m, categoryKeyFor, { policy: p.home_policy });
     expect(l.policy.map((a) => a.title)).toEqual([items[0].title, items[2].title]);
     expect(l.tobacco.map((a) => a.title)).toEqual([items[0].title, items[1].title]);
   });
@@ -119,7 +119,6 @@ describe('■4 ~ ■9 화면', () => {
     expect(visibleSql({ deletedAt: true, tier: true }, 'x')).toContain('x.id NOT IN (6064,');
   });
   it('요약이 없으면 요약 줄을 두지 않는다 · 제목의 매체 꼬리를 뗀다', () => {
-    expect(front('assets', 'home', 'home.js')).toContain("(first.summary || first.teaser || '').trim() ?");
     const main = front('_legacy', 'assets', 'js', 'main.js');
     expect(main).toContain("(hasSummary ? '<div class=\"full-article-summary\"");
     const body = main.slice(main.indexOf('function cutOutlet'), main.indexOf('function shownTitle'));

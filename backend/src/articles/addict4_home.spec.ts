@@ -170,18 +170,18 @@ describe('NEWS-ADDICT-4 ■4 — 방송: 같은 방송은 한 편', () => {
 });
 
 describe('NEWS-ADDICT-4 ■1 ■5 ■6 ■7 — 로고 · 차례 · 출처 · 고리', () => {
-  it('로고: 윤곽선뿐인 SVG 두 벌 · 글꼴 파일은 싣지 않는다 · 모든 페이지가 같은 그림과 대체 글을 쓴다', () => {
+  it('로고: 윤곽선뿐인 SVG 두 벌 · 글꼴 파일은 싣지 않는다 · 모든 페이지가 같은 제호를 쓴다(NEWS-ADDICT-9: 그림 대신 글)', () => {
     for (const [f, color] of [['logo-white.svg', '#ffffff'], ['logo-black.svg', '#000000']]) {
       const svg = read('assets', 'home', f);
       expect(svg).toContain(`fill="${color}"`);
       expect(svg).not.toMatch(/<text|font-family|@font-face|<image/);
     }
     for (const p of PAGES) {
-      expect(read(p)).toMatch(/<img class="brandLogo" src="\/assets\/home\/logo-white\.svg\?v=addict4" alt="중독뉴스"/);
+      expect(read(p)).toContain('<a class="brand" href="/">중독뉴스</a>');
       expect(read(p)).not.toContain('brandKo');
-      expect(read(p).match(/<nav class="nav">[\s\S]*?<\/nav>/)![0].match(/href="\/countries\.html"/g)).toHaveLength(1);
+      expect(read(p).match(/<nav class="nav"[^>]*>[\s\S]*?<\/nav>/)![0].match(/href="\/countries\.html"/g)).toHaveLength(1);
     }
-    expect(read('assets', 'home', 'home.js')).toContain('class="brandLogo" src="/assets/home/logo-white.svg');
+    expect(read('assets', 'home', 'home.js')).toContain('<a class="brand" href="');
     const fonts: string[] = [];
     const walk = (d: string) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : fonts.push(e.name)));
     walk(front);

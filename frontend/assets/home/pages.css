@@ -1,0 +1,35 @@
+/* NEWS-ADDICT-9 ■5 — 지난 주요 뉴스(/top-news.html) · 기사별 화면(/article.html). 색과 칸은 home.css · frame.css 것을 쓴다. */
+.pastTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pastTools label { font-size: var(--fs-sm); color: var(--muted); }
+.pastTools input { font: inherit; min-height: 44px; padding: 0 12px; color: var(--text); background: #fff; border: 1px solid #8a97a4; border-radius: 6px; }
+.pastTools .pastBtn[disabled] { opacity: .5; cursor: default; text-decoration: none; }
+.pastTools input:focus-visible { outline: 3px solid var(--link); outline-offset: 0; }
+.pastHead { margin-top: var(--space-3); padding-bottom: 8px; border-bottom: 2px solid var(--line-2); font-size: 1.375rem; font-weight: 700; line-height: 1.4; }
+.pastNote { color: var(--muted); }
+.pastNote:not(:empty) { padding: 16px 0; }
+.pastItems { list-style: none; margin: 0; padding: 0; }
+.pastItem { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.pastItem.hasPhoto { grid-template-columns: 240px minmax(0, 1fr); }
+.pastImage { aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
+.pastText { min-width: 0; }
+.pastText .meta { margin-top: 8px; }
+
+.art { max-width: 760px; }
+.artTitle { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.art > .meta { margin-top: 10px; }
+.artOriginal { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
+.artImage { margin-top: var(--space-3); border-radius: var(--radius-sm); }
+.artImage img { height: auto; max-height: 420px; }
+.artSummary { margin-top: var(--space-3); font-size: 1.0625rem; line-height: 1.8; }
+.artActs { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.artGo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 6px; background: #2b4763; color: #fff; font-weight: 600; text-decoration: none; }
+.artGo:hover { background: #1f3850; text-decoration: underline; text-underline-offset: 3px; }
+.artOthers { margin-top: var(--space-5); }
+.artSub { padding-bottom: 8px; border-bottom: 2px solid var(--line-2); font-size: 1.0625rem; font-weight: 700; }
+.artNone { margin-top: 12px; color: var(--muted); }
+
+@media (max-width: 599px) {
+  .pastItem.hasPhoto { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pastItem { padding: 14px 0; }
+  .pastImage { aspect-ratio: 16 / 9; }
+}

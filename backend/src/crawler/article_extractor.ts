@@ -10,6 +10,7 @@
 import axios from 'axios';
 import { isValidArticleImageUrl } from './image_validation';
 import { decodeGoogleNewsUrl } from './google_news_url';
+import { isPolicyBriefing, policyBriefingBody, withoutNotices } from './gov_article';
 
 // HTML 파싱: @mozilla/readability + jsdom 권장. 미설치 시 정규식 폴백.
 let Readability: any = null;
@@ -207,7 +208,9 @@ export async function extractArticleData(link: string): Promise<ArticleData> {
     if (res && res.ok && /text\/html/i.test(res.contentType)) {
       html = res.body;
     }
-    let body = html ? extractText(html, realUrl) : '';
+    // NEWS-ADDICT-9 ■4 가: 정책브리핑은 본문 자리(또는 붙임)를 읽는다 · 못 읽으면 지금까지처럼
+    const gov = html && isPolicyBriefing(realUrl) ? await policyBriefingBody(html, realUrl) : '';
+    let body = gov || (html ? extractText(html, realUrl) : '');
     let ogImage = html ? extractOgImageFromHtml(html, realUrl) : null;
 
     // v5.2 #3: 본문 부실 시 대체 UA(모바일)로 1회 재시도
@@ -220,6 +223,7 @@ export async function extractArticleData(link: string): Promise<ArticleData> {
       }
     }
 
+    if (isPolicyBriefing(realUrl)) body = withoutNotices(body);
     if (ogImage && !isValidArticleImageUrl(ogImage)) ogImage = null;
     return { body: body.length >= 120 ? body.slice(0, 6000) : '', ogImage };
   } catch {

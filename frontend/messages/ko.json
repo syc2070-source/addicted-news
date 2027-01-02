@@ -3,6 +3,7 @@
   "pageTitle": "중독뉴스 - 중독 관련 뉴스 큐레이션",
   "brand": "중독뉴스",
   "brandEn": "addiction news",
+  "tagline": "국내외 중독 관련 뉴스를 날마다 모아 전합니다",
   "nav": {
     "home": "종합",
     "policy": "중독정책",
@@ -14,7 +15,7 @@
     "feature": "기획기사",
     "encyclopedia": "중독백과",
     "reports": "리포트",
-    "countries": "나라별",
+    "countries": "국가별",
     "about": "소개",
     "society": "중독사회 ↗"
   },
@@ -24,7 +25,9 @@
     "window72h": "최근 3일",
     "window7d": "최근 7일",
     "cluster": "같은 소식 {n}건",
-    "read": "원문 보기 ↗"
+    "read": "원문 보기 ↗",
+    "share": "이 기사 공유용 화면",
+    "past": "지난 주요 뉴스 날짜로 찾기 →"
   },
   "today": {
     "articles": "기사",
@@ -82,11 +85,11 @@
   "empty": "지금은 보여 드릴 소식이 없습니다.",
   "failed": "소식을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.",
   "countries": {
-    "title": "나라별 중독뉴스",
+    "title": "국가별 중독뉴스",
     "five": "기사 많은 나라",
     "period": "최근 90일",
     "count": "{n}건",
-    "open": "나라별 중독뉴스 열기 →",
+    "open": "국가별 중독뉴스 열기 →",
     "latest": "해외 최신",
     "wait": "세계 지도를 불러오는 중입니다.",
     "failed": "세계 지도를 불러오지 못했습니다. 옆의 나라 이름을 눌러 주세요.",

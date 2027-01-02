@@ -265,7 +265,7 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       const links = [
         ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g),
       ].map((m) => m[1]);
-      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict8');
+      expect(links[links.length - 1]).toBe('/assets/home/frame.css?v=addict9');
       // 머리 띠: 대문은 home.js 가 짓고, 나머지는 페이지에 적혀 있다
       if (p !== 'index.html') expect(html).toContain('class="head"');
     }
@@ -288,7 +288,7 @@ describe('NEWS-ADDICT-3 ■1 ■2 ■8 — 한 틀 · 구간 제목 · 지구본
       '주요 뉴스',
       '분야별 기사',
       '방송',
-      '나라별 중독뉴스',
+      '국가별 중독뉴스',
       '해외 최신',
     ]);
     const all =

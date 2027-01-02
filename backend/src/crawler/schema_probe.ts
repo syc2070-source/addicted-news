@@ -45,10 +45,17 @@ export interface SchemaFlags {
   cluster: boolean;
   /** NEWS-Q3 묶음 SQL 3: crawl_runs.cluster_stats */
   clusterStats: boolean;
+  /** NEWS-ADDICT-9 ■4 나: articles.archive_reason(「보관한 까닭」) */
+  archiveReason?: boolean;
+}
+
+/** 보관층으로 옮기는 UPDATE 의 SET 에 까닭을 더한다(열이 섰을 때만). value = SQL 값 자리(예: $2). */
+export function setArchiveReason(on: boolean | undefined, value: string): string {
+  return on ? `, archive_reason = ${value}` : '';
 }
 
 export async function probeSchema(query: QueryFn): Promise<SchemaFlags> {
-  const [deletedAt, kind, tier, publishedTs, sourceGrade, urlResolve, crawlRuns, clusterId, clusterSize, clusterStats] = await Promise.all([
+  const [deletedAt, kind, tier, publishedTs, sourceGrade, urlResolve, crawlRuns, clusterId, clusterSize, clusterStats, archiveReason] = await Promise.all([
     columnExists(query, 'articles', 'deleted_at'),
     columnExists(query, 'articles', 'kind'),
     columnExists(query, 'articles', 'tier'),
@@ -59,10 +66,12 @@ export async function probeSchema(query: QueryFn): Promise<SchemaFlags> {
     columnExists(query, 'articles', 'cluster_id'),
     columnExists(query, 'articles', 'cluster_size'),
     columnExists(query, 'crawl_runs', 'cluster_stats'),
+    columnExists(query, 'articles', 'archive_reason'),
   ]);
   return {
     deletedAt, kind, tier, publishedTs, sourceGrade, urlResolve, crawlRuns,
     cluster: clusterId && clusterSize,
     clusterStats,
+    archiveReason,
   };
 }

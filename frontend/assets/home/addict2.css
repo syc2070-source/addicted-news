@@ -24,7 +24,7 @@
 .todayList { list-style: none; margin: var(--space-1) 0 0; padding: 0; }
 .todayRow { padding: 12px 0; border-top: 1px solid var(--line); }
 .todayRow:first-child { border-top: 0; }
-.todayTitle { color: var(--text); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+.todayTitle { color: var(--text); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
 .todayTitle:hover, .todayTitle:focus-visible { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .todayOut { color: var(--muted); }
 .todayRow .meta { margin-top: 2px; }

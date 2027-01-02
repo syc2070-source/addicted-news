@@ -10,6 +10,22 @@ export const HOME_FIELD_DAYS = 60;
 export const HOME_FIELD_TAKE = 600;
 const PER_FIELD = 40;
 
+export interface HomeFieldOpts<T> {
+  policy?: PolicyRule;
+  /** NEWS-ADDICT-9 ■4 마: 해외 한인 사회 소식을 싣는 매체(출처 이름 · 주소) — 국내 기사가 아니므로 분야 칸에서 뺀다 */
+  overseas?: string;
+  /** NEWS-ADDICT-9 ■4 마: 물음꼴 제목은 회복 과정을 뜻하는 말이 있을 때만 회복 칸에 */
+  recoveryWords?: string;
+  /** NEWS-ADDICT-9 ■4 다: 정책 칸에서 같은 주제의 글은 앞 것 하나만 */
+  oneTopic?: (items: T[]) => T[];
+}
+
+/** 물음꼴 제목인가(매체 꼬리와 [말머리]를 떼고 본다) */
+export function isQuestionTitle(title: string): boolean {
+  const t = (title || '').replace(/\s-\s[^-]{1,40}$/, '').replace(/\[[^\]]*\]/g, ' ').trim();
+  return /[?？]|(?:나요|까요|일까|할까|될까|있을까|없을까|는가|은가|(?:어떻게|왜|무엇|어디|언제|누가|얼마).{0,20}(?:인가|하나|되나))["”’')\s]*$/.test(t);
+}
+
 /** 칸 → 분야 표시 */
 export const HOME_FIELD_KEYS = {
   alcohol: ['alcohol', 'drugs'],
@@ -28,21 +44,25 @@ export function isInstitutional(a: { title: string; scale?: string | null }, rul
   return new RegExp(rule.words).test(title) && !(rule.except && new RegExp(rule.except).test(title));
 }
 
-export function homeFieldLists<T extends { title: string; summary?: string | null; category?: string | null; scale?: string | null }>(
-  items: T[],
+export function homeFieldLists<T extends { title: string; source?: string | null; sourceUrl?: string | null; summary?: string | null; category?: string | null; scale?: string | null }>(
+  all: T[],
   fieldsOf: (title: string, summary: string) => string[],
   categoryOf: (slug: string) => string,
-  policy?: PolicyRule,
+  opts: HomeFieldOpts<T> = {},
 ): Record<HomeFieldKey, T[]> {
+  const { policy } = opts;
+  const abroad = opts.overseas ? new RegExp(opts.overseas, 'i') : null;
+  const items = abroad ? all.filter((a) => !abroad.test(a.source || '') && !abroad.test(a.sourceUrl || '')) : all;
+  const narrow = opts.recoveryWords ? new RegExp(opts.recoveryWords, 'i') : null;
   const fields = items.map((a) => fieldsOf(a.title || '', a.summary || ''));
   const byField = (keys: readonly string[]) => items.filter((_, i) => fields[i].some((f) => keys.includes(f))).slice(0, PER_FIELD);
   const byCategory = (slug: string) => items.filter((a) => a.category === categoryOf(slug)).slice(0, PER_FIELD);
   return {
-    policy: policy ? items.filter((a) => isInstitutional(a, policy)).slice(0, PER_FIELD) : byCategory('policy'),
+    policy: policy ? (opts.oneTopic ?? ((x: T[]) => x))(items.filter((a) => isInstitutional(a, policy))).slice(0, PER_FIELD) : byCategory('policy'),
     alcohol: byField(HOME_FIELD_KEYS.alcohol),
     gambling: byField(HOME_FIELD_KEYS.gambling),
     game: byField(HOME_FIELD_KEYS.game),
     tobacco: byField(HOME_FIELD_KEYS.tobacco),
-    issue: byCategory('issue'),
+    issue: items.filter((a) => a.category === categoryOf('issue') && (!narrow || !isQuestionTitle(a.title) || narrow.test(a.title))).slice(0, PER_FIELD),
   };
 }
