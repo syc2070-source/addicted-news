@@ -22,6 +22,9 @@ const front = (...p: string[]) => fs.readFileSync(path.join(dir, ...p), 'utf8');
 const K = require(path.join(dir, 'assets', 'home', 'news_card.js'));
 const p = fieldProfile();
 
+// NEWS-ADDICT-11: 오너가 정한 글 — 한 글자도 바꾸지 않는다
+const SLOGAN = '중독은 개인의 도덕적 실패가 아니라 사회 전체의 구조적 위험 신호입니다.';
+
 describe('■1 두 줄 머리', () => {
   const pages = ['about', 'article_page', 'category', 'countries', 'encyclopedia', 'feature', 'rapha', 'reports', 'top-news'].map((n) => `${n}.html`);
   it('윗줄 오른쪽은 관리자와 중독사회 둘뿐 · 나머지 차림은 모두 아랫줄 · 아래 바닥글에는 관리자가 없다', () => {
@@ -32,10 +35,12 @@ describe('■1 두 줄 머리', () => {
       expect(front(f)).not.toContain('모아 전합니다');
       expect(head).toContain('<img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="중독뉴스"');
       expect(head).not.toMatch(/tagline|brandEn/);
+      expect(head.split(`<p class="slogan">${SLOGAN}</p>`)).toHaveLength(2);
       expect((/<nav[\s\S]*<\/nav>/.exec(head)![0].match(/<a /g) || []).length).toBe(12);
       expect(front(f).split('/admin.html').length).toBe(2);
       expect(front(f)).not.toContain('나라별');
     }
+    expect(front('assets/home/home.js').split(`<p class="slogan">${SLOGAN}</p>`)).toHaveLength(2);
     expect(front('index.html')).not.toContain('/admin.html');
     for (const m of ['messages/ko.json', 'messages/preview/ko.json']) expect(front(m)).not.toContain('나라별');
   });

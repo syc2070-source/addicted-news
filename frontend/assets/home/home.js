@@ -293,6 +293,7 @@
     return band +
       '<header class="head"><div class="headTop">' +
         '<a class="brand" href="' + brandHref + '"><img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="' + esc(M.brand) + '" width="183" height="68"></a>' +
+        '<p class="slogan">중독은 개인의 도덕적 실패가 아니라 사회 전체의 구조적 위험 신호입니다.</p>' +
         '<p class="headSide"><a href="/admin.html" rel="nofollow">' + esc(M.bottom.admin) + '</a>' +
           '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></p></div>' +
         '<nav class="nav" aria-label="차림"><a href="/" aria-current="page">' + esc(n.home) + '</a>' +
