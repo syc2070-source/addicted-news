@@ -20,9 +20,9 @@ describe('NEWS-ADDICT-1 ■5 — 대문의 길 하나', () => {
     };
     expect(pv.nav.countries).toBeUndefined();
     // home.js 를 바꿨으므로 부르는 쪽의 ?v= 도 올렸다(하루 기억)
-    expect(read('index.html')).toContain('/assets/home/home.js?v=addict9');
+    expect(read('index.html')).toContain('/assets/home/home.js?v=addict9b');
     expect(read('preview/home/index.html')).toContain(
-      '/assets/home/home.js?v=addict9',
+      '/assets/home/home.js?v=addict9b',
     );
   });
 

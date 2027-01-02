@@ -41,8 +41,11 @@
     return String(a.summary || a.teaser || '').trim();
   }
   /** 사진 칸(없으면 빈 글). cls = 칸의 이름 */
+  // 매체 로고 · 공유용 기본 그림은 그 기사의 사진이 아니다 → 사진이 없는 기사로 본다(main.js photoBox 와 같은 규칙)
+  var STOCK = /(?:^|[\/_.-])(?:og[_-]?(?:image|img|assembly)|(?:go|sns|kakao|fb)[_-]?share|share[_-]?(?:img|image)|opengraph|no[_-]?(?:image|img|photo)|(?:site|main|top|news)?[_-]?logo|default[_-]?(?:img|image|thumb)|thumb[_-]?default)[^\/]*$|_Twitter_\d+x\d+|NEWSFLASH/i;
   function photo(a, cls) {
-    return /^https?:\/\//i.test(String(a.imageUrl || ''))
+    var src = String(a.imageUrl || '');
+    return /^https?:\/\//i.test(src) && !STOCK.test(src.split('?')[0])
       ? '<div class="photo ' + cls + '"><img src="' + esc(a.imageUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></div>' : '';
   }
   /** 요약 줄(없으면 빈 글). lines = 보일 줄 수 */

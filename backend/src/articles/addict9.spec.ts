@@ -51,6 +51,10 @@ describe('■2 ■3 기사 모양과 방송 카드', () => {
     expect(K.photo({ imageUrl: 'javascript:alert(1)' }, 'x')).toBe('');
     expect(K.photo({ imageUrl: 'https://a.b/"><c.jpg' }, 'x')).not.toContain('"><c');
     expect(K.summary({ summary: '  ' }, 2)).toBe('');
+    const stock = (f: string) => /var STOCK = (.+);/.exec(front(...f.split('/')))![1];
+    expect(stock('assets/home/news_card.js')).toBe(stock('_legacy/assets/js/main.js'));
+    for (const u of ['https://static.munhwa.com/img/ogImage.jpg', 'https://imggo.seoul.co.kr/img/go_share.png', 'https://pal.assembly.go.kr/og_assembly.png']) expect(K.photo({ imageUrl: u }, 'x')).toBe('');
+    for (const u of ['https://i.ytimg.com/vi/a/hqdefault.jpg', 'https://a.b/2026/blogimage.jpg', 'https://a.b/og_image/12/photo.jpg']) expect(K.photo({ imageUrl: u }, 'x')).not.toBe('');
     expect(K.summary({ summary: '<b>가</b>' }, 2)).toBe('<p class="sum sum2">&lt;b&gt;가&lt;/b&gt;</p>');
   });
   it('전화에서 요약을 숨기는 규칙이 없다 · 사진이 있는 첫 기사는 두 줄, 없으면 세 줄', () => {

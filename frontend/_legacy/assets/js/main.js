@@ -34,8 +34,10 @@ function categoryDisplayName(displayOrSlug) {
 
 // NEWS-ADDICT-9 ■2: 사진은 원문 대표 사진만 쓴다. 없거나 못 불러오면 사진 칸을 두지 않는다(제목을 그린 채움 그림을 없앰).
 function photoBox(article, cls) {
+  // 매체 로고 · 공유용 기본 그림은 그 기사의 사진이 아니다(news_card.js 와 같은 규칙)
+  var STOCK = /(?:^|[\/_.-])(?:og[_-]?(?:image|img|assembly)|(?:go|sns|kakao|fb)[_-]?share|share[_-]?(?:img|image)|opengraph|no[_-]?(?:image|img|photo)|(?:site|main|top|news)?[_-]?logo|default[_-]?(?:img|image|thumb)|thumb[_-]?default)[^\/]*$|_Twitter_\d+x\d+|NEWSFLASH/i;
   var src = String((article && article.imageUrl) || '');
-  if (!/^https?:\/\//i.test(src)) return '';
+  if (!/^https?:\/\//i.test(src) || STOCK.test(src.split('?')[0])) return '';
   return '<div class="' + cls + '"><img src="' + src.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
     'onerror="this.parentNode.remove()" onload="if(this.naturalWidth<40||this.naturalHeight<40)this.parentNode.remove()"></div>';
 }
