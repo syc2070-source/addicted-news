@@ -16,7 +16,7 @@ export interface HomeFieldOpts<T> {
   overseas?: string;
   /** NEWS-ADDICT-9 ■4 마: 물음꼴 제목은 회복 과정을 뜻하는 말이 있을 때만 회복 칸에 */
   recoveryWords?: string;
-  /** NEWS-ADDICT-9 ■4 다: 정책 칸에서 같은 주제의 글은 앞 것 하나만 */
+  /** NEWS-ADDICT-9 ■4 다 · ADDICT-10 ■3: 어느 칸에서나 같은 주제의 글은 앞 것 하나만 */
   oneTopic?: (items: T[]) => T[];
 }
 
@@ -55,14 +55,15 @@ export function homeFieldLists<T extends { title: string; source?: string | null
   const items = abroad ? all.filter((a) => !abroad.test(a.source || '') && !abroad.test(a.sourceUrl || '')) : all;
   const narrow = opts.recoveryWords ? new RegExp(opts.recoveryWords, 'i') : null;
   const fields = items.map((a) => fieldsOf(a.title || '', a.summary || ''));
-  const byField = (keys: readonly string[]) => items.filter((_, i) => fields[i].some((f) => keys.includes(f))).slice(0, PER_FIELD);
-  const byCategory = (slug: string) => items.filter((a) => a.category === categoryOf(slug)).slice(0, PER_FIELD);
+  const one = opts.oneTopic ?? ((x: T[]) => x);
+  const byField = (keys: readonly string[]) => one(items.filter((_, i) => fields[i].some((f) => keys.includes(f)))).slice(0, PER_FIELD);
+  const byCategory = (slug: string) => one(items.filter((a) => a.category === categoryOf(slug))).slice(0, PER_FIELD);
   return {
-    policy: policy ? (opts.oneTopic ?? ((x: T[]) => x))(items.filter((a) => isInstitutional(a, policy))).slice(0, PER_FIELD) : byCategory('policy'),
+    policy: policy ? one(items.filter((a) => isInstitutional(a, policy))).slice(0, PER_FIELD) : byCategory('policy'),
     alcohol: byField(HOME_FIELD_KEYS.alcohol),
     gambling: byField(HOME_FIELD_KEYS.gambling),
     game: byField(HOME_FIELD_KEYS.game),
     tobacco: byField(HOME_FIELD_KEYS.tobacco),
-    issue: items.filter((a) => a.category === categoryOf('issue') && (!narrow || !isQuestionTitle(a.title) || narrow.test(a.title))).slice(0, PER_FIELD),
+    issue: one(items.filter((a) => a.category === categoryOf('issue') && (!narrow || !isQuestionTitle(a.title) || narrow.test(a.title)))).slice(0, PER_FIELD),
   };
 }

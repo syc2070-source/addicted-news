@@ -23,13 +23,15 @@ const K = require(path.join(dir, 'assets', 'home', 'news_card.js'));
 const p = fieldProfile();
 
 describe('■1 두 줄 머리', () => {
-  const pages = ['about', 'article', 'category', 'countries', 'encyclopedia', 'feature', 'rapha', 'reports', 'top-news'].map((n) => `${n}.html`);
+  const pages = ['about', 'article_page', 'category', 'countries', 'encyclopedia', 'feature', 'rapha', 'reports', 'top-news'].map((n) => `${n}.html`);
   it('윗줄 오른쪽은 관리자와 중독사회 둘뿐 · 나머지 차림은 모두 아랫줄 · 아래 바닥글에는 관리자가 없다', () => {
     for (const f of pages) {
       const head = /<header class="head">[\s\S]*?<\/header>/.exec(front(f))![0];
       const side = /<p class="headSide">([\s\S]*?)<\/p>/.exec(head)![1];
       expect([...side.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(['/admin.html', 'https://www.addictionsociety.net']);
-      expect(head).toContain('국내외 중독 관련 뉴스를 날마다 모아 전합니다');
+      expect(front(f)).not.toContain('모아 전합니다');
+      expect(head).toContain('<img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="중독뉴스"');
+      expect(head).not.toMatch(/tagline|brandEn/);
       expect((/<nav[\s\S]*<\/nav>/.exec(head)![0].match(/<a /g) || []).length).toBe(12);
       expect(front(f).split('/admin.html').length).toBe(2);
       expect(front(f)).not.toContain('나라별');
@@ -37,11 +39,11 @@ describe('■1 두 줄 머리', () => {
     expect(front('index.html')).not.toContain('/admin.html');
     for (const m of ['messages/ko.json', 'messages/preview/ko.json']) expect(front(m)).not.toContain('나라별');
   });
-  it('제호 크기: 넓은 화면 36px 이상 · 전화 28px 이상', () => {
-    const rem = [...front('assets', 'home', 'head.css').matchAll(/\.brand \{[^}]*font-size: ([\d.]+)rem/g)].map((m) => Number(m[1]) * 16);
-    expect(rem).toHaveLength(2);
-    expect(rem[0]).toBeGreaterThanOrEqual(36);
-    expect(rem[1]).toBeGreaterThanOrEqual(28);
+  it('로고 높이(ADDICT-10): 넓은 화면 64px 이상 · 전화 48px 이상 · 옛 높이(37.2 · 28)의 1.6배 이상', () => {
+    const px = [...front('assets', 'home', 'head.css').matchAll(/\.brandLogo \{[^}]*height: ([\d.]+)px/g)].map((m) => Number(m[1]));
+    expect(px).toHaveLength(2);
+    expect(px[0]).toBeGreaterThanOrEqual(Math.max(64, 37.2 * 1.6));
+    expect(px[1]).toBeGreaterThanOrEqual(Math.max(48, 28 * 1.6));
   });
 });
 
@@ -140,7 +142,7 @@ describe('■4 다 같은 주제 한 줄', () => {
   it('제목이 달라도 같은 제도면 같은 주제 · 흔한 낱말만 겹치면 다른 주제', () => {
     expect(sameTopic(docs[0], docs[1], w)).toBe(true);
     expect(sameTopic(docs[3], docs[5], w)).toBe(false);
-    expect(oneTopicEach([0, 1, 2, 3], (i) => docs[i], w)).toEqual([0, 2, 3]);
+    expect(oneTopicEach([0, 1, 2, 3], (i: number) => docs[i], w)).toEqual([0, 2, 3]);
   });
   it('석 주 넘게 떨어지면 다른 때의 일', () => {
     expect(sameTopic(docs[0], { ...docs[1], day: '2026-11-01' }, w)).toBe(false);

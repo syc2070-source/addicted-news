@@ -30,7 +30,7 @@ import { ScaleValue, groupScale, scaleOf } from '../crawler/article_scale';
 import { shownSummary } from './shown_summary';
 import { shownOutlet } from './outlet_name';
 import { ListFilter, facetIds } from './list_filter';
-import { oneTopicEach, topicDoc, topicWeights } from './same_topic';
+import { TopicWeights, oneTopicEach, topicDoc, topicWeights } from './same_topic';
 import { cutMenuPath } from '../crawler/menu_path';
 import { langOf } from '../crawler/lang_detect';
 import { HOME_FIELD_DAYS, HOME_FIELD_TAKE, homeFieldLists } from './home_fields';
@@ -45,6 +45,8 @@ export function categoryKeyFor(slug: string): string {
 }
 
 /** 지난 주요 뉴스를 볼 수 있는 첫날 — 사안의 크기 값과 이레 치 기사가 함께 있는 때부터 */
+/** 주요 뉴스 셋을 고를 때 미리 뽑아 두는 수(같은 주제를 빼고도 셋이 남게) */
+const TOP_SPARE = 10;
 export const TOP_PAST_FIRST = '2026-10-17';
 
 /** published_at(글 또는 Date) → 'YYYY-MM-DD' */
@@ -452,6 +454,20 @@ export class ArticlesService implements OnModuleInit {
    * TOP 뉴스(NEWS-Q3 ■2 · NEWS-Q18 ■3): 분야 설정 top_rank 무게 점수 큰 순(동점 = 새 보도) · top_rank 가 없으면 옛 규칙(cluster_size 큰 순).
    * 72시간 안 묶음이 3 개보다 적으면 최근 7일로 넓히고 topWindow='7d' 로 표시. 관리자가 고른 isTop 은 72시간 안 것만 맨 앞에.
    */
+  /** NEWS-ADDICT-10 ■3: 낱말이 얼마나 흔한가(최근 국내 기사에서 · 대문 분야 칸이 셀 때마다 새로 · 길어야 30분) */
+  private topicSeen: { at: number; weight: TopicWeights } | null = null;
+
+  private topicOf(a: { title?: string | null; summary?: string | null; publishedAt: string | Date }) {
+    return topicDoc(a.title || '', dayText(a.publishedAt), fieldProfile().top_rank || { institution_words: [] }, a.summary || '');
+  }
+
+  /** 주요 뉴스에서 같은 주제의 글은 앞 것 하나만 */
+  private async oneTopic<T extends { title: string; summary: string | null; publishedAt: string | Date }>(list: T[]): Promise<T[]> {
+    if (list.length < 2) return list;
+    if (!this.topicSeen || Date.now() - this.topicSeen.at > 30 * 60 * 1000) await this.getHomeFields().catch(() => null);
+    return oneTopicEach(list, (a) => this.topicOf(a), this.topicSeen?.weight || topicWeights(list.map((a) => this.topicOf(a))));
+  }
+
   async getTopNews() {
     const st = await this.clusterState();
     const manual = (await this.decorate(await this.articleRepo.find({
@@ -464,8 +480,9 @@ export class ArticlesService implements OnModuleInit {
     const base = fieldProfile().top_rank;
     // NEWS-ADDICT-4 ■2: 전국 사안만 · 크기를 둔 칸이 없으면 「전국 매체 2곳 이상」으로 고른다
     const rule = base?.national_only === 'scale' && !this.flags.urlResolve ? { ...base, national_only: 'outlets' as const } : base;
+    const more = rule?.national_only ? TOP_SPARE : 3; // 같은 주제를 뺀 뒤에도 셋이 되게 넉넉히(창이 하나인 규칙에서만)
     const picks = rule
-      ? rankTopWeighted(st.light, st.index, Date.now(), { ...rule, topic_words: topicTitleWords() }, 3)
+      ? rankTopWeighted(st.light, st.index, Date.now(), { ...rule, topic_words: topicTitleWords() }, more)
       : rankTop(st.light, st.index, Date.now(), 3);
     // NEWS-Q20 ■2: 한 사건 한 자리 — 손으로 고른 TOP 과 같은 묶음(eventKey)인 자동 고름은 뺌 · 손으로 고른 것끼리도 같은 묶음이면 앞 것만
     const taken = new Set<string>();
@@ -480,7 +497,7 @@ export class ArticlesService implements OnModuleInit {
     const byId = new Map(rows.map((r) => [r.id, r]));
     const auto = await this.decorate(ids.map((id) => byId.get(id)).filter((a): a is Article => !!a));
     const window = picks[0]?.window || '72h';
-    const out = this.withClusterFields([...manualOne, ...auto].slice(0, 3), st);
+    const out = this.withClusterFields((await this.oneTopic([...manualOne, ...auto])).slice(0, 3), st);
     for (const a of out) {
       const info = st.index.get(a.id) || null;
       a.clusterMembers = membersOf(info && info.size > 1 ? info : null, a.id, st.light);
@@ -857,12 +874,12 @@ export class ArticlesService implements OnModuleInit {
       };
       for (const x of m) index.set(x.id, info);
     }
-    const pick = (national_only: typeof base.national_only) => rankTopWeighted(light, index, end.getTime(), { ...base, national_only, topic_words: topicTitleWords() }, 3).map((p) => p.id);
+    const pick = (national_only: typeof base.national_only) => rankTopWeighted(light, index, end.getTime(), { ...base, national_only, topic_words: topicTitleWords() }, national_only ? TOP_SPARE : 3).map((p) => p.id);
     // 사안의 크기를 적지 않던 때의 날은 고를 것이 없다 → 전국 매체 두 곳 이상이 다룬 소식에서(크기를 둘 자리가 없을 때의 규칙 그대로)
     let ids = pick(base.national_only);
     if (!ids.length && base.national_only === 'scale') ids = pick('outlets');
     const found = ids.length ? await this.decorate(await this.articleRepo.findBy({ id: In(ids) })) : [];
-    return ids.map((id) => found.find((a) => Number(a.id) === id)).filter((a): a is Decorated => !!a)
+    return (await this.oneTopic(ids.map((id) => found.find((a) => Number(a.id) === id)).filter((a): a is Decorated => !!a))).slice(0, 3)
       .map((a) => Object.assign(a, { clusterSize: index.get(Number(a.id))?.size || 1, clusterMembers: membersOf(index.get(Number(a.id)) || null, Number(a.id), light) }));
   }
 
@@ -911,9 +928,9 @@ export class ArticlesService implements OnModuleInit {
     const prof = fieldProfile();
     const { news_fields: conf, home_policy: policy } = prof;
     const home = items.filter((a) => !a.isForeign);
-    const rule = prof.top_rank || { institution_words: [] };
-    const docs = new Map(home.map((a) => [a, topicDoc(a.title || '', dayText(a.publishedAt), rule)]));
+    const docs = new Map(home.map((a) => [a, this.topicOf(a)]));
     const weight = topicWeights([...docs.values()]);
+    this.topicSeen = { at: Date.now(), weight };
     return homeFieldLists(home, fieldMatcher(conf?.rules || [], conf?.ignore), categoryKeyFor, {
       policy, overseas: prof.overseas_korean?.words, recoveryWords: questionWords(prof),
       oneTopic: (list) => oneTopicEach(list, (a) => docs.get(a)!, weight),

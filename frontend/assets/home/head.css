@@ -21,13 +21,12 @@
   box-sizing: border-box; max-width: min(1200px, calc(100% - 96px)); margin: 0 auto;
   background: var(--blue-deep); color: var(--blue-text); border-radius: 0 0 10px 10px;
 }
-/* NEWS-ADDICT-9 ■1: 두 줄 머리 — 윗줄은 제호와 소개 문구(왼쪽) · 관리자와 중독사회(오른쪽), 아랫줄은 나머지 차림 전부 */
+/* NEWS-ADDICT-9 ■1 · ADDICT-10 ■1: 두 줄 머리 — 윗줄은 로고 그림(왼쪽) · 관리자와 중독사회(오른쪽), 아랫줄은 나머지 차림 전부 */
 .head p { margin: 0; }
-.headTop { padding: 16px 25px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: start; }
-.mastRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.brand { font-family: var(--serif); font-size: 2.625rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; color: inherit; white-space: nowrap; }
-.brandEn { font-size: 0.9375rem; color: var(--blue-muted); white-space: nowrap; }
-.tagline { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.5; color: var(--blue-muted); }
+.headTop { padding: 16px 25px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); align-items: start; }
+/* 로고 = 윤곽선 그림(logo-white.svg · 영문 줄까지 한 그림). 옛 높이 37.2px → 68px · 전화 28px → 50px */
+.brand { justify-self: start; text-decoration: none; color: inherit; }
+.brandLogo { display: block; height: 68px; width: auto; }
 .headSide { display: flex; gap: 0 4px; font-size: var(--fs-sm); margin-right: -8px !important; }
 .headSide a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--blue-muted); text-decoration: none; white-space: nowrap; }
 .headSide a:hover { color: var(--blue-text); text-decoration: underline; text-underline-offset: 3px; }
@@ -49,11 +48,8 @@ body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe 
   .head { max-width: calc(100% - 32px); }
 }
 @media (max-width: 767px) {
-  .headTop { padding: 6px 14px 8px; gap: 0 4px; }
-  .mastRow { align-items: baseline; gap: 0 6px; }
-  .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.875rem; }
-  .brandEn { font-size: 0.75rem; }
-  .tagline { font-size: 0.8125rem; }
+  .headTop { padding: 12px 14px 10px; gap: 0 4px; }
+  .brandLogo { height: 50px; }
   .headSide { gap: 0; margin-right: -5px !important; font-size: 0.8125rem; }
   .headSide a { padding: 0 5px; }
   /* NEWS-ADDICT-8 ■5: 전화 — 차림표 한 줄을 옆으로 민다(누르는 높이 44px) · 오른쪽 끝이 흐려져 더 있음을 알린다 */
@@ -65,4 +61,3 @@ body.innerB { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe 
   .nav a { flex: none; }
   .nav a:focus-visible { outline-offset: -3px; }
 }
-@media (max-width: 359px) { .brandEn { display: none; } }

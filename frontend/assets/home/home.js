@@ -292,10 +292,9 @@
     var brandHref = LIVE ? '/' : '/preview/home' + (planB ? '?v=b' : '');
     return band +
       '<header class="head"><div class="headTop">' +
-        '<div class="mast"><p class="mastRow"><a class="brand" href="' + brandHref + '">' + esc(M.brand) + '</a><span class="brandEn" lang="en">' + esc(M.brandEn) + '</span></p></div>' +
+        '<a class="brand" href="' + brandHref + '"><img class="brandLogo" src="/assets/home/logo-white.svg?v=addict4" alt="' + esc(M.brand) + '" width="183" height="68"></a>' +
         '<p class="headSide"><a href="/admin.html" rel="nofollow">' + esc(M.bottom.admin) + '</a>' +
-          '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></p>' +
-        '<p class="tagline">' + esc(M.tagline) + '</p></div>' +
+          '<a class="out" href="' + SOCIETY + '" target="_blank" rel="noopener noreferrer">' + esc(n.society) + '</a></p></div>' +
         '<nav class="nav" aria-label="차림"><a href="/" aria-current="page">' + esc(n.home) + '</a>' +
           cat('중독정책', n.policy) + cat('알코올·약물중독', n.alcohol) + cat('도박중독', n.gambling) +
           cat('게임·디지털중독', n.game) + cat('중독사회와 회복', n.issue) +

@@ -3,7 +3,11 @@
   "name": "addicted-news",
   "buildCommand": "node build_version.js",
   "outputDirectory": ".",
+  "functions": {
+    "api/article.js": { "includeFiles": "article_page.html", "maxDuration": 15 }
+  },
   "rewrites": [
+    { "source": "/article.html", "destination": "/api/article" },
     { "source": "/(.*)", "destination": "/$1" }
   ],
   "headers": [
