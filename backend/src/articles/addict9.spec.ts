@@ -44,6 +44,14 @@ describe('■1 두 줄 머리', () => {
     expect(front('index.html')).not.toContain('/admin.html');
     for (const m of ['messages/ko.json', 'messages/preview/ko.json']) expect(front(m)).not.toContain('나라별');
   });
+  it('슬로건(ADDICT-12): 굵기 700 · 로고 그림과 같은 흰색 · 15px / 13px', () => {
+    const css = front('assets', 'home', 'head.css');
+    const rules = [...css.matchAll(/\.head \.slogan \{([^}]*)\}/g)].map((m) => m[1]);
+    expect(rules[0]).toMatch(/font-size: 0\.9375rem; font-weight: 700;.* color: #fff;/);
+    expect(front('assets', 'home', 'logo-white.svg')).toContain('fill="#ffffff"');
+    expect(rules.slice(1).join()).toContain('font-size: 0.8125rem');
+    expect(rules.slice(1).join()).not.toMatch(/font-weight|color/);
+  });
   it('로고 높이(ADDICT-10): 넓은 화면 64px 이상 · 전화 48px 이상 · 옛 높이(37.2 · 28)의 1.6배 이상', () => {
     const px = [...front('assets', 'home', 'head.css').matchAll(/\.brandLogo \{[^}]*height: ([\d.]+)px/g)].map((m) => Number(m[1]));
     expect(px).toHaveLength(2);
