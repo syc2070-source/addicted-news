@@ -61,3 +61,9 @@ NEWS-Q24 뒤 대문은 `assets/home/home.js?v=q24` · `home.css?v=q24` 를 판 �
 | 실화면 1440 / 390 | 1위 그림 + 2·3위 한 줄 카드(`top-news-mini`) 보임 · 가로 넘침 0 | A |
 
 캡처: `docs/reports/202610/NEWS-Q19_live_{desktop,phone}.png`.
+
+## 서버 기능 하나 (NEWS-ADDICT-10 · 2027-01-02)
+
+- `/article.html?id=번호` 는 파일이 아니라 Vercel 서버 기능 `frontend/api/article.js` 가 낸다(`vercel.json` 의 rewrites). 화면의 몸은 `frontend/article_page.html` 이고, 기능은 머리의 제목 · 설명 · 사진 칸만 그 기사의 것으로 채운다.
+- `frontend/article.html` 파일을 다시 만들면 그 파일이 먼저 나가 기사별 미리보기가 사라진다.
+- 백엔드의 `GET /articles/:id/page` 를 읽는다(막히면 한 번 더). 없는 기사는 404. 답은 Vercel 이 10분 기억한다.
